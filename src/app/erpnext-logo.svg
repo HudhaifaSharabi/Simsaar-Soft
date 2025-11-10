@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 70.44 37.45">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#linear-gradient);
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4, .cls-5, .cls-6, .cls-7, .cls-8 {
+        stroke-width: 0px;
+      }
+
+      .cls-2 {
+        fill: #b89465;
+      }
+
+      .cls-3 {
+        fill: url(#radial-gradient);
+        opacity: .2;
+      }
+
+      .cls-4 {
+        fill: #010101;
+      }
+
+      .cls-9 {
+        isolation: isolate;
+      }
+
+      .cls-5 {
+        fill: url(#linear-gradient-2);
+        mix-blend-mode: screen;
+      }
+
+      .cls-6 {
+        fill: #314f4f;
+      }
+
+      .cls-7 {
+        fill: url(#linear-gradient-3);
+      }
+
+      .cls-10 {
+        filter: url(#luminosity-noclip);
+      }
+
+      .cls-8 {
+        fill: url(#radial-gradient-2);
+        opacity: .5;
+      }
+
+      .cls-11 {
+        mask: url(#mask);
+      }
+    </style>
+    <radialGradient id="radial-gradient" cx="66.09" cy="5.85" fx="66.09" fy="5.85" r="7.92" gradientUnits="userSpaceOnUse">
+      <stop offset=".11" stop-color="#314f4f"/>
+      <stop offset="1" stop-color="#314f4f"/>
+    </radialGradient>
+    <filter id="luminosity-noclip" x="-.11" y="0" width="70.21" height="37.45" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask" x="-.11" y="0" width="70.21" height="37.45" maskUnits="userSpaceOnUse">
+      <g class="cls-10">
+        <path class="cls-4" d="M.12,29.7c11.68-.23,23.6-2.39,34.52-6.41,10.73-3.92,20.55-9.94,28.32-18.25,0,0,7.13,7.01,7.13,7.01-6.96,6.68-15.35,11.81-24.36,15.15-14.6,5.43-30.44,7.04-45.85,5.12,0,0,.23-2.62.23-2.62H.12Z"/>
+      </g>
+    </mask>
+    <linearGradient id="linear-gradient" x1="32.58" y1="2.85" x2="43.4" y2="33.7" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f4e3c3"/>
+      <stop offset=".21" stop-color="#e1c095" stop-opacity=".84"/>
+      <stop offset=".27" stop-color="#dcb789" stop-opacity=".8"/>
+      <stop offset=".7" stop-color="#c0a069"/>
+      <stop offset="1" stop-color="#a0784d" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="38.13" y1="40.01" x2="38.13" y2="3.84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b89465" stop-opacity="0"/>
+      <stop offset=".12" stop-color="#bb9869" stop-opacity=".09"/>
+      <stop offset=".38" stop-color="#c5a476" stop-opacity=".33"/>
+      <stop offset=".73" stop-color="#d4b78a" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#e0c79a"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-3" x1="-.22" y1="19.04" x2="68.32" y2="19.04" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4a4e60" stop-opacity="0"/>
+      <stop offset=".22" stop-color="#464e5d" stop-opacity=".14"/>
+      <stop offset=".6" stop-color="#3d4e57" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#314f4f"/>
+    </linearGradient>
+    <radialGradient id="radial-gradient-2" cx="66.25" cy="6.29" fx="66.25" fy="6.29" r="6.46" gradientUnits="userSpaceOnUse">
+      <stop offset=".11" stop-color="#133256"/>
+      <stop offset="1" stop-color="#314f4f"/>
+    </radialGradient>
+  </defs>
+  <g class="cls-9">
+    <g id="Layer_2" data-name="Layer 2">
+      <g id="Layer_1-2" data-name="Layer 1">
+        <path class="cls-2" d="M4.89,34.32c-.57-.59-.72-1.47-.47-2.62-1.73.98-2.97,2.66-4.42,3.6l.27.41c.81,1.12,2,1.67,3.58,1.67h8.53l.57-2.13c-.94,0-7.46-.31-8.05-.93Z"/>
+        <g>
+          <circle class="cls-3" cx="66.97" cy="8.25" r="3.47"/>
+          <g class="cls-11">
+            <g>
+              <path class="cls-1" d="M18.57,37.37h-6.19l4.68-17.48c.73-2.72,3.53-4.93,6.25-4.93h6.19l-4.68,17.48c-.73,2.72-3.53,4.93-6.25,4.93ZM55.22,32.36L63.89,0h-6.19c-2.72,0-5.52,2.21-6.25,4.93l-8.67,32.36h6.19c2.72,0,5.52-2.21,6.25-4.93ZM39.88,32.52l7.36-27.46h-6.19c-2.72,0-5.52,2.21-6.25,4.93l-7.36,27.46h6.19c2.72,0,5.52-2.21,6.25-4.93Z"/>
+              <path class="cls-2" d="M46.88,21.88l-4.15,15.49h6.19c2.72,0,5.53-2.21,6.25-4.93l5.05-18.83c-4.06,3.36-8.61,6.08-13.33,8.27ZM30.02,28.13l-2.47,9.24h6.19c2.72,0,5.52-2.21,6.25-4.93l2.09-7.8c-4.08,1.47-8.16,2.61-12.05,3.49ZM14.12,30.82l-1.76,6.55h6.19c2.72,0,5.52-2.21,6.25-4.93l.82-3.05c-4.4.75-8.35,1.18-11.5,1.43Z"/>
+              <path class="cls-5" d="M41.01,5.05c-2.72,0-5.52,2.21-6.25,4.93l-7.36,27.46h1.02l7.1-26.49c.73-2.72,3.53-4.93,6.25-4.93h5.17l.26-.97h-6.19ZM57.7,0c-2.72,0-5.53,2.21-6.25,4.93l-8.67,32.36h1.01l8.41-31.39c.73-2.72,3.53-4.93,6.25-4.93h5.17l.26-.96h-6.19ZM23.31,14.96c-2.72,0-5.52,2.21-6.25,4.93l-4.68,17.47h1.01l4.43-16.51c.73-2.72,3.53-4.93,6.25-4.93h5.18l.26-.97h-6.19Z"/>
+            </g>
+          </g>
+          <path class="cls-7" d="M0,31.01c6.02.3,12.05-.12,17.99-.99,5.94-.88,11.79-2.28,17.43-4.23,2.82-.97,5.58-2.1,8.25-3.39,2.68-1.28,5.29-2.67,7.76-4.28,5-3.13,9.46-7,13.32-11.32l3.56,3.51c-2.35,2.07-4.74,4.08-7.33,5.81-2.54,1.78-5.19,3.4-7.93,4.8-5.45,2.88-11.21,5.05-17.08,6.64-5.86,1.65-11.87,2.62-17.88,3.22-3.01.29-6.03.45-9.04.5-3.01.06-6.03,0-9.04-.26Z"/>
+          <circle class="cls-8" cx="66.97" cy="8.25" r="2.83"/>
+          <circle class="cls-6" cx="66.97" cy="8.25" r="2.12"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,349 @@
+@import "tailwindcss";
+@property --gradieent-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* --- 1. تعريف الألوان للوضع المشرق (Light Mode) --- */
+:root {
+  /* ألوان هويتك الأصلية (للوضع المشرق) */
+  --brand-primary: #d4b87b; /* ذهبي فاتح */
+  --brand-accent: #b89458; /* ذهبي أغمق */
+  --brand-dark: #253c3c; /* أخضر رمادي داكن */
+  --brand-balance: #1f2d2d; /* رمادي مزرق غامق */
+  --brand-glow: #fff4e0; /* كريمي فاتح */
+
+  /* نظام الألوان المشرق (الافتراضي) */
+  --background: #f0f2f5;
+  --foreground: #253c3c;
+
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
+
+  --border: #1f2d2d;
+  --input: #d8dce1;
+  --ring: var(--brand-primary);
+
+  --muted: #e8eaed;
+  --muted-foreground: #6c7382;
+
+  --destructive: #ef4444;
+  --destructive-foreground: #fafafa;
+
+  /* خلفية النافبار (في الوضع المشرق) */
+  --nav-bg: rgba(240, 242, 245, 0.78);
+}
+
+/* --- 2. (تم حذف) كود @media (prefers-color-scheme: dark) المتعارض --- */
+
+/* --- 3. تعريف الألوان للوضع المظلم (Dark Mode) --- */
+/* --- تم تغيير هذا بالكامل ليتطابق مع الـ Hero --- */
+/*
+  `next-themes` (with attribute="class") will add the `dark` class to the
+  <html> element. Use the selector `html.dark` so CSS variables are scoped when
+  the `dark` class is present. Previously `html.dark :root` prevented the
+  variables from being applied correctly in some setups.
+*/
+html.dark {
+  /* نظام الألوان المظلم (أسود/ذهبي) */
+  --background: #080f0b; /* أسود داكن جداً (مثل الهيرو) */
+  --foreground: #f0f0f0; /* أبيض خفيف (للنصوص) */
+
+  --card: #616c65; /* أسود أخف (للكروت) */
+  --card-foreground: var(--foreground);
+
+  --popover: #0b120d;
+  --popover-foreground: var(--foreground);
+
+  --border: #ffff; /* حدود خافتة (بلمسة ذهبية) */
+  --input: #2a2a0a;
+  --ring: var(--brand-primary); /* ذهبي */
+
+  --muted: #1a1a0a; /* تم تعديل هذا ليطابق الأسود/الذهبي */
+  --muted-foreground: #a0a0a0;
+
+  /* خلفية النافبار (في الوضع المظلم) */
+  --nav-bg: rgba(10, 10, 10, 0.78); /* أسود شفاف */
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-arabic);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: auto;
+  -ms-overflow-style: auto;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body:lang(en) {
+  font-family: var(--font-latin);
+}
+.font-heading:lang(ar) {
+  font-family: var(--font-arabic);
+}
+
+/* ================================================
+  باقي ملف CSS الخاص بك
+  (هذا الكود موجود في ملفك ويجب أن يبقى)
+  ================================================
+*/
+@theme {
+  /* 🌈 Colors */
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  /* ⏱ Transitions */
+  --ease-smooth: var(--transition-smooth);
+  --ease-bounce: var(--transition-bounce);
+
+  /* 🔤 Fonts */
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-heading: "Space Grotesk", system-ui, sans-serif;
+
+  /* 🟦 Radii */
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+.bg-gradient-primary {
+  background-image: var(--gradient-primary);
+}
+
+.bg-gradient-primary {
+  background-image: var(--gradient-primary);
+}
+.bg-gradient-secondary {
+  background-image: var(--gradient-secondary);
+}
+.bg-gradient-tech {
+  background-image: var(--gradient-tech);
+}
+
+.shadow-elegant {
+  box-shadow: var(--shadow-elegant);
+}
+.shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+.shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+.ease-smooth {
+  transition-timing-function: var(--ease-smooth);
+}
+.ease-bounce {
+  transition-timing-function: var(--ease-bounce);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.rounded-lg {
+  border-radius: var(--radius-lg);
+}
+.rounded-md {
+  border-radius: var(--radius-md);
+}
+.rounded-sm {
+  border-radius: var(--radius-sm);
+}
+
+/* Optional Accordion Animations */
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+.animate-accordion-down {
+  animation: accordion-down 0.2s ease-out;
+}
+.animate-accordion-up {
+  animation: accordion-up 0.2s ease-out;
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  box-shadow: 7px -20px 0 0 #be2929;
+}
+
+.circle {
+  clip-path: polygon(6% 0, 100% 0%, 100% 100%, 0% 100%, 0 15%);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+.video-clip-mask {
+  clip-path: path(
+    "M 0 -2 L 26 -2 A 1 1 90 0 1 27 -1 L 27 8 A 1 1 90 0 1 26 9 L 22 9 A 1 1 90 0 0 21 10 A 1 1 90 0 1 20 11 L 10 11 L 0 11 A 1 1 90 0 1 -1 10 L -1 -1 A 1 1 90 0 1 0 -2 Z"
+  );
+}
+
+.custom-clip-video {
+  clip-path: path(
+    "M 0 -2 L 26 -2 A 1 1 90 0 1 27 -1 L 27 8 A 1 1 90 0 1 26 9 L 22 9 A 1 1 90 0 0 21 10 A 1 1 90 0 1 20 11 L 10 11 L 0 11 A 1 1 90 0 1 -1 10 L -1 -1 A 1 1 90 0 1 0 -2 Z"
+  );
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.border-button::before,
+.border-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: conic-gradient(from var(--gradieent-angle), #ffffff00, #ffed9c);
+  border-radius: inherit;
+  animation: rotation 5s linear infinite;
+}
+@keyframes rotation {
+  0% {
+    --gradieent-angle: 0deg;
+  }
+  100% {
+    --gradieent-angle: 360deg;
+  }
+}
+
+.animate-border-spin {
+  background-size: 200% 200%;
+  animation: border-spin 2s linear infinite;
+}
+
+.plan-section,
+.guide-section {
+  border-radius: 18px;
+}
+
+.plan-section .is-active,
+.plan-section.is-active {
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.08);
+  outline: 1px solid rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.4s ease, outline-color 0.4s ease;
+}
+.hero-overlay {
+  pointer-events: none;
+}
+
+.plan-section .step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.06);
+  color: #111;
+}
+
+.plan-progress {
+  overflow: hidden;
+}
+.plan-progress-bar {
+  will-change: width;
+}
+.hero-overlay {
+  pointer-events: none;
+}
+.plan-section .step-badge {
+  transition: transform 0.25s ease;
+}
+.plan-progress {
+  overflow: hidden;
+}
+.plan-progress-bar {
+  will-change: width;
+}
+.plan-section .is-active .group {
+  box-shadow: 0 18px 54px rgba(0, 0, 0, 0.12);
+  border-color: rgba(0, 0, 0, 0.14);
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.site-nav {
+  will-change: transform, opacity, background-color, border-color, box-shadow;
+}
+html,
+body {
+  overflow-x: hidden;
+}
+
+/* (تم حذف :root { --nav-bg: ... } لأنه مكرر ومعرف الآن داخل :root و html.dark :root) */
+
+/* تحسين زجاج/تباين */
+.site-nav {
+  /* -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px); */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.philosophy-spotlight {
+  background: radial-gradient(
+    60% 60% at 50% 50%,
+    rgba(0, 0, 0, 0.12),
+    rgba(0, 0, 0, 0.55)
+  );
+  pointer-events: none;
+}
+.philosophy-noise {
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.14;
+  will-change: transform, filter;
+}
