@@ -4,68 +4,107 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 
 const SESSION_FLAG = "simsaar-logo-loader";
+const LOADER_MESSAGES = [
+  "شركاؤنا مستعدون لخدمتكم في كل لحظة.",
+  "نبني تجارب رقمية تُسرّع نمو أعمالكم بثبات.",
+  "فريق الخبراء يراقب التفاصيل على مدار 24 ساعة.",
+];
 
 export default function LogoStrokeLoader() {
   const [visible, setVisible] = useState(false);
+  const [pageReady, setPageReady] = useState(false);
   const [messageIndex, setMessageIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
 
+  // Show loader once per session and keep it up until the page finishes loading.
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const seen = sessionStorage.getItem(SESSION_FLAG);
-    if (!seen) {
-      sessionStorage.setItem(SESSION_FLAG, "seen");
-      setVisible(true);
+
+    let shouldShowLoader = true;
+
+    try {
+      const seen = sessionStorage.getItem(SESSION_FLAG);
+      if (seen) {
+        shouldShowLoader = false;
+      } else {
+        sessionStorage.setItem(SESSION_FLAG, "seen");
+      }
+    } catch {
+      // sessionStorage unavailable, fall back to showing loader
     }
+
+    if (!shouldShowLoader) return;
+
+    setVisible(true);
+
+    const handleLoad = () => setPageReady(true);
+
+    if (document.readyState === "complete") {
+      handleLoad();
+      return;
+    }
+
+    window.addEventListener("load", handleLoad);
+    return () => {
+      window.removeEventListener("load", handleLoad);
+    };
   }, []);
 
   useEffect(() => {
     if (!visible) return;
-    const phrases = [
-      "نقيس النمو قبل أي خطوة.",
-      "نربط العمليات مع التسويق في لوحة واحدة.",
-      "جلسة تقييم مجانية خلال 24 ساعة.",
-    ];
-    const interval = setInterval(() => {
-      setMessageIndex((prev) => (prev + 1) % phrases.length);
+
+    const interval = window.setInterval(() => {
+      setMessageIndex((prev) => (prev + 1) % LOADER_MESSAGES.length);
     }, 900);
-    return () => clearInterval(interval);
+
+    return () => window.clearInterval(interval);
   }, [visible]);
 
   useEffect(() => {
-    if (!visible || !pathRef.current || !containerRef.current) return;
+    if (!visible || !pathRef.current) return;
+
     const pathLength = pathRef.current.getTotalLength();
     gsap.set(pathRef.current, {
       strokeDasharray: pathLength,
       strokeDashoffset: pathLength,
     });
-    const tl = gsap
-      .timeline()
-      .to(pathRef.current, {
+
+    const strokeLoop = gsap.fromTo(
+      pathRef.current,
+      { strokeDashoffset: pathLength },
+      {
         strokeDashoffset: 0,
-        duration: 0.9,
-        ease: "power2.out",
-      })
-      .to(containerRef.current, {
-        opacity: 0,
-        duration: 0.5,
-        ease: "power2.out",
-        delay: 0.1,
-        onComplete: () => setVisible(false),
-      });
+        duration: 1.2,
+        ease: "power2.inOut",
+        repeat: -1,
+        yoyo: true,
+        repeatDelay: 0.4,
+      }
+    );
+
     return () => {
-      tl.kill();
+      strokeLoop.kill();
     };
   }, [visible]);
 
-  if (!visible) return null;
+  useEffect(() => {
+    if (!visible || !pageReady || !containerRef.current) return;
 
-  const phrases = [
-    "نقيس النمو قبل أي خطوة.",
-    "نربط العمليات مع التسويق في لوحة واحدة.",
-    "جلسة تقييم مجانية خلال 24 ساعة.",
-  ];
+    const fadeOut = gsap.to(containerRef.current, {
+      opacity: 0,
+      duration: 0.5,
+      ease: "power2.out",
+      delay: 0.2,
+      onComplete: () => setVisible(false),
+    });
+
+    return () => {
+      fadeOut.kill();
+    };
+  }, [visible, pageReady]);
+
+  if (!visible) return null;
 
   return (
     <div
@@ -108,7 +147,7 @@ export default function LogoStrokeLoader() {
         <circle cx="185" cy="30" r="5" fill="#6FA08A" />
       </svg>
       <p className="mt-6 text-sm tracking-wide text-white/80 transition-opacity duration-300">
-        {phrases[messageIndex]}
+        {LOADER_MESSAGES[messageIndex]}
       </p>
     </div>
   );
