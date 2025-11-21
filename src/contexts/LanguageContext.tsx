@@ -1,7 +1,15 @@
 "use client";
-import React, { createContext, useContext, useState, ReactNode } from "react";
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 
-export type Language = "en" | "ar";
+import type { Locale } from "@/lib/i18n";
+
+export type Language = Locale;
 
 interface LanguageContextType {
   language: Language;
@@ -23,12 +31,17 @@ export const useLanguage = () => {
 
 interface LanguageProviderProps {
   children: ReactNode;
+  initialLanguage?: Language;
 }
 
 export const LanguageProvider: React.FC<LanguageProviderProps> = ({
   children,
+  initialLanguage = "en",
 }) => {
-  const [language, setLanguage] = useState<Language>("ar");
+  const [language, setLanguage] = useState<Language>(initialLanguage);
+  useEffect(() => {
+    setLanguage(initialLanguage);
+  }, [initialLanguage]);
   const isRTL = language === "ar";
 
   return (

@@ -1,0 +1,6 @@
+﻿# Production robots.txt for Simsaar Soft
+User-agent: *
+Allow: /
+
+# For staging environments set `User-agent: *` + `Disallow: /`.
+Sitemap: https://simsaarsoft.com/sitemap.xml

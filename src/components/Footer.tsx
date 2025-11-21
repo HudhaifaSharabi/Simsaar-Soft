@@ -32,9 +32,9 @@ const FOOTER_COPY = {
       { label: "آراء العملاء", href: "/reviews" },
     ],
     contact: [
-      { icon: Mail, label: "hello@simsaarsoft.com" },
-      { icon: Phone, label: "+966 555 222 111" },
-      { icon: MapPin, label: "الرياض • دبي • عمّان" },
+      { icon: Mail, label: "info@simsaarsoft.com" },
+      { icon: Phone, label: " 784200010 967+" },
+      { icon: MapPin, label: "اليمن" },
     ],
   },
   en: {
@@ -61,11 +61,12 @@ const FOOTER_COPY = {
       { label: "How we work", href: "#how-we-work" },
       { label: "Evaluation", href: "/evaluate" },
       { label: "Reviews", href: "/reviews" },
+      { label: "FAQ", href: "/faq" },
     ],
     contact: [
-      { icon: Mail, label: "hello@simsaarsoft.com" },
-      { icon: Phone, label: "+966 555 222 111" },
-      { icon: MapPin, label: "Riyadh • Dubai • Amman" },
+      { icon: Mail, label: "info@simsaarsoft.com" },
+      { icon: Phone, label: " 784200010 967+" },
+      { icon: MapPin, label: "Yemen" },
     ],
   },
 } as const;
@@ -74,12 +75,27 @@ const Footer = () => {
   const { language } = useLanguage();
   const dir = language === "ar" ? "rtl" : "ltr";
   const t = FOOTER_COPY[language];
+  const localePrefix = language === "ar" ? "/ar" : "/en";
+  const localizedQuickLinks = t.quickLinks.map((link) =>
+    link.href.startsWith("#")
+      ? link
+      : {
+          ...link,
+          href: `${localePrefix}${link.href}`,
+        }
+  );
 
   return (
     <footer className="relative w-full overflow-hidden bg-[var(--background)] text-white">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(193,161,106,0.2),_transparent_55%)]" />
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/55 to-black/95" />
-      <div className="absolute inset-0 opacity-30 mix-blend-screen" style={{ backgroundImage: "linear-gradient(120deg, rgba(111,160,138,0.12) 0%, rgba(193,161,106,0.18) 100%)" }} />
+      <div
+        className="absolute inset-0 opacity-30 mix-blend-screen"
+        style={{
+          backgroundImage:
+            "linear-gradient(120deg, rgba(111,160,138,0.12) 0%, rgba(193,161,106,0.18) 100%)",
+        }}
+      />
 
       <div
         dir={dir}
@@ -104,7 +120,9 @@ const Footer = () => {
             </div>
             <h3 className="text-4xl font-black leading-tight">{t.title}</h3>
             <p className="text-white/80">{t.subtitle}</p>
-            <p className="max-w-xl text-white/70 leading-relaxed">{t.description}</p>
+            <p className="max-w-xl text-white/70 leading-relaxed">
+              {t.description}
+            </p>
             <div className="grid gap-3 text-sm text-white/75 md:grid-cols-2">
               {t.contact.map(({ icon: Icon, label }) => (
                 <div key={label} className="flex items-center gap-3 text-base">
@@ -140,7 +158,7 @@ const Footer = () => {
             <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
               <h4 className="text-lg font-semibold">{t.linksHeading}</h4>
               <ul className="mt-4 space-y-2 text-white/70">
-                {t.quickLinks.map((link) => (
+                {localizedQuickLinks.map((link) => (
                   <li key={link.href} className="text-sm">
                     <Link
                       href={link.href}

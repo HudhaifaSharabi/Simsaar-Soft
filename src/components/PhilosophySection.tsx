@@ -1,17 +1,19 @@
-// "use client";
+"use client";
 
-// import { useEffect, useMemo, useRef } from "react";
-// import gsap from "gsap";
-// import { ScrollTrigger } from "gsap/ScrollTrigger";
-// gsap.registerPlugin(ScrollTrigger);
+import { useEffect, useMemo, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLanguage } from "@/contexts/LanguageContext";
 
-// type Props = {
-//   title?: string;
-//   body?: string;
-//   ctaLabel?: string;
-//   ctaTargetId?: string;
-//   enableMorphScrub?: boolean;
-// };
+gsap.registerPlugin(ScrollTrigger);
+
+type Props = {
+  title?: string;
+  body?: string;
+  ctaLabel?: string;
+  ctaTargetId?: string;
+  enableMorphScrub?: boolean;
+};
 
 // export default function PhilosophySection({
 //   // نؤمن أن النمو لا يُصنع بالكثرة، بل بالتركيز.
@@ -281,254 +283,75 @@
 //         const cx = (mcvs.clientWidth - off.width) / 2;
 //         const cy = (mcvs.clientHeight - off.height) / 2;
 
-//         const drawProgress = (p: number) => {
-//           mctx.clearRect(0, 0, mcvs.clientWidth, mcvs.clientHeight);
+        const drawProgress = (p: number) => {
+          mctx.clearRect(0, 0, mcvs.clientWidth, mcvs.clientHeight);
 
-//           // زيادة التوهج والوضوح
-//           mctx.globalAlpha = 1;
-//           mctx.shadowColor = "rgba(255,255,255,0.6)";
-//           mctx.shadowBlur = 6;
+          // --- fade dots when the word appears ---
+          const fadeStart = 0.92;
+          const fadeEnd = 0.99;
+          const dotsAlpha =
+            p <= fadeStart
+              ? 1
+              : Math.max(
+                  0,
+                  1 - (Math.min(p, fadeEnd) - fadeStart) / (fadeEnd - fadeStart)
+                );
 
-//           for (let i = 0; i < chaosPts.length; i++) {
-//             const p0 = chaosPts[i];
-//             const tg = subset[i % subset.length];
-//             const x = p0.x + (cx + tg.x - p0.x) * p;
-//             const y = p0.y + (cy + tg.y - p0.y) * p;
+          if (dotsAlpha > 0) {
+            mctx.globalAlpha = dotsAlpha;
+            mctx.shadowColor = "var(--brand-primary)";
+            mctx.shadowBlur = 6;
 
-//             // نقاط أكبر وأكثر كثافة
-//             mctx.fillStyle = "#ffffff";
-//             mctx.fillRect(x, y, 2.2, 2.2);
-//           }
+            for (let i = 0; i < chaosPts.length; i++) {
+              const p0 = chaosPts[i];
+              const tg = subset[i % subset.length];
+              const x = p0.x + (cx + tg.x - p0.x) * p;
+              const y = p0.y + (cy + tg.y - p0.y) * p;
 
-//           // عند الاكتمال، أضف تماسك للحروف
-//           if (p > 0.95) {
-//             mctx.globalAlpha = 1;
-//             mctx.shadowBlur = 10;
-//             mctx.fillStyle = "#ffffff";
-//             mctx.font = "bold 130px Tajawal, sans-serif";
-//             mctx.textAlign = "center";
-//             mctx.textBaseline = "middle";
-//             mctx.fillText("نمو", mcvs.clientWidth / 2, mcvs.clientHeight / 2);
-//           }
-//         };
+              mctx.fillStyle = "var(--brand-primary)";
+              mctx.fillRect(x, y, 2.2, 2.2);
+            }
+          }
 
-//         // morph يظهر ويتفكك حسب التمرير (عكسي وطردي)
-//         const stMorph = ScrollTrigger.create({
-//           trigger: section,
-//           start: "top 85%",
-//           end: "bottom 70%", // يكتمل عند نهاية القسم
-//           scrub: 0.5,
-//           onUpdate: (self) => {
-//             // هنا تحط الكود
-//             const adjustedProgress = Math.min(self.progress * 1.4, 1);
-//             if (adjustedProgress > 0.95) {
-//               gsap.to(mcvs, { autoAlpha: 1, duration: 0.4 });
-//             }
-//             drawProgress(adjustedProgress);
-//           },
-//         });
-//         // يخفي المورف بسلاسة عند مغادرة القسم
-//         ScrollTrigger.create({
-//           trigger: section,
-//           start: "bottom center",
-//           onEnterBack: () => gsap.to(mcvs, { autoAlpha: 1, duration: 0.4 }),
-//           onLeave: () => gsap.to(mcvs, { autoAlpha: 0.3, duration: 0.6 }),
-//         });
+          if (p > 0.95) {
+            mctx.globalAlpha = 1;
+            mctx.shadowBlur = 10;
+            mctx.fillStyle = "#d4b87b";
+            mctx.font = "bold 130px Tajawal, sans-serif";
+            mctx.textAlign = "center";
+            mctx.textBaseline = "middle";
+            mctx.fillText(morphWord, mcvs.clientWidth / 2, mcvs.clientHeight / 2);
+          }
+        };
 
-//         triggersRef.current.push(stMorph);
-//       }
-//     }
-
-//     /* ---------- cleanup ---------- */
-//     setTimeout(() => ScrollTrigger.refresh(), 0);
-
-//     return () => {
-//       window.removeEventListener("resize", resizeChaos);
-//       if (rafRef.current) cancelAnimationFrame(rafRef.current);
-
-//       triggersRef.current.forEach((t) => t?.kill());
-//       triggersRef.current = [];
-//     };
-//   }, [enableMorphScrub]);
-
-//   const scrollToTarget = () => {
-//     const el = document.getElementById(ctaTargetId);
-//     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-//   };
-
-//   return (
-//     <section
-//       ref={rootRef}
-//       className="relative min-h-[100svh] flex items-center justify-center overflow-hidden bg-gradient-to-b from-[#0b0b0b] via-[#111316] to-[#0b0b0b] rounded-tl-[48px] rounded-tr-[48px]"
-//       aria-label="فلسفة التركيز"
-//     >
-//       {/* chaos canvas (background grid & points) */}
-//       <canvas
-//         ref={chaosCanvasRef}
-//         className="absolute inset-0 w-full h-full z-0"
-//       />
-
-//       {/* subtle vignette layer */}
-//       <div
-//         className="absolute inset-0 pointer-events-none z-5"
-//         style={{
-//           background:
-//             "radial-gradient(60% 60% at 50% 40%, rgba(255,255,255,0.02), rgba(0,0,0,0.35))",
-//         }}
-//       />
-
-//       {/* spotlight (follows mouse) */}
-//       <div
-//         className="philo-spotlight absolute inset-0 z-6 pointer-events-none"
-//         style={{
-//           transition: "background 140ms linear",
-//           background:
-//             "radial-gradient(420px 420px at 50% 50%, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 18%, transparent 50%)",
-//         }}
-//       />
-
-//       {/* morph canvas on top */}
-//       <canvas
-//         ref={morphCanvasRef}
-//         className="absolute inset-0 w-full h-full  pointer-events-none z-50"
-//         style={{ opacity: 1 }}
-//       />
-
-//       {/* content */}
-//       <div className="philo-content relative z-20 container mx-auto px-6 text-center py-28">
-//         <h2
-//           className="philo-title font-extrabold leading-[1.15] mx-auto"
-//           style={{
-//             fontSize: "clamp(1.8rem,3.6vw,3rem)",
-//             maxWidth: "56rem",
-//             lineHeight: 1.12,
-//             WebkitTextStroke: "0px",
-//           }}
-//         >
-//           {words.map((w, i) => (
-//             <span
-//               key={i}
-//               className="philo-word inline-block mr-1"
-//               style={{
-//                 backgroundImage:
-//                   "linear-gradient(90deg, #E6C57A 0%, #FFFFFF 45%, #D6B169 100%)",
-//                 WebkitBackgroundClip: "text",
-//                 backgroundClip: "text",
-//                 color: "transparent",
-//                 textShadow: "0 6px 28px rgba(0,0,0,0.45)",
-//               }}
-//             >
-//               {w}
-//             </span>
-//           ))}
-//         </h2>
-
-//         {/* growth area panel (lighter) */}
-//         <div
-//           ref={growthWrapRef}
-//           className="mx-auto mt-18 relative"
-//           style={{
-//             maxWidth: 760,
-//             background:
-//               "linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))",
-//             padding: "18px 22px",
-//             borderRadius: 12,
-//             backdropFilter: "blur(6px)",
-//           }}
-//         >
-//           <svg
-//             className="w-full h-[146px]"
-//             viewBox="0 0 720 96"
-//             fill="none"
-//             xmlns="http://www.w3.org/2000/svg"
-//           >
-//             <defs>
-//               <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
-//                 <stop offset="0%" stopColor="#E6C57A" />
-//                 <stop offset="100%" stopColor="#ffffff" />
-//               </linearGradient>
-//             </defs>
-
-//             {/* faint grid lines in the svg */}
-//             <g opacity="0.12">
-//               {Array.from({ length: 12 }).map((_, i) => (
-//                 <line
-//                   key={"v" + i}
-//                   x1={(i + 1) * 60}
-//                   y1="8"
-//                   x2={(i + 1) * 60}
-//                   y2="188"
-//                   stroke="#fff"
-//                 />
-//               ))}
-//               {Array.from({ length: 12 }).map((_, i) => (
-//                 <line
-//                   key={"h" + i}
-//                   x1="16"
-//                   y1={24 + i * 18}
-//                   x2="704"
-//                   y2={24 + i * 18}
-//                   stroke="#fff"
-//                 />
-//               ))}
-//             </g>
-
-//             <path
-//               id="growth-line"
-//               d="M16,80 C120,70 140,68 180,60 C220,52 248,54 300,44 C360,32 420,52 468,40 C520,28 560,26 612,22 C660,18 688,20 704,16"
-//               stroke="url(#g)"
-//               strokeWidth="3"
-//               fill="none"
-//               strokeLinecap="round"
-//               strokeLinejoin="round"
-//             />
-
-//             <circle id="growth-arrow" r="5" fill="#E6C57A" />
-//           </svg>
-//         </div>
-
-//         <p
-//           className="mx-auto mt-6 text-white/85"
-//           style={{ maxWidth: "64ch", fontSize: "clamp(.98rem,1.2vw,1.05rem)" }}
-//         >
-//           {body}
-//         </p>
-
-//         <div className="mt-8">
-//           <button
-//             onClick={scrollToTarget}
-//             className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/6 px-6 py-3 text-white hover:bg-white/12 transition"
-//           >
-//             {ctaLabel}
-//           </button>
-//         </div>
-//       </div>
-//     </section>
-//   );
-// }
-
-"use client";
-
-import { useEffect, useMemo, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-gsap.registerPlugin(ScrollTrigger);
-
-type Props = {
-  title?: string;
-  body?: string;
-  ctaLabel?: string;
-  ctaTargetId?: string;
-  enableMorphScrub?: boolean;
-};
+const LOCALIZED_COPY = {
+  ar: {
+    title: "كَثرة الحملات لا تصنع النمو… التركيز يفعل.",
+    body: "نؤمن أن النمو لا يأتي من التحركات الكثيرة بل من نظام واحد يربط التقنية بالقرار والتسويق. لذلك نحلّل قبل أن نتحرك، ونراجع قبل أن نكرر — نمو يُدار بالعقل لا بالعشوائية.",
+    ctaLabel: "اكتشف كيف نحوِّل الفوضى إلى نمو منظّم ↓",
+  },
+  en: {
+    title: "Campaign volume never creates growth—clarity and focus do.",
+    body: "Real scale comes from a single operating rhythm that links technology, marketing, and decisive leadership. We diagnose first, design the rituals second, and only scale when every signal is trustworthy.",
+    ctaLabel: "See how we turn chaos into disciplined growth ↓",
+  },
+} as const;
 
 export default function PhilosophySection({
-  title = "كَثرة الحملات لا تصنع النمو… التركيز يفعل.",
-  body = "نؤمن أن النمو لا يأتي من التحركات الكثيرة بل من نظام واحد يربط التقنية بالقرار والتسويق. لذلك نحلّل قبل أن نتحرك، ونراجع قبل أن نكرر — نمو يُدار بالعقل لا بالعشوائية.",
-  ctaLabel = "اكتشف كيف نحوِّل الفوضى إلى نمو منظّم ↓",
+  title,
+  body,
+  ctaLabel,
   ctaTargetId = "plan",
   enableMorphScrub = true,
 }: Props) {
+  const { language } = useLanguage();
+  const locale = language === "ar" ? "ar" : "en";
+  const localizedCopy = LOCALIZED_COPY[locale];
+  const morphWord = locale === "ar" ? "نمو" : "Growth";
+  const resolvedTitle = title ?? localizedCopy.title;
+  const resolvedBody = body ?? localizedCopy.body;
+  const resolvedCtaLabel = ctaLabel ?? localizedCopy.ctaLabel;
+
   const rootRef = useRef<HTMLDivElement | null>(null);
   const chaosCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const morphCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -537,7 +360,10 @@ export default function PhilosophySection({
   const rafRef = useRef<number | null>(null);
   const triggersRef = useRef<ScrollTrigger[]>([]);
 
-  const words = useMemo(() => title.split(/\s+/).filter(Boolean), [title]);
+  const words = useMemo(
+    () => resolvedTitle.split(/\s+/).filter(Boolean),
+    [resolvedTitle]
+  );
 
   useEffect(() => {
     const section = rootRef.current!;
@@ -760,7 +586,7 @@ export default function PhilosophySection({
         octx.font = "bold 120px Tajawal, sans-serif";
         octx.textAlign = "center";
         octx.textBaseline = "middle";
-        octx.fillText("نمو", off.width / 2, off.height / 2);
+        octx.fillText(morphWord, off.width / 2, off.height / 2);
 
         // --- إصلاح: استخدام لون متغيّر ---
         mctx.shadowColor = "var(--brand-primary)";
@@ -812,7 +638,7 @@ export default function PhilosophySection({
             mctx.font = "bold 130px Tajawal, sans-serif";
             mctx.textAlign = "center";
             mctx.textBaseline = "middle";
-            mctx.fillText("نمو", mcvs.clientWidth / 2, mcvs.clientHeight / 2);
+            mctx.fillText(morphWord, mcvs.clientWidth / 2, mcvs.clientHeight / 2);
           }
         };
 
@@ -851,7 +677,7 @@ export default function PhilosophySection({
       triggersRef.current.forEach((t) => t?.kill());
       triggersRef.current = [];
     };
-  }, [enableMorphScrub]);
+  }, [enableMorphScrub, morphWord]);
 
   const scrollToTarget = () => {
     const el = document.getElementById(ctaTargetId);
@@ -996,7 +822,7 @@ export default function PhilosophySection({
           className="mx-auto mt-6 text-[var(--muted-foreground)] dark:text-white/85"
           style={{ maxWidth: "64ch", fontSize: "clamp(.98rem,1.2vw,1.05rem)" }}
         >
-          {body}
+          {resolvedBody}
         </p>
 
         <div className="mt-8">
@@ -1010,7 +836,7 @@ export default function PhilosophySection({
                        dark:border-white/30 dark:bg-white/6 dark:text-white dark:hover:bg-white/12 
                        transition-colors duration-200"
           >
-            {ctaLabel}
+            {resolvedCtaLabel}
           </button>
         </div>
       </div>

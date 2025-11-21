@@ -10,6 +10,7 @@ import StarRating from "./StarRating";
 import ReviewFormModal from "./ReviewFormModal";
 import type { Review, ReviewStats, StarValue } from "@/lib/reviews";
 import { REVIEWS_PER_PAGE, trimMessage } from "@/lib/reviews";
+import type { Locale } from "@/lib/i18n";
 
 type SortOption = "newest" | "oldest" | "highest" | "lowest";
 
@@ -23,9 +24,14 @@ const sortOptions: { value: SortOption; label: string }[] = [
 type Props = {
   initialItems: Review[];
   initialStats: ReviewStats;
+  locale: Locale;
 };
 
-export default function ReviewsClient({ initialItems, initialStats }: Props) {
+export default function ReviewsClient({
+  initialItems,
+  initialStats,
+  locale,
+}: Props) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -69,9 +75,9 @@ export default function ReviewsClient({ initialItems, initialStats }: Props) {
   useEffect(() => {
     if (searchParams.get("open") === "form") {
       setModalOpen(true);
-      router.replace("/reviews", { scroll: false });
+      router.replace(`/${locale}/reviews`, { scroll: false });
     }
-  }, [router, searchParams]);
+  }, [locale, router, searchParams]);
 
   useEffect(() => {
     const nodes = Array.from(

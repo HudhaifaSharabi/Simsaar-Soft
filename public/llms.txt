@@ -1,0 +1,12 @@
+﻿llms.txt for Simsaar Soft
+
+User-agent: *
+Allow: /
+
+Important pages:
+https://simsaarsoft.com/
+https://simsaarsoft.com/services
+https://simsaarsoft.com/blog
+
+Machine data:
+https://simsaarsoft.com/api/meta

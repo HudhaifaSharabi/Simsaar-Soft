@@ -2,25 +2,59 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { useLenis } from "lenis/react";
 
-import LanguageToggle from "@/components/LanguageToggle";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 // الأقسام الأساسية
-const SECTIONS = [
-  { id: "hero", label: "الرئيسية" },
-  { id: "philosophy", label: "فلسفتنا" },
-  { id: "how-we-work", label: "كيف نعمل" },
-  { id: "partners", label: "شركاؤنا" },
-];
+const SECTION_DEFS = [
+  { id: "hero", label: { en: "Overview", ar: "الرئيسية" } },
+  { id: "philosophy", label: { en: "Philosophy", ar: "فلسفتنا" } },
+  { id: "how-we-work", label: { en: "How we work", ar: "كيف نعمل" } },
+  { id: "partners", label: { en: "Partners", ar: "الشركاء" } },
+] as const;
+
+const NAV_COPY = {
+  en: {
+    faq: "FAQ",
+    reviews: "Reviews",
+    evaluate: "Start Evaluation",
+    evaluateShort: "Evaluation",
+    startCta: "Start evaluation",
+    openMenu: "Open menu",
+  },
+  ar: {
+    faq: "الأسئلة الشائعة",
+    reviews: "آراء العملاء",
+    evaluate: "ابدأ التقييم",
+    evaluateShort: "التقييم",
+    startCta: "ابدأ التقييم",
+    openMenu: "فتح القائمة",
+  },
+} as const;
 
 export default function Navbar() {
+  const { language } = useLanguage();
+  const locale = language === "ar" ? "ar" : "en";
+  const copy = NAV_COPY[locale];
+  const sections = useMemo(
+    () =>
+      SECTION_DEFS.map((section) => ({
+        id: section.id,
+        label: section.label[locale],
+      })),
+    [locale]
+  );
+  const evaluateHref = `/${locale}/evaluate`;
+  const faqHref = `/${locale}/faq`;
+  const reviewsHref = `/${locale}/reviews`;
   const [mounted, setMounted] = useState(false);
   const [booted, setBooted] = useState(false);
   const [active, setActive] = useState<string>("hero");
@@ -131,11 +165,15 @@ export default function Navbar() {
     }
   }, [active]);
 
+  // ensure nav is visible after locale changes
+  useEffect(() => {
+    setMounted(true);
+  }, [locale]);
+
   // -------------------------------
   // 4. تحديد القسم الحالي (IntersectionObserver)
   // -------------------------------
   useEffect(() => {
-    setMounted(true);
     const io = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -150,13 +188,13 @@ export default function Navbar() {
       { rootMargin: "-25% 0px -60% 0px", threshold: [0, 0.25, 0.5] }
     );
 
-    SECTIONS.forEach((s) => {
+    sections.forEach((s) => {
       const el = document.getElementById(s.id);
       if (el) io.observe(el);
     });
 
     return () => io.disconnect();
-  }, []);
+  }, [sections]);
 
   // -------------------------------
   // 5. تأثيرات الحركة العامة
@@ -195,7 +233,7 @@ export default function Navbar() {
         ref={navRef}
         aria-label="Main"
         className={[
-          "site-nav fixed top-0 inset-x-0 z-[200]",
+          "site-nav fixed top-0 left-1/2 z-[200] w-[min(1200px,calc(100%-24px))] -translate-x-1/2 transform-gpu",
           mounted && !reducedMotion
             ? "translate-y-0 opacity-100"
             : "translate-y-[-100%] opacity-0",
@@ -203,7 +241,10 @@ export default function Navbar() {
         ].join(" ")}
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 transition-opacity hover:opacity-80">
+          <Link
+            href={`/${locale}`}
+            className="flex items-center gap-2 transition-opacity hover:opacity-80"
+          >
             <Image
               src="/logo.png"
               alt="Simsaar Soft logo"
@@ -221,7 +262,7 @@ export default function Navbar() {
               className="absolute z-0 h-[calc(100%-8px)] top-[4px] rounded-full bg-white dark:bg-white/10 shadow-md"
               style={{ opacity: 0, willChange: "left, width" }}
             />
-            {SECTIONS.map((s) => (
+            {sections.map((s) => (
               <a
                 key={s.id}
                 href={`#${s.id}`}
@@ -242,17 +283,26 @@ export default function Navbar() {
 
           {/* عناصر التحكم */}
           <div className="flex items-center gap-2">
-            <LanguageToggle
-              mode="nav"
-              className="text-[var(--foreground)] dark:text-white border border-[var(--border)] dark:border-white/15 bg-[var(--muted)]/50 dark:bg-white/10"
-            />
+            <Suspense fallback={null}>
+              <LanguageSwitcher
+                mode="nav"
+                className="text-[var(--foreground)] dark:text-white border border-[var(--border)] dark:border-white/15 bg-[var(--muted)]/50 dark:bg-white/10"
+              />
+            </Suspense>
 
-            <a
-              href="/evaluate"
+            <Link
+              href={faqHref}
+              className="hidden sm:inline-flex items-center rounded-full px-4 py-2 text-sm font-medium border border-[var(--border)] dark:border-white/15 text-[var(--foreground)] dark:text-white hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] transition-colors"
+            >
+              {copy.faq}
+            </Link>
+
+            <Link
+              href={evaluateHref}
               className="hidden sm:inline-flex items-center rounded-full px-4 py-2 text-sm font-bold bg-[var(--brand-primary)] text-[var(--brand-dark)] hover:bg-[var(--brand-accent)] transition-colors shadow-[0_6px_20px_rgba(212,184,123,.25)]"
             >
-              ابدأ التقييم
-            </a>
+              {copy.evaluate}
+            </Link>
 
             {/* زر القائمة في الموبايل */}
             <button
@@ -260,7 +310,7 @@ export default function Navbar() {
               className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] dark:border-white/15 text-[var(--foreground)] dark:text-white/90 hover:bg-[var(--muted)] dark:hover:bg-white/10 focus:outline-none"
               aria-expanded={open}
               aria-controls="mobile-menu"
-              aria-label="فتح القائمة"
+              aria-label={copy.openMenu}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                 <path
@@ -285,7 +335,7 @@ export default function Navbar() {
         >
           <div className="px-4 pb-4 pt-2">
             <div className="grid gap-2">
-              {SECTIONS.map((s) => (
+              {sections.map((s) => (
                 <a
                   key={s.id}
                   href={`#${s.id}`}
@@ -301,25 +351,32 @@ export default function Navbar() {
                 </a>
               ))}
               <Link
-                href="/reviews"
+                href={reviewsHref}
                 onClick={() => setOpen(false)}
                 className="inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm text-[var(--foreground)] dark:text-white/90 border border-[var(--border)] dark:border-white/15 hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] transition-colors"
               >
-                آراء العملاء
+                {copy.reviews}
               </Link>
               <Link
-                href="/evaluate"
+                href={faqHref}
                 onClick={() => setOpen(false)}
                 className="inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm text-[var(--foreground)] dark:text-white/90 border border-[var(--border)] dark:border-white/15 hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] transition-colors"
               >
-                التقييم
+                {copy.faq}
+              </Link>
+              <Link
+                href={evaluateHref}
+                onClick={() => setOpen(false)}
+                className="inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm text-[var(--foreground)] dark:text-white/90 border border-[var(--border)] dark:border-white/15 hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] transition-colors"
+              >
+                {copy.evaluateShort}
               </Link>
               <a
                 href="#final-cta"
                 onClick={() => setOpen(false)}
                 className="mt-2 inline-flex items-center justify-center rounded-xl px-4 py-2 bg-[var(--brand-primary)] text-[var(--brand-dark)] font-bold hover:bg-[var(--brand-accent)]"
               >
-                ابدأ التقييم
+                {copy.startCta}
               </a>
             </div>
           </div>

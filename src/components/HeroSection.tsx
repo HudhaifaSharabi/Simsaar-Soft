@@ -130,6 +130,7 @@ export default function HeroSection() {
           preserveAspectRatio="none"
           viewBox="-1 -2 28 13"
           className="w-full h-full hidden md:block"
+          style={{ transform: "scale(0.9)", transformOrigin: "center" }}
         >
           <defs>
             <clipPath id="clipPathDesktop">
@@ -267,7 +268,7 @@ export default function HeroSection() {
                   size="lg"
                   className="relative z-10 rounded-full px-8 py-5 sm:px-9 sm:py-6 bg-[#C1A16A] hover:bg-[#a88a58] text-white font-semibold shadow-2xl w-full sm:w-auto"
                   data-action="open-reviews"
-                  onClick={() => router.push("/evaluate?open=form")}
+                  onClick={() => router.push(`/${language}/evaluate?open=form`)}
                 >
                   {t.cta1}
                 </Button>

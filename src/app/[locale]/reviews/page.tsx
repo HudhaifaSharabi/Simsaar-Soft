@@ -1,25 +1,90 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import ReviewsClient from "./ReviewsClient";
+import { StructuredData } from "@/components/seo/StructuredData";
 import { calculateStats, getReviewsSnapshot } from "@/lib/reviews";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { getDictionary } from "@/lib/get-dictionary";
+import { normalizeLocale } from "@/lib/i18n";
+import {
+  buildCanonical,
+  generateMetadata as buildMetadata,
+  getPageStructuredData,
+  getSeoValue,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "آراء عملائنا | Simsaar Soft",
-  description:
-    "استكشف تقييمات عملائنا، وتعرّف على كيف نبني شراكات نمو واعية، وأضف تجربتك مع فريق سيمسار سوفت.",
+export const generateMetadata = async ({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> => {
+  const { locale } = await params;
+  const normalizedLocale = normalizeLocale(locale);
+  const dictionary = await getDictionary(normalizedLocale);
+  const title = getSeoValue(dictionary, normalizedLocale, "seo.reviews.title");
+  const description = getSeoValue(
+    dictionary,
+    normalizedLocale,
+    "seo.reviews.description",
+  );
+  const keywords = getSeoValue(dictionary, normalizedLocale, "seo.keywords")
+    .split(",")
+    .map((keyword) => keyword.trim())
+    .filter(Boolean);
+
+  return buildMetadata({
+    title,
+    description,
+    path: `/${normalizedLocale}/reviews`,
+    locale: normalizedLocale,
+    type: "article",
+    keywords,
+  });
 };
 
-export default async function ReviewsPage() {
+
+export default async function ReviewsPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
   const initialItems = getReviewsSnapshot();
   const initialStats = calculateStats(initialItems);
+  const { locale } = await params;
+  const normalizedLocale = normalizeLocale(locale);
+  const dictionary = await getDictionary(normalizedLocale);
+  const title = getSeoValue(dictionary, normalizedLocale, "seo.reviews.title");
+  const description = getSeoValue(
+    dictionary,
+    normalizedLocale,
+    "seo.reviews.description",
+  );
+  const structuredData = getPageStructuredData({
+    title,
+    description,
+    path: `/${normalizedLocale}/reviews`,
+    breadcrumbs: [
+      {
+        name: getSeoValue(dictionary, normalizedLocale, "seo.breadcrumb.home"),
+        url: buildCanonical(`/${normalizedLocale}`),
+      },
+      {
+        name: getSeoValue(dictionary, normalizedLocale, "seo.breadcrumb.reviews"),
+        url: buildCanonical(`/${normalizedLocale}/reviews`),
+      },
+    ],
+  });
 
   return (
     <main
-      dir="rtl"
+      dir={normalizedLocale === "ar" ? "rtl" : "ltr"}
       className="relative min-h-screen bg-[var(--background)] text-[var(--foreground)]"
     >
+      <StructuredData
+        id={`ld-reviews-${normalizedLocale}`}
+        data={structuredData}
+      />
       <section className="relative overflow-hidden border-b border-white/5 bg-[radial-gradient(circle_at_top,_rgba(193,161,106,.25),_transparent_55%)] py-16 md:py-28">
         <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-72 opacity-70 blur-3xl">
           <div className="mx-auto h-full w-2/3 bg-gradient-to-b from-[var(--brand-primary)]/20 to-transparent" />
@@ -64,10 +129,14 @@ export default async function ReviewsPage() {
 
       <Suspense
         fallback={
-          <div className="py-24 text-center text-white/70">�?�?�?�? �?�?�?�?�?�?�?</div>
+          <div className="py-24 text-center text-white/70">جارٍ تحميل آراء العملاء...</div>
         }
       >
-        <ReviewsClient initialItems={initialItems} initialStats={initialStats} />
+        <ReviewsClient
+          initialItems={initialItems}
+          initialStats={initialStats}
+          locale={normalizedLocale}
+        />
       </Suspense>
     </main>
   );
