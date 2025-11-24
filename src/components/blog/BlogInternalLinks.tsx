@@ -53,11 +53,16 @@ export function BlogInternalLinks({ locale }: BlogInternalLinksProps) {
   const links = buildLinks(locale);
   const heading =
     locale === "ar"
-      ? { eyebrow: "إلى أين تذهب بعد ذلك؟", title: "تابع استكشاف خدمات سيمسار سوفت", helper: "روابط داخلية تساعدك وتوضح للخوارزميات مسارات الموقع." }
+      ? {
+          eyebrow: "إلى أين تذهب بعد ذلك؟",
+          title: "تابع استكشاف خدمات سمسار سوفت",
+          helper: "روابط داخلية تساعدك وتوضح للخوارزميات مسارات الموقع.",
+        }
       : {
           eyebrow: "Where should you go next?",
           title: "Keep exploring Simsaar Soft",
-          helper: "Internal links help you move faster and help search engines understand the site.",
+          helper:
+            "Internal links help you move faster and help search engines understand the site.",
         };
 
   return (
@@ -78,7 +83,7 @@ export function BlogInternalLinks({ locale }: BlogInternalLinksProps) {
             href={item.href}
             className={cn(
               "group flex flex-col gap-2 rounded-xl border border-white/10 bg-gradient-to-r",
-              "from-white/5 via-white/0 to-white/5 p-4 transition hover:-translate-y-1 hover:border-emerald-200/60 hover:from-emerald-500/10",
+              "from-white/5 via-white/0 to-white/5 p-4 transition hover:-translate-y-1 hover:border-emerald-200/60 hover:from-emerald-500/10"
             )}
           >
             <div className="flex items-center justify-between">
