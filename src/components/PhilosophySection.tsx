@@ -283,48 +283,7 @@ type Props = {
 //         const cx = (mcvs.clientWidth - off.width) / 2;
 //         const cy = (mcvs.clientHeight - off.height) / 2;
 
-        const drawProgress = (p: number) => {
-          mctx.clearRect(0, 0, mcvs.clientWidth, mcvs.clientHeight);
-
-          // --- fade dots when the word appears ---
-          const fadeStart = 0.92;
-          const fadeEnd = 0.99;
-          const dotsAlpha =
-            p <= fadeStart
-              ? 1
-              : Math.max(
-                  0,
-                  1 - (Math.min(p, fadeEnd) - fadeStart) / (fadeEnd - fadeStart)
-                );
-
-          if (dotsAlpha > 0) {
-            mctx.globalAlpha = dotsAlpha;
-            mctx.shadowColor = "var(--brand-primary)";
-            mctx.shadowBlur = 6;
-
-            for (let i = 0; i < chaosPts.length; i++) {
-              const p0 = chaosPts[i];
-              const tg = subset[i % subset.length];
-              const x = p0.x + (cx + tg.x - p0.x) * p;
-              const y = p0.y + (cy + tg.y - p0.y) * p;
-
-              mctx.fillStyle = "var(--brand-primary)";
-              mctx.fillRect(x, y, 2.2, 2.2);
-            }
-          }
-
-          if (p > 0.95) {
-            mctx.globalAlpha = 1;
-            mctx.shadowBlur = 10;
-            mctx.fillStyle = "#d4b87b";
-            mctx.font = "bold 130px Tajawal, sans-serif";
-            mctx.textAlign = "center";
-            mctx.textBaseline = "middle";
-            mctx.fillText(morphWord, mcvs.clientWidth / 2, mcvs.clientHeight / 2);
-          }
-        };
-
-const LOCALIZED_COPY = {
+        const LOCALIZED_COPY = {
   ar: {
     title: "كَثرة الحملات لا تصنع النمو… التركيز يفعل.",
     body: "نؤمن أن النمو لا يأتي من التحركات الكثيرة بل من نظام واحد يربط التقنية بالقرار والتسويق. لذلك نحلّل قبل أن نتحرك، ونراجع قبل أن نكرر — نمو يُدار بالعقل لا بالعشوائية.",
