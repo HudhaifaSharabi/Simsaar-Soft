@@ -7,22 +7,37 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { useLenis } from "lenis/react";
+import { usePathname } from "next/navigation";
+import clsx from "clsx";
 
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-// الأقسام الأساسية
+// ط·آ§ط¸â€‍ط·آ£ط¸â€ڑط·آ³ط·آ§ط¸â€¦ ط·آ§ط¸â€‍ط·آ£ط·آ³ط·آ§ط·آ³ط¸ظ¹ط·آ©
 const SECTION_DEFS = [
-  { id: "hero", label: { en: "Overview", ar: "الرئيسية" } },
-  { id: "philosophy", label: { en: "Philosophy", ar: "فلسفتنا" } },
-  { id: "how-we-work", label: { en: "How we work", ar: "كيف نعمل" } },
-  { id: "partners", label: { en: "Partners", ar: "الشركاء" } },
+  {
+    id: "hero",
+    label: { en: "Overview", ar: "نظرة عامة" },
+  },
+  {
+    id: "philosophy",
+    label: { en: "Philosophy", ar: "الفلسفة" },
+  },
+  {
+    id: "how-we-work",
+    label: { en: "How we work", ar: "كيف نعمل" },
+  },
+  {
+    id: "partners",
+    label: { en: "Partners", ar: "الشركاء" },
+  },
 ] as const;
 
 const NAV_COPY = {
   en: {
+    blog: "Blog",
     faq: "FAQ",
     reviews: "Reviews",
     evaluate: "Start Evaluation",
@@ -31,19 +46,24 @@ const NAV_COPY = {
     openMenu: "Open menu",
   },
   ar: {
+    blog: "المدونة",
     faq: "الأسئلة الشائعة",
-    reviews: "آراء العملاء",
-    evaluate: "ابدأ التقييم",
-    evaluateShort: "التقييم",
-    startCta: "ابدأ التقييم",
+    reviews: "المراجعات",
+    evaluate: "بدء التقييم",
+    evaluateShort: "تقييم",
+    startCta: "بدء التقييم",
     openMenu: "فتح القائمة",
   },
 } as const;
 
 export default function Navbar() {
   const { language } = useLanguage();
+  const pathname = usePathname();
   const locale = language === "ar" ? "ar" : "en";
   const copy = NAV_COPY[locale];
+  const isContentPage = pathname
+    ? /\/(blog|faq|evaluate)(\/|$)/.test(pathname)
+    : false;
   const sections = useMemo(
     () =>
       SECTION_DEFS.map((section) => ({
@@ -52,9 +72,14 @@ export default function Navbar() {
       })),
     [locale]
   );
+  const navSections = useMemo(
+    () => (isContentPage ? [] : sections),
+    [isContentPage, sections]
+  );
   const evaluateHref = `/${locale}/evaluate`;
   const faqHref = `/${locale}/faq`;
   const reviewsHref = `/${locale}/reviews`;
+  const blogHref = `/${locale}/blog`;
   const [mounted, setMounted] = useState(false);
   const [booted, setBooted] = useState(false);
   const [active, setActive] = useState<string>("hero");
@@ -65,7 +90,7 @@ export default function Navbar() {
   const linksRef = useRef(new Map<string, HTMLAnchorElement>());
 
   // -------------------------------
-  // 1. شريط التقدم عبر Lenis (بدون وميض)
+  // 1. ط·آ´ط·آ±ط¸ظ¹ط·آ· ط·آ§ط¸â€‍ط·ع¾ط¸â€ڑط·آ¯ط¸â€¦ ط·آ¹ط·آ¨ط·آ± Lenis (ط·آ¨ط·آ¯ط¸ث†ط¸â€  ط¸ث†ط¸â€¦ط¸ظ¹ط·آ¶)
   // -------------------------------
   const lenis = useLenis();
   const rafRef = useRef<number | null>(null);
@@ -95,13 +120,13 @@ export default function Navbar() {
   }, [lenis]);
 
   // -------------------------------
-  // 2. GSAP: لون الخلفية + إخفاء/إظهار الـ Navbar
+  // 2. GSAP: ط¸â€‍ط¸ث†ط¸â€  ط·آ§ط¸â€‍ط·آ®ط¸â€‍ط¸ظ¾ط¸ظ¹ط·آ© + ط·آ¥ط·آ®ط¸ظ¾ط·آ§ط·طŒ/ط·آ¥ط·آ¸ط¸â€،ط·آ§ط·آ± ط·آ§ط¸â€‍ط¸â‚¬ Navbar
   // -------------------------------
   useGSAP(
     () => {
-      if (!navRef.current) return;
+      if (!navRef.current || isContentPage) return;
 
-      // تغيير الخلفية عند التمرير
+      // ط·ع¾ط·ط›ط¸ظ¹ط¸ظ¹ط·آ± ط·آ§ط¸â€‍ط·آ®ط¸â€‍ط¸ظ¾ط¸ظ¹ط·آ© ط·آ¹ط¸â€ ط·آ¯ ط·آ§ط¸â€‍ط·ع¾ط¸â€¦ط·آ±ط¸ظ¹ط·آ±
       gsap.to(navRef.current, {
         backgroundColor: "var(--nav-bg)",
         borderColor: "var(--border)",
@@ -116,7 +141,7 @@ export default function Navbar() {
         },
       });
 
-      // إخفاء عند النزول / إظهار عند الصعود
+      // ط·آ¥ط·آ®ط¸ظ¾ط·آ§ط·طŒ ط·آ¹ط¸â€ ط·آ¯ ط·آ§ط¸â€‍ط¸â€ ط·آ²ط¸ث†ط¸â€‍ / ط·آ¥ط·آ¸ط¸â€،ط·آ§ط·آ± ط·آ¹ط¸â€ ط·آ¯ ط·آ§ط¸â€‍ط·آµط·آ¹ط¸ث†ط·آ¯
       ScrollTrigger.create({
         trigger: document.documentElement,
         start: "200px top",
@@ -146,7 +171,7 @@ export default function Navbar() {
   );
 
   // -------------------------------
-  // 3. حركة الحبة (pill) على الرابط النشط
+  // 3. ط·آ­ط·آ±ط¸ئ’ط·آ© ط·آ§ط¸â€‍ط·آ­ط·آ¨ط·آ© (pill) ط·آ¹ط¸â€‍ط¸â€° ط·آ§ط¸â€‍ط·آ±ط·آ§ط·آ¨ط·آ· ط·آ§ط¸â€‍ط¸â€ ط·آ´ط·آ·
   // -------------------------------
   useEffect(() => {
     const activeLink = linksRef.current.get(active);
@@ -171,9 +196,10 @@ export default function Navbar() {
   }, [locale]);
 
   // -------------------------------
-  // 4. تحديد القسم الحالي (IntersectionObserver)
+  // 4. ط·ع¾ط·آ­ط·آ¯ط¸ظ¹ط·آ¯ ط·آ§ط¸â€‍ط¸â€ڑط·آ³ط¸â€¦ ط·آ§ط¸â€‍ط·آ­ط·آ§ط¸â€‍ط¸ظ¹ (IntersectionObserver)
   // -------------------------------
   useEffect(() => {
+    if (!navSections.length) return undefined;
     const io = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -188,16 +214,16 @@ export default function Navbar() {
       { rootMargin: "-25% 0px -60% 0px", threshold: [0, 0.25, 0.5] }
     );
 
-    sections.forEach((s) => {
+    navSections.forEach((s) => {
       const el = document.getElementById(s.id);
       if (el) io.observe(el);
     });
 
     return () => io.disconnect();
-  }, [sections]);
+  }, [navSections]);
 
   // -------------------------------
-  // 5. تأثيرات الحركة العامة
+  // 5. ط·ع¾ط·آ£ط·آ«ط¸ظ¹ط·آ±ط·آ§ط·ع¾ ط·آ§ط¸â€‍ط·آ­ط·آ±ط¸ئ’ط·آ© ط·آ§ط¸â€‍ط·آ¹ط·آ§ط¸â€¦ط·آ©
   // -------------------------------
   useEffect(() => {
     setBooted(true);
@@ -210,12 +236,23 @@ export default function Navbar() {
     []
   );
 
+  const navClassNames = clsx(
+    "site-nav fixed top-0 z-[200] transform-gpu",
+    isContentPage
+      ? "inset-x-0 w-full translate-x-0"
+      : "left-1/2 w-[min(1200px,calc(100%-24px))] -translate-x-1/2",
+    mounted && !reducedMotion
+      ? "translate-y-0 opacity-100"
+      : "translate-y-[-100%] opacity-0",
+    "bg-transparent border-b border-transparent transition-all duration-300"
+  );
+
   // -------------------------------
-  // 6. المخرجات
+  // 6. ط·آ§ط¸â€‍ط¸â€¦ط·آ®ط·آ±ط·آ¬ط·آ§ط·ع¾
   // -------------------------------
   return (
     <>
-      {/* شريط التقدم */}
+      {/* ط·آ´ط·آ±ط¸ظ¹ط·آ· ط·آ§ط¸â€‍ط·ع¾ط¸â€ڑط·آ¯ط¸â€¦ */}
       <div
         aria-hidden
         className="fixed top-0 inset-x-0 z-[210] h-[2px] bg-[var(--brand-primary)] origin-left"
@@ -228,17 +265,20 @@ export default function Navbar() {
         }}
       />
 
-      {/* شريط التنقل */}
+      {/* ط·آ´ط·آ±ط¸ظ¹ط·آ· ط·آ§ط¸â€‍ط·ع¾ط¸â€ ط¸â€ڑط¸â€‍ */}
       <nav
         ref={navRef}
         aria-label="Main"
-        className={[
-          "site-nav fixed top-0 left-1/2 z-[200] w-[min(1200px,calc(100%-24px))] -translate-x-1/2 transform-gpu",
+        className={clsx(
+          "site-nav fixed top-0 z-[200] transform-gpu",
+          isContentPage
+            ? "inset-x-0 w-full translate-x-0"
+            : "left-1/2 w-[min(1200px,calc(100%-24px))] -translate-x-1/2",
           mounted && !reducedMotion
             ? "translate-y-0 opacity-100"
             : "translate-y-[-100%] opacity-0",
-          "bg-transparent border-b border-transparent transition-all duration-300",
-        ].join(" ")}
+          "bg-transparent border-b border-transparent transition-all duration-300"
+        )}
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link
@@ -255,33 +295,35 @@ export default function Navbar() {
             />
           </Link>
 
-          {/* روابط الديسكتوب */}
-          <div className="hidden md:flex relative items-center gap-1 bg-[var(--muted)]/50 dark:bg-white/5 p-1 rounded-full border border-[var(--border)] dark:border-white/10">
-            <span
-              ref={pillRef}
-              className="absolute z-0 h-[calc(100%-8px)] top-[4px] rounded-full bg-white dark:bg-white/10 shadow-md"
-              style={{ opacity: 0, willChange: "left, width" }}
-            />
-            {sections.map((s) => (
-              <a
-                key={s.id}
-                href={`#${s.id}`}
-                ref={(el) => {
-                  if (el) linksRef.current.set(s.id, el);
-                }}
-                className={[
-                  "relative z-10 px-4 py-1.5 text-sm rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]/60 transition-colors duration-200",
-                  active === s.id
-                    ? "text-[var(--brand-primary)] font-medium"
-                    : "text-[var(--foreground)]/70 dark:text-white/70 hover:text-[var(--foreground)] dark:hover:text-white",
-                ].join(" ")}
-              >
-                {s.label}
-              </a>
-            ))}
-          </div>
+          {/* ط·آ±ط¸ث†ط·آ§ط·آ¨ط·آ· ط·آ§ط¸â€‍ط·آ¯ط¸ظ¹ط·آ³ط¸ئ’ط·ع¾ط¸ث†ط·آ¨ */}
+          {navSections.length > 0 && (
+            <div className="hidden md:flex relative items-center gap-1 bg-[var(--muted)]/50 dark:bg-white/5 p-1 rounded-full border border-[var(--border)] dark:border-white/10">
+              <span
+                ref={pillRef}
+                className="absolute z-0 h-[calc(100%-8px)] top-[4px] rounded-full bg-white dark:bg-white/10 shadow-md"
+                style={{ opacity: 0, willChange: "left, width" }}
+              />
+              {navSections.map((s) => (
+                <a
+                  key={s.id}
+                  href={`#${s.id}`}
+                  ref={(el) => {
+                    if (el) linksRef.current.set(s.id, el);
+                  }}
+                  className={[
+                    "relative z-10 px-4 py-1.5 text-sm rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]/60 transition-colors duration-200",
+                    active === s.id
+                      ? "text-[var(--brand-primary)] font-medium"
+                      : "text-[var(--foreground)]/70 dark:text-white/70 hover:text-[var(--foreground)] dark:hover:text-white",
+                  ].join(" ")}
+                >
+                  {s.label}
+                </a>
+              ))}
+            </div>
+          )}
 
-          {/* عناصر التحكم */}
+          {/* ط·آ¹ط¸â€ ط·آ§ط·آµط·آ± ط·آ§ط¸â€‍ط·ع¾ط·آ­ط¸ئ’ط¸â€¦ */}
           <div className="flex items-center gap-2">
             <Suspense fallback={null}>
               <LanguageSwitcher
@@ -289,6 +331,13 @@ export default function Navbar() {
                 className="text-[var(--foreground)] dark:text-white border border-[var(--border)] dark:border-white/15 bg-[var(--muted)]/50 dark:bg-white/10"
               />
             </Suspense>
+
+            <Link
+              href={blogHref}
+              className="hidden sm:inline-flex items-center rounded-full px-4 py-2 text-sm font-medium border border-[var(--border)] dark:border-white/15 text-[var(--foreground)] dark:text-white hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] transition-colors"
+            >
+              {copy.blog}
+            </Link>
 
             <Link
               href={faqHref}
@@ -304,7 +353,7 @@ export default function Navbar() {
               {copy.evaluate}
             </Link>
 
-            {/* زر القائمة في الموبايل */}
+            {/* ط·آ²ط·آ± ط·آ§ط¸â€‍ط¸â€ڑط·آ§ط·آ¦ط¸â€¦ط·آ© ط¸ظ¾ط¸ظ¹ ط·آ§ط¸â€‍ط¸â€¦ط¸ث†ط·آ¨ط·آ§ط¸ظ¹ط¸â€‍ */}
             <button
               onClick={() => setOpen((v) => !v)}
               className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] dark:border-white/15 text-[var(--foreground)] dark:text-white/90 hover:bg-[var(--muted)] dark:hover:bg-white/10 focus:outline-none"
@@ -324,7 +373,7 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* قائمة الموبايل */}
+        {/* ط¸â€ڑط·آ§ط·آ¦ط¸â€¦ط·آ© ط·آ§ط¸â€‍ط¸â€¦ط¸ث†ط·آ¨ط·آ§ط¸ظ¹ط¸â€‍ */}
         <div
           id="mobile-menu"
           className={[
@@ -335,7 +384,7 @@ export default function Navbar() {
         >
           <div className="px-4 pb-4 pt-2">
             <div className="grid gap-2">
-              {sections.map((s) => (
+              {navSections.map((s) => (
                 <a
                   key={s.id}
                   href={`#${s.id}`}
@@ -356,6 +405,13 @@ export default function Navbar() {
                 className="inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm text-[var(--foreground)] dark:text-white/90 border border-[var(--border)] dark:border-white/15 hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] transition-colors"
               >
                 {copy.reviews}
+              </Link>
+              <Link
+                href={blogHref}
+                onClick={() => setOpen(false)}
+                className="inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm text-[var(--foreground)] dark:text-white/90 border border-[var(--border)] dark:border-white/15 hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] transition-colors"
+              >
+                {copy.blog}
               </Link>
               <Link
                 href={faqHref}

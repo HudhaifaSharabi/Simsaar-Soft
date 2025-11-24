@@ -38,10 +38,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const blogEntries = posts.flatMap((post) => {
     const slug = `/blog/${post.slug}`;
     const languages = buildLanguages(slug);
+    const lastModified = post.updatedAt ?? post.publishedAt;
 
     return locales.map<MetadataRoute.Sitemap[number]>((locale) => ({
       url: languages[locale],
-      lastModified: new Date(post.updatedAt),
+      lastModified: new Date(lastModified),
       changeFrequency: "monthly",
       priority: 0.6,
       alternates: { languages },

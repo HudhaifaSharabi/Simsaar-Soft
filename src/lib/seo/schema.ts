@@ -87,23 +87,40 @@ export const serviceSchema = (service: Service) => ({
   },
 });
 
-export const articleSchema = (post: Post) => ({
-  "@context": "https://schema.org",
-  "@type": "Article",
-  headline: post.title,
-  description: post.summary,
-  datePublished: post.publishedAt,
-  dateModified: post.updatedAt,
-  inLanguage: post.locale,
-  author: {
-    "@type": "Person",
-    name: post.author.name,
-    jobTitle: post.author.role,
-  },
-  publisher: { "@id": `${SITE_URL}/#organization` },
-  mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
-  image: `${SITE_URL}${post.hero}`,
-});
+const formatTimeRequired = (readTime: string) => {
+  const minutes = parseInt(readTime.match(/(\d+)/)?.[1] ?? "5", 10);
+  return `PT${minutes}M`;
+};
+
+export const articleSchema = (post: Post) => {
+  const dateModified = post.updatedAt ?? post.publishedAt;
+  const authorName = post.author?.name ?? BRAND_NAME;
+  const authorRole = post.author?.role ?? "Editor";
+  const locale = post.locale ?? "en";
+  const image =
+    post.image ?? post.hero ?? `${SITE_URL}/og?title=${encodeURIComponent(post.title)}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.summary ?? post.excerpt,
+    datePublished: post.publishedAt,
+    dateModified,
+    inLanguage: locale,
+    author: {
+      "@type": "Person",
+      name: authorName,
+      jobTitle: authorRole,
+    },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    mainEntityOfPage: `${SITE_URL}/${locale}/blog/${post.slug}`,
+    image: `${SITE_URL}${image}`,
+    articleSection: post.category,
+    keywords: post.tags,
+    timeRequired: formatTimeRequired(post.readTime),
+  };
+};
 
 export const faqSchema = (items: { question: string; answer: string }[]) => ({
   "@context": "https://schema.org",
@@ -119,4 +136,3 @@ export const toJsonLd = (schema: unknown) =>
   JSON.stringify(schema, (_, value) =>
     typeof value === "string" ? value : value,
   );
-

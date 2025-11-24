@@ -1,7 +1,7 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import Navbar from "@/components/Navbar";
 import EvaluationForm from "./EvaluationForm";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { Button } from "@/components/ui/button";
@@ -74,6 +74,7 @@ export default async function EvaluatePage({
       className="relative min-h-screen bg-[var(--background)] text-[var(--foreground)]"
     >
       <StructuredData id={`ld-evaluate-${normalizedLocale}`} data={structuredData} />
+      <Navbar />
       <section className="relative overflow-hidden border-b border-white/5 py-20 md:py-28">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top,_rgba(193,161,106,0.25),_transparent_60%)]" />
         <div className="mx-auto flex max-w-5xl flex-col gap-8 px-6 text-center text-white">

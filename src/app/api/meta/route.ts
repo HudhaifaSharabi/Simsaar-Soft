@@ -21,10 +21,10 @@ export async function GET() {
     })),
     articles: posts.map((post) => ({
       title: post.title,
-      summary: post.summary,
-      url: `${SITE_URL}/blog/${post.slug}`,
+      summary: post.summary ?? post.excerpt,
+      url: `${SITE_URL}/${post.locale ?? "en"}/blog/${post.slug}`,
       datePublished: post.publishedAt,
-      language: post.locale,
+      language: post.locale ?? "en",
     })),
     social: SOCIAL_PROFILES,
     lastUpdated: new Date().toISOString(),

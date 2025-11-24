@@ -616,19 +616,31 @@ export default function PhilosophySection({
         const drawProgress = (p: number) => {
           mctx.clearRect(0, 0, mcvs.clientWidth, mcvs.clientHeight);
 
-          // --- إصلاح: استخدام لون متغيّر ---
-          mctx.globalAlpha = 1;
-          mctx.shadowColor = "var(--brand-primary)";
-          mctx.shadowBlur = 6;
+          // Fade dots out once the word finishes forming so they disappear after scrolling.
+          const fadeStart = 0.88;
+          const fadeEnd = 0.98;
+          const dotsAlpha =
+            p <= fadeStart
+              ? 1
+              : Math.max(
+                  0,
+                  1 - (Math.min(p, fadeEnd) - fadeStart) / (fadeEnd - fadeStart),
+                );
 
-          for (let i = 0; i < chaosPts.length; i++) {
-            const p0 = chaosPts[i];
-            const tg = subset[i % subset.length];
-            const x = p0.x + (cx + tg.x - p0.x) * p;
-            const y = p0.y + (cy + tg.y - p0.y) * p;
+          if (dotsAlpha > 0) {
+            mctx.globalAlpha = dotsAlpha;
+            mctx.shadowColor = "var(--brand-primary)";
+            mctx.shadowBlur = 6;
 
-            mctx.fillStyle = "var(--brand-primary)"; // ذهبي
-            mctx.fillRect(x, y, 2.2, 2.2);
+            for (let i = 0; i < chaosPts.length; i++) {
+              const p0 = chaosPts[i];
+              const tg = subset[i % subset.length];
+              const x = p0.x + (cx + tg.x - p0.x) * p;
+              const y = p0.y + (cy + tg.y - p0.y) * p;
+
+              mctx.fillStyle = "var(--brand-primary)";
+              mctx.fillRect(x, y, 2.2, 2.2);
+            }
           }
 
           if (p > 0.95) {
