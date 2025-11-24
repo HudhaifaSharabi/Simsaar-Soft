@@ -3,70 +3,76 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
+
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const FOOTER_COPY = {
-  ar: {
-    strap: "Simsaar Soft",
-    title: "نخلق نموًا واعيًا",
-    subtitle: "شريك النمو التقني",
-    description:
-      "نربط التقنية والعمليات والتسويق في نظام واحد يقاس أسبوعيًا لنحافظ على نمو واعٍ ومستمر.",
-    climate: "بالعربية والإنجليزية • جذور محلية وإيقاع عالمي",
-    servicesHeading: "الخدمات",
-    focusHeading: "القطاعات",
-    linksHeading: "روابط سريعة",
-    services: [
-      "أنظمة النمو",
-      "تطبيقات الويب",
-      "تطبيقات الجوال",
-      "أتمتة العمليات",
-      "تقنيات التسويق",
-      "لوحات BI",
-    ],
-    focus: ["شركات SaaS", "متاجر إلكترونية", "قطاع FinTech", "المؤسسات الكبرى"],
-    quickLinks: [
-      { label: "من نحن", href: "#philosophy" },
-      { label: "كيف نعمل", href: "#how-we-work" },
-      { label: "التقييم", href: "/evaluate" },
-      { label: "آراء العملاء", href: "/reviews" },
-    ],
-    contact: [
-      { icon: Mail, label: "info@simsaarsoft.com" },
-      { icon: Phone, label: " 784200010 967+" },
-      { icon: MapPin, label: "اليمن" },
-    ],
-  },
   en: {
     strap: "Simsaar Soft",
-    title: "We craft conscious growth",
-    subtitle: "Your technical growth partner",
+    title: "We raise your operating level",
+    subtitle:
+      "Integrated partner across marketing, production, software, and ops",
     description:
-      "We connect operations, tech, and marketing into one measurable rhythm, reviewed weekly to keep growth intentional.",
-    climate: "Bilingual by design • Local roots, global rhythm",
+      "We run marketing, production, software, and operations as one system—under your brand or ours—with weekly reviews and accountable delivery.",
+    climate: "Bilingual by design. Local roots, global rhythm.",
     servicesHeading: "Services",
     focusHeading: "Focus",
     linksHeading: "Quick Links",
     services: [
-      "Growth Systems",
-      "Web Applications",
-      "Mobile Apps",
-      "Ops Automation",
-      "Marketing Tech",
-      "BI Dashboards",
+      "End-to-end marketing systems",
+      "Digital production & editing",
+      "Web & app development",
+      "Consulting & system design",
+      "White-label delivery",
     ],
-    focus: ["SaaS Companies", "E-commerce", "FinTech", "Enterprise"],
+    focus: ["SaaS companies", "E-commerce", "FinTech", "Enterprises & gov"],
     quickLinks: [
-      { label: "About", href: "#philosophy" },
-      { label: "How we work", href: "#how-we-work" },
-      { label: "Evaluation", href: "/evaluate" },
-      { label: "Reviews", href: "/reviews" },
+      { label: "Services", href: "/services" },
+      { label: "Blog", href: "/blog" },
       { label: "FAQ", href: "/faq" },
+      { label: "Reviews", href: "/reviews" },
+      { label: "Start Evaluation", href: "/evaluate" },
     ],
     contact: [
       { icon: Mail, label: "info@simsaarsoft.com" },
-      { icon: Phone, label: " 784200010 967+" },
-      { icon: MapPin, label: "Yemen" },
+      { icon: Phone, label: "+967 784200010" },
+      { icon: MapPin, label: "Yemen sana,a" },
+    ],
+  },
+  ar: {
+    strap: "Simsaar Soft",
+    title: "نرفع مستوى منظمتك",
+    subtitle: "شريك نمو تقني وتسويقي وتشغيلي",
+    description:
+      "نربط التسويق والإنتاج والتقنية والتشغيل في نظام واحد يقاس أسبوعيًا باسم الجهة أو باسم SimSaar. وضوح، مساءلة، وتسليم ثابت.",
+    climate: "ارفع مستوى عملك...أين كان احتاجك",
+    servicesHeading: "الخدمات",
+    focusHeading: "مجالات التركيز",
+    linksHeading: "روابط سريعة",
+    services: [
+      "أنظمة تسويق كاملة",
+      "إنتاج رقمي ومونتاج",
+      "تطوير مواقع وتطبيقات",
+      "استشارات وتصميم أنظمة",
+      "تشغيل White-label",
+    ],
+    focus: [
+      "شركات SaaS",
+      "التجارة الإلكترونية",
+      "التقنيات المالية",
+      "المؤسسات والهيئات",
+    ],
+    quickLinks: [
+      { label: "الخدمات", href: "/services" },
+      { label: "المدونة", href: "/blog" },
+      { label: "الأسئلة الشائعة", href: "/faq" },
+      { label: "المراجعات", href: "/reviews" },
+      { label: "بدء التقييم", href: "/evaluate" },
+    ],
+    contact: [
+      { icon: Mail, label: "info@simsaarsoft.com" },
+      { icon: Phone, label: "+967 784200010" },
+      { icon: MapPin, label: "اليمن صنعاء" },
     ],
   },
 } as const;
@@ -74,35 +80,31 @@ const FOOTER_COPY = {
 const Footer = () => {
   const { language } = useLanguage();
   const dir = language === "ar" ? "rtl" : "ltr";
-  const t = FOOTER_COPY[language];
+  const t = FOOTER_COPY[language === "ar" ? "ar" : "en"];
   const localePrefix = language === "ar" ? "/ar" : "/en";
-  const localizedQuickLinks = t.quickLinks.map((link) =>
-    link.href.startsWith("#")
-      ? link
-      : {
-          ...link,
-          href: `${localePrefix}${link.href}`,
-        }
-  );
+  const localizedQuickLinks = t.quickLinks.map((link) => ({
+    ...link,
+    href: `${localePrefix}${link.href}`,
+  }));
 
   return (
     <footer className="relative w-full overflow-hidden bg-[var(--background)] text-white">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(193,161,106,0.2),_transparent_55%)]" />
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/55 to-black/95" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(16,185,129,0.16),transparent_55%)]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[var(--background)]/80 to-[var(--background)]" />
       <div
-        className="absolute inset-0 opacity-30 mix-blend-screen"
+        className="absolute inset-0 opacity-20"
         style={{
           backgroundImage:
-            "linear-gradient(120deg, rgba(111,160,138,0.12) 0%, rgba(193,161,106,0.18) 100%)",
+            "linear-gradient(120deg, rgba(16,185,129,0.14) 0%, rgba(255,255,255,0.08) 100%)",
         }}
       />
 
       <div
         dir={dir}
-        className="relative z-10 mx-auto flex min-h-[70vh] w-full max-w-[1400px] flex-col gap-10 px-6 py-16 sm:px-10 lg:px-16"
+        className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col gap-10 px-6 py-16 sm:px-10 lg:px-12"
       >
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr]">
-          <div className="space-y-6 text-white">
+        <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr_1fr]">
+          <div className="space-y-6">
             <div className="flex items-center gap-3">
               <div className="rounded-2xl bg-white/5 p-3 backdrop-blur">
                 <Image

@@ -1,5 +1,5 @@
 import { BRAND_NAME, SITE_URL, SOCIAL_PROFILES } from "@/lib/seo/constants";
-import type { Service } from "@/data/services";
+import type { ServiceGroup } from "@/data/services";
 import type { Post } from "@/data/posts";
 
 type BreadcrumbItem = {
@@ -68,10 +68,10 @@ export const breadcrumbSchema = (items: BreadcrumbItem[]) => ({
   })),
 });
 
-export const serviceSchema = (service: Service) => ({
+export const serviceSchema = (service: ServiceGroup) => ({
   "@context": "https://schema.org",
   "@type": "Service",
-  name: service.name,
+  name: service.title,
   description: service.description,
   provider: { "@id": `${SITE_URL}/#organization` },
   areaServed: {

@@ -1,98 +1,189 @@
-export type Service = {
-  slug: string;
-  name: string;
+export type ServiceSlug =
+  | "marketing-systems"
+  | "digital-production"
+  | "software-development"
+  | "consulting"
+  | "white-label";
+
+export type ServiceGroup = {
+  slug: ServiceSlug;
+  title: string;
   summary: string;
   description: string;
-  kpis: string[];
-  deliverables: string[];
-  faq: { question: string; answer: string }[];
-  href: string;
+  heroIntro: string;
+  subServices: string[];
+  outcomes: string[];
+  workflow: string[];
+  proof?: string[];
 };
 
-export const services: Service[] = [
-  {
-    slug: "ops-automation",
-    name: "Ops Automation & ERPNext Enablement",
-    summary: "Unify finance, operations, and fulfillment flows into one bilingual operating brain.",
+export const serviceDetails: Record<ServiceSlug, ServiceGroup> = {
+  "marketing-systems": {
+    slug: "marketing-systems",
+    title: "End-to-End Marketing Systems",
+    summary: "نظام تسويق كامل—not حملات. تشغيل حقيقي باسمك.",
     description:
-      "We modernize ERPNext and adjacent stacks so finance, operations, and fulfillment teams share the exact same truth. Our pods redesign processes, automate approvals, and ship reporting that leadership can trust in both English and Arabic.",
-    kpis: ["Cycle time reduction", "Single source of truth dashboards", "Fewer manual escalations"],
-    deliverables: [
-      "Discovery of your existing ERPNext / SAP / Zoho footprint",
-      "Automation backlog with ROI callouts",
-      "Implementation sprints with bilingual QA",
-      "Executive dashboard and runbook",
+      "نصمّم ونشغّل نظام تسويق متكامل يربط الإعلانات، المحتوى، الـCRM، وتجربة العميل تحت نغمة براند واحدة. نشتغل باسم الجهة أو باسم SimSaar مع وضوح للأداء ومساءلة أسبوعية.",
+    heroIntro:
+      "Your organization doesn’t need campaigns. It needs a marketing system that works every day — باسمك، وبنبرة البراند الخاصة بك.",
+    subServices: [
+      "إدارة الحملات الإعلانية (Meta, Google, TikTok)",
+      "صناعة المحتوى اليومي",
+      "تصوير ومونتاج إعلانات احترافية",
+      "إدارة صفحات التواصل",
+      "خطة تسويقية + خارطة محتوى",
+      "دراسة السوق والجمهور",
+      "تحسين تجربة العميل",
+      "كتابة المحتوى الإعلاني",
+      "تشغيل التسويق بالكامل باسم الجهة أو SimSaar",
     ],
-    faq: [
-      {
-        question: "Do you replace ERPNext or improve what we already built?",
-        answer:
-          "We keep what works and modernize the rest. Our pods harden the data model, remove zombie automations, and build the reporting glue needed for revenue, finance, and ops leaders.",
-      },
-      {
-        question: "How fast can we see change?",
-        answer:
-          "You receive a mapped backlog in week two and the first live automation inside the first month. We never hide behind big-bang releases.",
-      },
+    outcomes: [
+      "زيادة التحويل مع هدر أقل",
+      "نبرة براند ثابتة في كل قناة",
+      "تشغيل باسم الجهة بوضوح كامل",
+      "رؤية دقيقة للأداء أسبوعيًا",
+      "تجربة عميل ذكية تقلل التسرب",
+      "نظام واحد بدل أدوات متناثرة",
     ],
-    href: "/services#ops-automation",
+    workflow: [
+      "Discovery & Evaluation",
+      "System Design & KPI Architecture",
+      "Content + Production Setup",
+      "Marketing Operations & CRM Automations",
+      "Performance Review & Improvement",
+    ],
+    proof: [
+      "تشغيل تسويق كامل مع تقارير أسبوعية",
+      "بناء journeys معززة بالـCRM",
+    ],
   },
-  {
-    slug: "product-experience",
-    name: "Product + Experience Engineering",
-    summary: "Design, build, and optimize web/app experiences tuned for Gulf audiences.",
+  "digital-production": {
+    slug: "digital-production",
+    title: "Full Digital Production",
+    summary: "الإنتاج البصري الذي يرفع نبرة البراند.",
     description:
-      "We craft Next.js, React Native, and WebGL experiences that feel premium, load fast on lower bandwidth, and support RTL interfaces out of the box. Every release ships with A/B testing hooks and instrumentation that ops can read.",
-    kpis: ["Lower LCP and CLS", "Faster shipping cadence", "Higher conversion rates"],
-    deliverables: [
-      "Experience blueprint + performance budget",
-      "Component library with RTL coverage",
-      "Launch checklist with CI-backed QA",
-      "Hand-off documentation for internal teams",
+      "ننتج الفيديو، الموشن، والقصص البصرية التي تدعم التسويق والمبيعات. كل قطعة محتوى جاهزة لإعادة الاستخدام في الإعلانات، الصفحات، والبريد.",
+    heroIntro:
+      "Production that sounds like your brand and ships fast — ريلز، موشن، وقصص مرئية تخدم التحويل.",
+    subServices: [
+      "ريلز وإعلانات قصيرة",
+      "Motion Graphics",
+      "Visual Storytelling",
+      "Scriptwriting + Creative Direction",
+      "براند تمبليت كامل",
     ],
-    faq: [
-      {
-        question: "Can you work alongside an existing product squad?",
-        answer:
-          "Yes. We pair with internal designers, PMs, and QA. Think of us as the senior partner that keeps momentum when hiring or budgets create gaps.",
-      },
-      {
-        question: "Do you support native mobile?",
-        answer:
-          "Most engagements focus on cross-platform web/mobile-first experiences, but we routinely integrate with native teams and build shared design systems.",
-      },
+    outcomes: [
+      "مكتبة محتوى جاهزة للحملات",
+      "إيقاع إنتاج ثابت بدون اختناقات",
+      "بصمة بصرية متناسقة",
+      "رسائل واضحة تدفع للشراء",
+      "تسليم بسرعات تناسب السوشال",
+      "تمبلتات تضبط النغمة لكل قناة",
     ],
-    href: "/services#experience",
+    workflow: [
+      "Creative Diagnosis",
+      "Storyboards + Scripts",
+      "Production & Editing",
+      "Versioning per Channel",
+    ],
+    proof: ["إطلاق مكتبات ريلز أسبوعية", "Storyboards معتمدة مسبقًا"],
   },
-  {
-    slug: "go-to-market",
-    name: "B2B Go-to-Market & Growth Systems",
-    summary: "Dial in messaging, funnels, and attribution that survive leadership reviews.",
+  "software-development": {
+    slug: "software-development",
+    title: "Tech & Software Development",
+    summary: "حلول تقنية تخدم النمو—not برمجة.",
     description:
-      "We blend technical marketing with revenue operations so founders, CMOs, and COOs see the same board-ready dashboards. Campaigns are built with Arabic + English scripts, and every asset is measurable from lead to renewal.",
-    kpis: ["Pipeline velocity", "Cost per qualified opportunity", "Sales cycle visibility"],
-    deliverables: [
-      "Messaging architecture and bilingual playbooks",
-      "Lifecycle experiments mapped to KPIs",
-      "Attribution-ready analytics + warehouse views",
-      "Enablement workflows for RevOps and Sales",
+      "نبني مواقع، لاندينغ، وتطبيقات تخدم التسويق والعمليات. نركز على السرعة، الاعتمادية، والتكامل مع الـCRM والبيانات.",
+    heroIntro:
+      "We ship reliable web experiences and systems that serve growth—not just code delivery.",
+    subServices: [
+      "مواقع Next.js / React",
+      "Landing Pages",
+      "أنظمة داخلية ERPNext / Frappe",
+      "تطبيقات Web & Mobile",
+      "Integrations APIs",
+      "أدوات تقنية لخدمة التسويق والمبيعات",
+      "تنفيذ White-label",
     ],
-    faq: [
-      {
-        question: "Is this a marketing agency engagement?",
-        answer:
-          "No. We connect product, marketing, and ops data so your in-house or agency partners can execute with clarity. We own the operating rhythm, not ad buying.",
-      },
-      {
-        question: "How do you ensure AI search readiness?",
-        answer:
-          "Every asset ships with structured data, conversational snippets, and machine-readable summaries so AI overviews and chat search engines can cite your brand.",
-      },
+    outcomes: [
+      "مواقع سريعة محسّنة للتحويل",
+      "تكامل نظيف مع الـCRM والبيانات",
+      "توثيق وحوكمة للكود",
+      "أدوات تشغيل تقلل العمل اليدوي",
+      "جاهزية أمنية وأداء مستقر",
+      "تسليم White-label عند الحاجة",
     ],
-    href: "/services#growth",
+    workflow: [
+      "Discovery & Architecture",
+      "Experience & Data Design",
+      "Build & Integrations",
+      "Testing, Handover, and Observability",
+    ],
+    proof: ["تطبيقات ERPNext مخصصة", "إطلاق صفحات عالية التحويل"],
   },
-];
+  consulting: {
+    slug: "consulting",
+    title: "Consulting & System Design",
+    summary: "استشارات مبنية على تشغيل—not كلام.",
+    description:
+      "نقيم وضع التسويق والتقنية، نحلل bottlenecks، ونصمم نظام تشغيل واضح. الناتج: قرارات واضحة، SOPs، وجدول مراجعات حقيقي.",
+    heroIntro:
+      "Clear operating system—not slides. Diagnostics، قرارات، وإيقاع عمل يرفع المستوى.",
+    subServices: [
+      "تقييم الوضع",
+      "تحليل bottlenecks",
+      "تصميم نظام تشغيل للتسويق + التقنية",
+      "إدارة أولويات العمل",
+      "تحسين تجربة العميل",
+      "SOPs كاملة",
+    ],
+    outcomes: [
+      "وضوح أولويات القيادة",
+      "خارطة نظام تشغيل واضحة",
+      "تجربة عميل محسّنة",
+      "إيقاع اجتماعات ومؤشرات محسوبة",
+      "تخفيف الهدر التشغيلي",
+      "تمكين الفرق الداخلية",
+    ],
+    workflow: [
+      "Diagnosis & Stakeholder Interviews",
+      "System Blueprint & KPIs",
+      "Execution Playbooks",
+      "Coaching & Governance",
+    ],
+    proof: ["خارطة نظام تشغيل", "إعداد KPIs واضحة"],
+  },
+  "white-label": {
+    slug: "white-label",
+    title: "White-Label Services",
+    summary: "نشتغل من وراء الكواليس للشركات.",
+    description:
+      "نشغّل التسويق، الإنتاج، والبرمجة بالكامل باسم شركتك. تواصل وسكوبات داخل قنواتك، مع حوكمة وتسليم ثابت.",
+    heroIntro:
+      "Your clients see your brand. We deliver تحت اسمك، مع جودة ثابتة وسرعات موثوقة.",
+    subServices: [
+      "تسويق كامل باسمهم",
+      "إنتاج محتوى",
+      "برمجة مواقع وأنظمة",
+      "إدارة مشاريع العملاء",
+      "تسليم ثابت الجودة",
+    ],
+    outcomes: [
+      "تشغيل موثوق بدون كشف الشريك",
+      "تسليم باسم الجهة",
+      "حوكمة وسكوبات واضحة",
+      "مكتبات محتوى جاهزة",
+      "تقارير قابلة لإرسال العميل",
+      "إدارة مشاريع end-to-end",
+    ],
+    workflow: [
+      "Alignment on Scope & Voice",
+      "Stealth Execution داخل قنواتك",
+      "تسليم موحد وتقارير قابلة للإرسال",
+      "مراجعات أداء وتحسين مستمر",
+    ],
+    proof: ["عمليات خلف الكواليس", "تقارير White-label جاهزة"],
+  },
+};
 
-export const getServiceBySlug = (slug: string) =>
-  services.find((service) => service.slug === slug);
-
+export const serviceCategories: ServiceGroup[] = Object.values(serviceDetails);

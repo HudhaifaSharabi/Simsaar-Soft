@@ -53,7 +53,7 @@ html.dark {
   --background: #080f0b; /* أسود داكن جداً (مثل الهيرو) */
   --foreground: #f0f0f0; /* أبيض خفيف (للنصوص) */
 
-  --card: #616c65; /* أسود أخف (للكروت) */
+  --card: #292f2b; /* أسود أخف (للكروت) */
   --card-foreground: var(--foreground);
 
   --popover: #0b120d;

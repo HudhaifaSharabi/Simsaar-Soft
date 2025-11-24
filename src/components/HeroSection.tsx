@@ -27,20 +27,21 @@ import { useRouter } from "next/navigation";
 //     cta2: "See how it works",
 //   },
 // } as const;
-const COPY = {
+
+export const COPY = {
   ar: {
-    hook: "نختار لننمو.",
-    h1a: "حوِّل عملك إلى نظام نموٍّ واعٍ",
-    h1b: "يربط التقنية بالاستراتيجية والنتائج الفعلية.",
-    sub: "شراكة محدودة — نظام واحد: تحليل + تشغيل + تسويق. مراجعة أسبوعية ونمو يُقاس بالأرقام.",
+    hook: "ارفع مستوى عملك… أيًّا كان احتياجك",
+    h1a: "نحوّل الفوضى إلى نظام واحد يحرك التسويق والتقنية والتشغيل معًا",
+    h1b: "نتيجة واضحة… بدون ضوضاء",
+    sub: "شراكة محدودة. نظام واحد. تقدّم يُقاس بالأرقام",
     cta1: "ابدأ تقييم الشراكة",
     cta2: "شاهد كيف نعمل",
   },
   en: {
-    hook: "We choose to grow.",
-    h1a: "Transform your business into a conscious growth system",
-    h1b: "where tech meets strategy and measurable results.",
-    sub: "Limited partnerships — One system: Analysis + Operations + Marketing. Weekly reviews, measurable growth.",
+    hook: "Elevate your business — whatever you need",
+    h1a: "We turn scattered work into one system that aligns marketing, tech, and operations",
+    h1b: "Clear progress. Zero noise",
+    sub: "Limited partnerships. One system. Measurable growth",
     cta1: "Start partnership assessment",
     cta2: "See how we work",
   },

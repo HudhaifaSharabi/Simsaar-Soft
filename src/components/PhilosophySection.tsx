@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useMemo, useRef } from "react";
 import gsap from "gsap";
@@ -283,16 +283,17 @@ type Props = {
 //         const cx = (mcvs.clientWidth - off.width) / 2;
 //         const cy = (mcvs.clientHeight - off.height) / 2;
 
-        const LOCALIZED_COPY = {
+export const LOCALIZED_COPY = {
   ar: {
-    title: "كَثرة الحملات لا تصنع النمو… التركيز يفعل.",
-    body: "نؤمن أن النمو لا يأتي من التحركات الكثيرة بل من نظام واحد يربط التقنية بالقرار والتسويق. لذلك نحلّل قبل أن نتحرك، ونراجع قبل أن نكرر — نمو يُدار بالعقل لا بالعشوائية.",
-    ctaLabel: "اكتشف كيف نحوِّل الفوضى إلى نمو منظّم ↓",
+    title: "المستوى لا يرتفع بالخدمات المفردة… بل بالطريقة التي تُقدَّم بها.",
+    body: "سواء احتجت خدمة واحدة، أو شراكة كاملة، أو تنفيذًا باسمك—المستوى يرتفع عندما يكون العمل واضحًا ومتقنًا ومتّسقًا. نحن لا نفرض طريقة واحدة، بل نرفع الجزء الذي تضعه بين أيدينا: محتوى، حملات، تشغيل، مواقع، أو إدارة تسويقية. المهم أن يظهر عملك كما يليق… ويُنفَّذ كما يجب.",
+    ctaLabel: "شاهد كيف نرفع مستوى عملك—أيًّا كان احتياجك ↓",
   },
   en: {
-    title: "Campaign volume never creates growth—clarity and focus do.",
-    body: "Real scale comes from a single operating rhythm that links technology, marketing, and decisive leadership. We diagnose first, design the rituals second, and only scale when every signal is trustworthy.",
-    ctaLabel: "See how we turn chaos into disciplined growth ↓",
+    title:
+      "Your level doesn’t rise by adding services—only by elevating how they’re done.",
+    body: "Whether you need one service, a full partnership, or white-label execution—your level rises when the work becomes clear, consistent, and well-executed. We don’t force one model; we elevate the part you trust us with: content, campaigns, ops, websites, or marketing leadership. The goal is simple: your work should look right… and be done right.",
+    ctaLabel: "See how we elevate your work—whatever the need ↓",
   },
 } as const;
 
@@ -583,7 +584,7 @@ export default function PhilosophySection({
               ? 1
               : Math.max(
                   0,
-                  1 - (Math.min(p, fadeEnd) - fadeStart) / (fadeEnd - fadeStart),
+                  1 - (Math.min(p, fadeEnd) - fadeStart) / (fadeEnd - fadeStart)
                 );
 
           if (dotsAlpha > 0) {
@@ -609,7 +610,11 @@ export default function PhilosophySection({
             mctx.font = "bold 130px Tajawal, sans-serif";
             mctx.textAlign = "center";
             mctx.textBaseline = "middle";
-            mctx.fillText(morphWord, mcvs.clientWidth / 2, mcvs.clientHeight / 2);
+            mctx.fillText(
+              morphWord,
+              mcvs.clientWidth / 2,
+              mcvs.clientHeight / 2
+            );
           }
         };
 
