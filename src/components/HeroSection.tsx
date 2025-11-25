@@ -280,8 +280,8 @@ export default function HeroSection() {
               aria-label={t.cta2}
               size="lg"
               variant="ghost"
-              className="rounded-full px-8 py-5 sm:px-9 sm:py-6 text-white border border-white/30 bg-white/10 hover:bg-white/16 hover:border-white/60 backdrop-blur w-full "
-              onClick={() => go("plan")}
+              className="rounded-full px-6 py-4 text-white border border-white/30 bg-white/10 hover:bg-white/16 hover:border-white/60 backdrop-blur w-full max-w-[360px] sm:max-w-none sm:w-auto sm:px-9 sm:py-5 text-sm sm:text-base"
+              onClick={() => go("how-we-work")}
             >
               {t.cta2}
             </Button>
