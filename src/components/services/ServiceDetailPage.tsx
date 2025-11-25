@@ -26,7 +26,7 @@ export default function ServiceDetailPage({ detail }: ServiceDetailPageProps) {
   const meetingHref = "mailto:hello@simsaarsoft.com";
 
   const heroFade = useFadeUp();
-  const heroParallax = useParallax({ scrub: true });
+  const heroParallax = useParallax<HTMLDivElement>({ scrub: true });
   const itemsStagger = useStagger({ stagger: 0.12, y: 22 });
   const outcomesStagger = useStagger({ stagger: 0.1, x: 18, y: 0 });
   const workflowStagger = useStagger({ stagger: 0.1, y: 18 });

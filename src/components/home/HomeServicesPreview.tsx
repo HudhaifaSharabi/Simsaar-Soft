@@ -8,7 +8,7 @@ import { serviceCategories } from "@/data/services";
 
 export default function HomeServicesPreview() {
   const listStagger = useStagger({ stagger: 0.1, x: 28, y: 0 });
-  const bgParallax = useParallax({ scrub: true });
+  const bgParallax = useParallax<HTMLDivElement>({ scrub: true });
 
   return (
     <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 p-6 text-white shadow-[0_18px_60px_rgba(0,0,0,0.45)] md:p-8">

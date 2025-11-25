@@ -4,7 +4,7 @@ import ServicesPageClient from "@/components/services/ServicesPageClient";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { serviceCategories } from "@/data/services";
 import { buildCanonical, getOgImage } from "@/lib/seo";
-import { BRAND_NAME } from "@/lib/seo/constants";
+import { BRAND_NAME, SITE_URL } from "@/lib/seo/constants";
 import { breadcrumbSchema, webPageSchema } from "@/lib/seo/schema";
 
 const title = `Services | ${BRAND_NAME}`;

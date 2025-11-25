@@ -82,7 +82,7 @@ export const serviceSchema = (service: ServiceGroup) => ({
     "@type": "Offer",
     price: "Contact for estimate",
     priceCurrency: "USD",
-    url: `${SITE_URL}${service.href}`,
+    url: `${SITE_URL}/services/${service.slug}`,
     availability: "https://schema.org/InStock",
   },
 });

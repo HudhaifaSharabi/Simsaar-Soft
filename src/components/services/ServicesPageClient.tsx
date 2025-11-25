@@ -11,6 +11,7 @@ import {
   Check,
 } from "lucide-react";
 import { useMemo } from "react";
+import type { JSX } from "react";
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -55,7 +56,7 @@ export default function ServicesPageClient() {
   const talkHref = "mailto:hello@simsaarsoft.com";
 
   const heroFade = useFadeUp({ y: 26 });
-  const heroParallax = useParallax({ scrub: true });
+  const heroParallax = useParallax<HTMLDivElement>({ scrub: true });
   const gridStagger = useStagger({ stagger: 0.12, y: 28 });
   const whyStagger = useStagger({ stagger: 0.12, y: 18 });
   const timelineStagger = useStagger({ stagger: 0.1, x: 20, y: 0 });

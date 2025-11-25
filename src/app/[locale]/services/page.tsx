@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import ServicesPageClient from "@/components/services/ServicesPageClient";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { serviceCategories } from "@/data/services";
-import { getDictionary } from "@/lib/get-dictionary";
 import { normalizeLocale } from "@/lib/i18n";
 import { buildCanonical, getOgImage } from "@/lib/seo";
 import { BRAND_NAME } from "@/lib/seo/constants";

@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useCallback, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -23,18 +23,27 @@ type ScrollOptions = {
 const canAnimate = () => typeof window !== "undefined";
 
 function useGsapEffect<T extends HTMLElement>(
-  effect: (element: T) => gsap.Context | void,
-  deps: unknown[] = []
+  effect: (element: T) => gsap.Context | void
 ) {
-  const ref = useRef<T | null>(null);
+  const ctxRef = useRef<gsap.Context | void>(undefined);
 
-  useLayoutEffect(() => {
-    if (!canAnimate()) return undefined;
-    const el = ref.current;
-    if (!el) return undefined;
-    const ctx = effect(el);
-    return () => ctx?.revert?.();
-  }, deps);
+  const ref = useCallback(
+    (node: T | null) => {
+      ctxRef.current?.revert?.();
+      ctxRef.current = undefined;
+
+      if (!node || !canAnimate()) return;
+      ctxRef.current = effect(node);
+    },
+    [effect]
+  );
+
+  useLayoutEffect(
+    () => () => {
+      ctxRef.current?.revert?.();
+    },
+    []
+  );
 
   return ref;
 }
@@ -109,8 +118,8 @@ export function useScaleIn(options: ScrollOptions = {}) {
   );
 }
 
-export function useParallax(options: ScrollOptions = {}) {
-  return useGsapEffect<HTMLElement>((el) =>
+export function useParallax<T extends HTMLElement = HTMLElement>(options: ScrollOptions = {}) {
+  return useGsapEffect<T>((el) =>
     gsap.context(() => {
       gsap.fromTo(
         el,

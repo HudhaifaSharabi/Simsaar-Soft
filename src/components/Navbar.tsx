@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import { useEffect } from "react";
+import { Suspense, useEffect, useState } from "react";
 import clsx from "clsx";
 import { usePathname } from "next/navigation";
 
@@ -102,10 +101,12 @@ export default function Navbar() {
         </div>
 
         <div className="flex flex-1 items-center justify-end gap-2 md:gap-3">
-          <LanguageSwitcher
-            mode="nav"
-            className="text-[var(--foreground)] dark:text-white border border-[var(--border)] dark:border-white/15 bg-[var(--muted)]/50 dark:bg-white/10"
-          />
+          <Suspense fallback={null}>
+            <LanguageSwitcher
+              mode="nav"
+              className="text-[var(--foreground)] dark:text-white border border-[var(--border)] dark:border-white/15 bg-[var(--muted)]/50 dark:bg-white/10"
+            />
+          </Suspense>
           <Link
             href={ctaLink.href}
             className="hidden md:inline-flex items-center rounded-full px-4 py-2 text-sm font-bold bg-[var(--brand-primary)] text-[var(--brand-dark)] hover:bg-[var(--brand-accent)] transition-colors shadow-[0_6px_20px_rgba(16,185,129,0.35)]"

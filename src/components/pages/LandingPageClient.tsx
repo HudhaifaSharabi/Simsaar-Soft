@@ -351,7 +351,6 @@ import HeroSection from "@/components/HeroSection";
 import Footer from "@/components/Footer";
 
 import PhilosophySection from "@/components/PhilosophySection";
-import HomeServicesPreview from "@/components/home/HomeServicesPreview";
 import HowWeWorkSection from "@/components/HowWeWorkSection";
 import FinalCtaSection from "@/components/FinalCtaSection"; // 1. استيراد المكون الجديد
 import PartnersSection from "@/components/PartnersSection";
