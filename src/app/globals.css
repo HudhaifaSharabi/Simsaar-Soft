@@ -76,9 +76,23 @@ body {
   font-family: var(--font-arabic);
   overflow-x: hidden;
   overflow-y: auto;
-  scrollbar-width: auto;
-  -ms-overflow-style: auto;
+  scrollbar-width: none; /* Firefox: hide scrollbar */
+  -ms-overflow-style: none; /* IE/Edge: hide scrollbar */
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html {
+  overflow-y: auto;
+  scrollbar-width: none; /* Firefox: hide scrollbar */
+  -ms-overflow-style: none; /* IE/Edge: hide scrollbar */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none; /* Chrome/Safari: hide scrollbar */
+  width: 0;
+  height: 0;
 }
 
 body:lang(en) {
