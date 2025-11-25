@@ -703,7 +703,10 @@ export default function PhilosophySection({
 
       {/* content */}
       <div className="philo-content relative z-20 container mx-auto px-6 text-center py-28">
-        <h2 className="text-3xl md:text-5xl font-bold text-[#1A1A1A] dark:text-[var(--brand-primary)] leading-tight mb-6 transition-colors duration-300">
+        <h2
+          className="text-3xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-[var(--foreground)] to-[var(--foreground)]/70 dark:from-[var(--brand-primary)] dark:to-[var(--brand-glow)] leading-normal md:leading-normal"
+          style={{ textWrap: "balance" }}
+        >
           {resolvedTitle}
         </h2>
 

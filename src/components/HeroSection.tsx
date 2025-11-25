@@ -162,22 +162,24 @@ export default function HeroSection() {
         {/* Mobile mask */}
         <div className="grid place-items-center min-h-screen">
           <svg
-            viewBox="0 0 16 24"
-            preserveAspectRatio="xMidYMid meet" // يحافظ على التمركز داخل الحاوية
-            className="w-auto h-[clamp(460px,460vh,520px)] md:hidden"
+            viewBox="0 0 16 28" // لا تغيّره
+            preserveAspectRatio="xMidYMid meet"
+            className="w-auto h-[clamp(620px,78vh,780px)] md:hidden" // ← فقط زيادة الطول هنا
           >
             <defs>
               <clipPath id="clipPathMobile">
                 <path
-                  d="M 0 2 
-             Q 0 0 2 0 
-             L 14 0 
-             Q 16 0 16 2 
-             L 16 22 
-             Q 16 24 14 24 
-             L 2 24 
-             Q 0 24 0 22 
-             Z"
+                  d="
+            M 0 2 
+            Q 0 0 2 0 
+            L 14 0 
+            Q 16 0 16 2 
+            L 16 22 
+            Q 16 24 14 24 
+            L 2 24 
+            Q 0 24 0 22 
+            Z
+          "
                 />
               </clipPath>
             </defs>
@@ -186,7 +188,7 @@ export default function HeroSection() {
               x="0"
               y="0"
               width="16"
-              height="24"
+              height="28" // ثابت.. لا تغيّره
               clipPath="url(#clipPathMobile)"
             >
               <div
@@ -280,8 +282,8 @@ export default function HeroSection() {
               aria-label={t.cta2}
               size="lg"
               variant="ghost"
-              className="rounded-full px-6 py-4 text-white border border-white/30 bg-white/10 hover:bg-white/16 hover:border-white/60 backdrop-blur w-full max-w-[360px] sm:max-w-none sm:w-auto sm:px-9 sm:py-5 text-sm sm:text-base"
-              onClick={() => go("how-we-work")}
+              className="rounded-full px-8 py-5 sm:px-9 sm:py-6 text-white border border-white/30 bg-white/10 hover:bg-white/16 hover:border-white/60 backdrop-blur w-full "
+              onClick={() => go("plan")}
             >
               {t.cta2}
             </Button>

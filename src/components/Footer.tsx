@@ -102,13 +102,13 @@ const Footer = () => {
 
   return (
     <footer className="relative w-full overflow-hidden bg-[var(--background)] text-white">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(16,185,129,0.16),transparent_55%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,255,255,0.08),transparent_55%)]" />
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[var(--background)]/80 to-[var(--background)]" />
       <div
         className="absolute inset-0 opacity-20"
         style={{
           backgroundImage:
-            "linear-gradient(120deg, rgba(16,185,129,0.14) 0%, rgba(255,255,255,0.08) 100%)",
+            "linear-gradient(120deg,rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.08) 100%)",
         }}
       />
 
