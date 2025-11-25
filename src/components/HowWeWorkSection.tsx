@@ -265,7 +265,6 @@ const LOCAL_COPY = {
   },
 } as const;
 
-
 const HowWeWorkSection = () => {
   const container = useRef<HTMLDivElement>(null);
   const { language } = useLanguage();
@@ -409,7 +408,7 @@ const HowWeWorkSection = () => {
                 </div>
                 <div className="relative w-40 h-40 md:w-[520px] md:h-[520px] bg-[#ff9376] dark:bg-black/20 dark:ring-1 dark:ring-[var(--brand-accent)]/30 rounded-full shadow-lg flex items-center justify-center transition-colors duration-300">
                   <Image
-                    src="/mony.png"
+                    src="/inside.png"
                     alt={
                       isAr
                         ? "ØµÙØ±Ø© ØªÙØ¶ÙØ­ÙØ© ÙÙÙÙØ²Ø§ÙÙØ©"

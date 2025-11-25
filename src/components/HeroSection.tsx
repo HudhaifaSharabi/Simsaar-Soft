@@ -164,7 +164,7 @@ export default function HeroSection() {
           <svg
             viewBox="0 0 16 24"
             preserveAspectRatio="xMidYMid meet" // يحافظ على التمركز داخل الحاوية
-            className="w-auto h-[clamp(560px,560vh,620px)] md:hidden"
+            className="w-auto h-[clamp(460px,460vh,520px)] md:hidden"
           >
             <defs>
               <clipPath id="clipPathMobile">

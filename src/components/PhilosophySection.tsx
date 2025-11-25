@@ -285,9 +285,9 @@ type Props = {
 
 export const LOCALIZED_COPY = {
   ar: {
-    title: "المستوى لا يرتفع بالخدمات المفردة… بل بالطريقة التي تُقدَّم بها.",
-    body: "سواء احتجت خدمة واحدة، أو شراكة كاملة، أو تنفيذًا باسمك—المستوى يرتفع عندما يكون العمل واضحًا ومتقنًا ومتّسقًا. نحن لا نفرض طريقة واحدة، بل نرفع الجزء الذي تضعه بين أيدينا: محتوى، حملات، تشغيل، مواقع، أو إدارة تسويقية. المهم أن يظهر عملك كما يليق… ويُنفَّذ كما يجب.",
-    ctaLabel: "شاهد كيف نرفع مستوى عملك—أيًّا كان احتياجك ↓",
+    title: "المستوى لا يرتفع بالخدمات المفردة… بل بالطريقة التي تُقدَّم بها ",
+    body: "سواء احتجت خدمة واحدة، أو شراكة كاملة، أو تنفيذًا باسمك—المستوى يرتفع عندما يكون العمل واضحًا ومتقنًا ومتّسقًا. نحن لا نفرض طريقة واحدة، بل نرفع الجزء الذي تضعه بين أيدينا: محتوى، حملات، تشغيل، مواقع، أو إدارة تسويقية. المهم أن يظهر عملك كما يليق… ويُنفَّذ كما يجب  ",
+    ctaLabel: "شاهد كيف نرفع مستوى عملك—أيًّا كان احتياجك ",
   },
   en: {
     title:
@@ -703,32 +703,8 @@ export default function PhilosophySection({
 
       {/* content */}
       <div className="philo-content relative z-20 container mx-auto px-6 text-center py-28">
-        <h2
-          className="philo-title font-extrabold leading-[1.15] mx-auto"
-          style={{
-            fontSize: "clamp(1.8rem,3.6vw,3rem)",
-            maxWidth: "56rem",
-            lineHeight: 1.12,
-            WebkitTextStroke: "0px",
-          }}
-        >
-          {words.map((w, i) => (
-            <span
-              key={i}
-              className="philo-word inline-block mr-1"
-              style={{
-                // --- إصلاح: استخدام لون متغيّر (الذهبي يبدو جيداً في الوضعين) ---
-                backgroundImage:
-                  "linear-gradient(90deg, var(--brand-primary) 0%, #FFFFFF 45%, var(--brand-accent) 100%)",
-                WebkitBackgroundClip: "text",
-                backgroundClip: "text",
-                color: "transparent",
-                textShadow: "0 6px 28px rgba(0,0,0,0.45)",
-              }}
-            >
-              {w}
-            </span>
-          ))}
+        <h2 className="text-3xl md:text-5xl font-bold text-[#1A1A1A] dark:text-[var(--brand-primary)] leading-tight mb-6 transition-colors duration-300">
+          {resolvedTitle}
         </h2>
 
         {/* growth area panel (lighter) */}

@@ -1,9 +1,7 @@
 
 import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
-import { ReactLenis } from "lenis/react";
 
-import ScrollProgressSync from "@/components/ScrollProgressSync";
 import GradientWash from "@/components/loading/GradientWash";
 import LogoStrokeLoader from "@/components/loading/LogoStrokeLoader";
 import TopProgress from "@/components/loading/TopProgress";
@@ -65,10 +63,7 @@ export default async function LocaleLayout({
       >
         <LogoStrokeLoader />
         <LanguageProvider initialLanguage={normalizedLocale}>
-          <ReactLenis root options={{ lerp: 0.1, smoothWheel: true }}>
-            <ScrollProgressSync />
-            {children}
-          </ReactLenis>
+          {children}
         </LanguageProvider>
       </ThemeProvider>
     </>
