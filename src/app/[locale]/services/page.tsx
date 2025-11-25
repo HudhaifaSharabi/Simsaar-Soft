@@ -3,9 +3,10 @@ import type { Metadata } from "next";
 import ServicesPageClient from "@/components/services/ServicesPageClient";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { serviceCategories } from "@/data/services";
+import { getDictionary } from "@/lib/get-dictionary";
 import { normalizeLocale } from "@/lib/i18n";
-import { buildCanonical, getOgImage } from "@/lib/seo";
-import { BRAND_NAME } from "@/lib/seo/constants";
+import { buildCanonical, getOgImage, getSeoValue } from "@/lib/seo";
+import { BRAND_NAME, SITE_URL } from "@/lib/seo/constants";
 import { breadcrumbSchema, webPageSchema } from "@/lib/seo/schema";
 
 type PageParams = Promise<{ locale: string }>;
@@ -17,9 +18,14 @@ export const generateMetadata = async ({
 }): Promise<Metadata> => {
   const { locale } = await params;
   const normalizedLocale = normalizeLocale(locale);
-  const title = `Services | ${BRAND_NAME}`;
+  const dictionary = await getDictionary(normalizedLocale);
+
+  const title =
+    getSeoValue(dictionary, normalizedLocale, "seo.services.title") ||
+    `Services | ${BRAND_NAME}`;
   const description =
-    "النظام الواحد للتسويق والإنتاج والتقنية والاستشارات وتشغيل الـ White-label. نرفع مستوى منظمتك باسمك، مع وضوح ومساءلة ونتائج قابلة للقياس.";
+    getSeoValue(dictionary, normalizedLocale, "seo.services.description") ||
+    "Services across marketing systems, production, software, consulting, and white-label.";
   const canonicalPath = `/${normalizedLocale}/services`;
   const ogImage = getOgImage(title);
 
@@ -50,18 +56,29 @@ export default async function ServicesPage({
 }) {
   const { locale } = await params;
   const normalizedLocale = normalizeLocale(locale);
+  const dictionary = await getDictionary(normalizedLocale);
+
+  const title =
+    getSeoValue(dictionary, normalizedLocale, "seo.services.title") ||
+    `Services | ${BRAND_NAME}`;
+  const description =
+    getSeoValue(dictionary, normalizedLocale, "seo.services.description") ||
+    "Services across marketing systems, production, software, consulting, and white-label.";
   const canonical = buildCanonical(`/${normalizedLocale}/services`);
+  const homeLabel =
+    getSeoValue(dictionary, normalizedLocale, "seo.breadcrumb.home") || "Home";
+  const servicesLabel =
+    getSeoValue(dictionary, normalizedLocale, "seo.breadcrumb.services") || "Services";
 
   const structuredData = [
     webPageSchema({
-      title: `Services | ${BRAND_NAME}`,
-      description:
-        "النظام الواحد للتسويق والإنتاج والتقنية والاستشارات وتشغيل الـ White-label. نرفع مستوى منظمتك باسمك، مع وضوح ومساءلة ونتائج قابلة للقياس.",
+      title,
+      description,
       url: canonical,
     }),
     breadcrumbSchema([
-      { name: "Home", url: buildCanonical(`/${normalizedLocale}`) },
-      { name: "Services", url: canonical },
+      { name: homeLabel, url: buildCanonical(`/${normalizedLocale}`) },
+      { name: servicesLabel, url: canonical },
     ]),
     ...serviceCategories.map((service) => ({
       "@context": "https://schema.org",
@@ -69,7 +86,7 @@ export default async function ServicesPage({
       name: service.title,
       description: service.description,
       serviceType: "B2B Services",
-      provider: { "@id": `${buildCanonical("")}#organization` },
+      provider: { "@id": `${SITE_URL}/#organization` },
       areaServed: {
         "@type": "GeoShape",
         addressCountry: ["SA", "AE", "QA", "KW", "BH", "OM"],
