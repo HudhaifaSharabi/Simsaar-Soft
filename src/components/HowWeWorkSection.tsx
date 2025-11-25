@@ -212,58 +212,59 @@ const LOCAL_COPY = {
   ar: {
     title: "كيف نعمل",
     subtitle:
-      "نبدأ بالوضوح: كل أسبوع نربط التقنية والعمليات والتسويق في مسار واحد يقاس لحظيًا.",
+      "أسلوبٌ واحد يرفع مستوى ما نعمل عليه—سواء كان تسويقًا، محتوى، إنتاجًا، أو حضورًا رقميًا—ويقدَّم باسم الجهة بأسلوب متقن وواضح.",
     problems: [
       {
-        title: "لوحة تشغيل واحدة للجميع",
+        title: "اتجاه واضح قبل التنفيذ",
         description:
-          "نثبت لوحة تشغيل تجعل القيادة والتنفيذ يعملان على نفس الأرقام في اللحظة نفسها.",
+          "نبدأ بضبط الاتجاه: ماذا نرفع؟ ولماذا؟ وما النتيجة المتوقعة؟ خطة مختصرة، مفهوم واحد، ورسالة ثابتة تسبق أي خطوة تنفيذية.",
       },
       {
-        title: "مؤشرات متوازنة أسبوعيًا",
+        title: "تنفيذ يظهر كأنه من داخل الجهة",
         description:
-          "نعيد تعريف مؤشرات الأداء حول مؤشر موحد، ثم نضبط الطقوس والاجتماعات الأسبوعية حوله.",
+          "ننتج الإعلانات، المقاطع، الصفحات، والمحتوى بأسلوب منسجم مع هوية الجهة… تنفيذ كامل يعمل باسم العميل دون أي ظهور لفريق سمسار.",
       },
       {
-        title: "إزالة الاختناقات قبل النمو",
+        title: "معالجة الفوضى… ورفع المستوى",
         description:
-          "نزيل العوائق عبر أتمتة العمليات وتنظيف الـCRM وتمكين الفريق قبل زيادة أي إنفاق تسويقي.",
+          "نرتّب الملفات، الهويات، الحملات، التسميات، والجداول. نُصلح قبل أن نُنفّذ، ونُتقن قبل أن نُسرّع. هذا ما يجعل المخرجات ترتفع بمستوى يفوق المتوقع.",
       },
       {
-        title: "قرارات مبنية على الإشارة",
+        title: "تطوير مستمر—not أداء لحظة",
         description:
-          "نحوّل الجداول المتفرقة إلى تدفقات بيانات مباشرة، حتى يعتمد القرار على إشارة موثوقة وليست حدسًا.",
+          "نراقب النتيجة أسبوعيًا، نعدّل، نُحسّن، ونبني أسلوبًا مستقرًا يجعل العمل يرتفع باستمرار بدل أن يتذبذب مع كل حملة جديدة.",
       },
     ],
   },
   en: {
-    title: "How we operate",
+    title: "How we work",
     subtitle:
-      "Clarity first—each sprint blends ops, tech, and marketing into one measurable rhythm.",
+      "One methodology that elevates whatever you assign to us—marketing, content, production, or digital presence—delivered fully under your brand.",
     problems: [
       {
-        title: "One operating dashboard",
+        title: "Direction before execution",
         description:
-          "We install a shared view so leadership and execution teams read the same numbers in real time.",
+          "We begin by defining what must be elevated, why it matters, and what outcome is expected. One message, one plan, one clear direction.",
       },
       {
-        title: "Aligned weekly KPIs",
+        title: "Execution that looks internal, not outsourced",
         description:
-          "We reframe metrics around a single north-star and design weekly rituals that reinforce it.",
+          "We produce ads, videos, pages, and content in a way that blends naturally with your brand—full delivery with zero visible footprint from our team.",
       },
       {
-        title: "Remove bottlenecks before scaling",
+        title: "Fix the chaos… then elevate",
         description:
-          "We automate workflows, clean the CRM, and enable teams before we increase any acquisition budget.",
+          "We organize assets, naming, files, campaigns, and workflows. We fix before we build—and polish before we scale—so the output rises far above market level.",
       },
       {
-        title: "Signals, not guesses",
+        title: "Continuous elevation—not one-time performance",
         description:
-          "We turn scattered spreadsheets into living pipelines so every decision is triggered by a reliable signal.",
+          "We track progress weekly, refine, improve, and stabilize the system so results rise consistently instead of spiking randomly.",
       },
     ],
   },
 } as const;
+
 
 const HowWeWorkSection = () => {
   const container = useRef<HTMLDivElement>(null);
