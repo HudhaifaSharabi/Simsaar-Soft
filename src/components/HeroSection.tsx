@@ -30,18 +30,18 @@ import { useRouter } from "next/navigation";
 
 export const COPY = {
   ar: {
-    hook: "ارفع مستوى عملك… أيًّا كان احتياجك",
-    h1a: "نحوّل الفوضى إلى نظام واحد يحرك التسويق والتقنية والتشغيل معًا",
-    h1b: "نتيجة واضحة… بدون ضوضاء",
-    sub: "شراكة محدودة. نظام واحد. تقدّم يُقاس بالأرقام",
+    hook: "ارفع المستوى",
+    h1a: "وأيّ خدمة تحتاجها… ",
+    h1b: "ننفّذها بالشكل الذي تستحقه",
+    sub: "تسويق، تقنية، أو تشغيل… نعمل عليها بالكامل بهوية جهتك وبأسلوب يليق بها",
     cta1: "ابدأ تقييم الشراكة",
     cta2: "شاهد كيف نعمل",
   },
   en: {
-    hook: "Elevate your business — whatever you need",
-    h1a: "We turn scattered work into one system that aligns marketing, tech, and operations",
-    h1b: "Clear progress. Zero noise",
-    sub: "Limited partnerships. One system. Measurable growth",
+    hook: "Raise the level",
+    h1a: "Whatever you need, ",
+    h1b: "Done right",
+    sub: "Marketing, tech, or operations — delivered under your brand",
     cta1: "Start partnership assessment",
     cta2: "See how we work",
   },
@@ -283,7 +283,7 @@ export default function HeroSection() {
               size="lg"
               variant="ghost"
               className="rounded-full px-8 py-5 sm:px-9 sm:py-6 text-white border border-white/30 bg-white/10 hover:bg-white/16 hover:border-white/60 backdrop-blur w-full "
-              onClick={() => go("plan")}
+              onClick={() => go("how-we-work")}
             >
               {t.cta2}
             </Button>

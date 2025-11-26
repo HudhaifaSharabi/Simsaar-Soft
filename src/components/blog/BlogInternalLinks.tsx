@@ -55,7 +55,7 @@ export function BlogInternalLinks({ locale }: BlogInternalLinksProps) {
     locale === "ar"
       ? {
           eyebrow: "إلى أين تذهب بعد ذلك؟",
-          title: "تابع استكشاف خدمات سمسار سوفت",
+          title: "تابع استكشاف خدمات سمسار",
           helper: "روابط داخلية تساعدك وتوضح للخوارزميات مسارات الموقع.",
         }
       : {

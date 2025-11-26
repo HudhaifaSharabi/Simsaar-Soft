@@ -301,7 +301,7 @@ export default function PhilosophySection({
   title,
   body,
   ctaLabel,
-  ctaTargetId = "plan",
+  ctaTargetId = "how-we-work",
   enableMorphScrub = true,
 }: Props) {
   const { language } = useLanguage();
@@ -530,6 +530,18 @@ export default function PhilosophySection({
       const mctx = mcvs.getContext("2d");
       if (mctx) {
         const dprM = Math.max(1, Math.floor(window.devicePixelRatio || 1));
+        const computeWordSizing = () => {
+          const vw = mcvs.clientWidth || window.innerWidth || 360;
+          const base = Math.max(70, Math.min(122, vw * 0.22)); // keep morph word in check on small screens
+          return {
+            fontSize: base,
+            finalFontSize: Math.min(130, base + 6),
+            wordWidth: Math.max(300, base * 3.1),
+            wordHeight: Math.max(150, base * 1.5),
+          };
+        };
+        const { fontSize, finalFontSize, wordWidth, wordHeight } =
+          computeWordSizing();
         const setupMorph = () => {
           mcvs.width = Math.floor(mcvs.clientWidth * dprM);
           mcvs.height = Math.floor(mcvs.clientHeight * dprM);
@@ -539,11 +551,11 @@ export default function PhilosophySection({
 
         const off = document.createElement("canvas");
         const octx = off.getContext("2d")!;
-        off.width = 420;
-        off.height = 180;
+        off.width = Math.round(wordWidth);
+        off.height = Math.round(wordHeight);
         octx.clearRect(0, 0, off.width, off.height);
         octx.fillStyle = "#fff"; // هذا يبقى أبيض لـ image data
-        octx.font = "bold 120px Tajawal, sans-serif";
+        octx.font = `bold ${fontSize}px Tajawal, sans-serif`;
         octx.textAlign = "center";
         octx.textBaseline = "middle";
         octx.fillText(morphWord, off.width / 2, off.height / 2);
@@ -607,7 +619,7 @@ export default function PhilosophySection({
             mctx.globalAlpha = 1;
             mctx.shadowBlur = 10;
             mctx.fillStyle = "#d4b87b"; // ذهبي
-            mctx.font = "bold 130px Tajawal, sans-serif";
+            mctx.font = `bold ${finalFontSize}px Tajawal, sans-serif`;
             mctx.textAlign = "center";
             mctx.textBaseline = "middle";
             mctx.fillText(

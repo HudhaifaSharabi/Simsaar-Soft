@@ -8,7 +8,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 const FOOTER_COPY = {
   en: {
-    strap: "Simsaar Soft",
+    strap: "Simsaar",
     title: "Raise your level.",
     subtitle: "A unified partner for strategy, execution, tech, and delivery.",
     description:
@@ -49,7 +49,7 @@ const FOOTER_COPY = {
   },
 
   ar: {
-    strap: "سمسار سوفت",
+    strap: "سمسار",
     title: "ارفع المستوى.",
     subtitle: "شريك واحد للاستراتيجية، والتنفيذ، والتقنية، والتسليم.",
     description:
@@ -129,9 +129,9 @@ const Footer = () => {
                   priority
                 />
               </div>
-              <p className="text-xs uppercase tracking-[0.5em] text-[var(--brand-primary)]">
+              {/* <p className="text-xs uppercase tracking-[0.5em] text-[var(--brand-primary)]">
                 {t.strap}
-              </p>
+              </p> */}
             </div>
             <h3 className="text-4xl font-black leading-tight">{t.title}</h3>
             <p className="text-white/80">{t.subtitle}</p>
@@ -189,7 +189,7 @@ const Footer = () => {
         </div>
 
         <div className="flex flex-col gap-4 border-t border-white/10 pt-6 text-center text-xs uppercase tracking-[0.5em] text-white/60 sm:flex-row sm:justify-between sm:text-left">
-          <p>© {new Date().getFullYear()} Simsaar Soft</p>
+          <p>© {new Date().getFullYear()} Simsaar </p>
           <p>{t.climate}</p>
         </div>
       </div>

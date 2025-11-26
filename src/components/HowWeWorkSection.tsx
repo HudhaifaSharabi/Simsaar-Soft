@@ -306,7 +306,7 @@ const HowWeWorkSection = () => {
       const scrollTimeline = gsap.timeline({
         scrollTrigger: {
           trigger: "#stack-section",
-          start: "top top",
+          start: "top 5%",
           end: `+=${window.innerHeight * totalCards - 500}px`,
           pin: true,
           scrub: 0.5,
@@ -373,72 +373,95 @@ const HowWeWorkSection = () => {
             className="flex min-h-screen w-full items-center justify-center bg-transparent rounded-3xl pt-12 p-4"
           >
             <div className="cards-container relative w-full h-full rounded-4xl">
-              {/* --- 2. Ø¥Ø¶Ø§ÙØ© ÙØªØºÙØ±Ø§Øª dark: ÙÙÙØ§Ø±Øª Ø§ÙØ£ÙÙ --- */}
-              <div className="card absolute w-full bg-[#fdeea9] dark:bg-[var(--card)] h-[90vh] flex flex-col md:flex-row items-center justify-center rounded-[48px] p-6 md:px-20 transition-colors duration-300">
-                <div className={`w-full md:w-1/2 ${sidePadTitle} mb-8 md:mb-0`}>
-                  <h3 className="text-3xl md:text-6xl font-bold text-[#1A1A1A] dark:text-[var(--brand-primary)] leading-tight mb-6 transition-colors duration-300">
+              {/* Card 1 */}
+              <div
+                className="card absolute w-full min-h-[78vh] md:h-[90vh] flex flex-col md:flex-row items-center justify-center gap-4 p-4 md:gap-8 md:p-12 rounded-[28px] md:rounded-[48px] 
+  /* 🔥 الخلفية الذهبية */
+  bg-[radial-gradient(circle_at_40%_30%,#443c1e_0%,#141a11_40%,#0d0f0d_80%,#000000_100%)]
+
+  /* 🔥 وهج ذهبي إضافي (subtle glow) */
+  before:content-[''] before:absolute before:inset-0
+  before:bg-[radial-gradient(circle_at_70%_80%,#bea56822_0%,transparent_60%)]
+  before:pointer-events-none before:rounded-inherit transition-colors duration-300"
+              >
+                <div className={`w-full md:w-1/2 ${sidePadTitle} mb-4 md:mb-0`}>
+                  <h3 className="text-xl md:text-5xl font-bold text-[#1A1A1A] dark:text-[var(--brand-primary)] leading-tight mb-4 md:mb-6">
                     {problems[0]?.title}
                   </h3>
-                  <p className="text-base md:text-xl text-gray-800 dark:text-[var(--foreground)]/80 mb-6 max-w-lg leading-relaxed mx-auto md:mx-0 transition-colors duration-300">
+                  <p className="text-sm md:text-lg text-gray-800 dark:text-[var(--foreground)]/80 max-w-md leading-relaxed mx-auto md:mx-0">
                     {problems[0]?.description}
                   </p>
                 </div>
-                {/* Ø§ÙØ¯Ø§Ø¦Ø±Ø©: ØµÙØ±Ø§Ø¡ ÙÙ Ø§ÙÙØ§ØªØ­Ø Ø¯Ø§ÙÙØ© ÙØ¹ ØªÙÙØ¬ ÙÙ Ø§ÙØºØ§ÙÙ */}
-                <div className="relative w-48 h-48 md:w-[520px] md:h-[520px] bg-[#FFE96B] dark:bg-black/20 dark:ring-1 dark:ring-[var(--brand-accent)]/30 rounded-full shadow-lg flex items-center justify-center transition-colors duration-300">
+
+                <div className="relative w-48 h-48 md:w-[420px] md:h-[420px] bg-[#FFE96B] dark:bg-black/20 dark:ring-1 dark:ring-[var(--brand-accent)]/30 rounded-full shadow-lg flex items-center justify-center shrink-0">
                   <Image
                     src="/time.png"
-                    alt={
-                      isAr ? "ØµÙØ±Ø© ØªÙØ¶ÙØ­ÙØ© ÙÙÙÙØª" : "Time illustration"
-                    }
-                    fill={true}
+                    alt={isAr ? "صورة توضيحية للوقت" : "Time illustration"}
+                    fill
                     className="object-contain"
                   />
                 </div>
               </div>
 
-              {/* --- 3. Ø¥Ø¶Ø§ÙØ© ÙØªØºÙØ±Ø§Øª dark: ÙÙÙØ§Ø±Øª Ø§ÙØ«Ø§ÙÙ --- */}
-              <div className="card absolute w-full bg-[#efede7] dark:bg-[var(--card)] h-[90vh] flex flex-col md:flex-row items-center justify-center rounded-[48px] p-6 md:px-20 transition-colors duration-300">
-                <div className={`w-full md:w-1/2 ${sidePadTitle} mb-8 md:mb-0`}>
-                  <h3 className="text-3xl md:text-6xl font-bold text-[#1A1A1A] dark:text-[var(--brand-primary)] leading-tight mb-6 transition-colors duration-300">
+              {/* Card 2 */}
+              <div
+                className="card absolute w-full min-h-[78vh] md:h-[90vh] flex flex-col md:flex-row items-center justify-center gap-4 p-4 md:gap-8 md:p-12 rounded-[28px] md:rounded-[48px] 
+  /* 🔥 الخلفية الذهبية */
+  bg-[radial-gradient(circle_at_40%_30%,#443c1e_0%,#141a11_40%,#0d0f0d_80%,#000000_100%)]
+
+  /* 🔥 وهج ذهبي إضافي (subtle glow) */
+  before:content-[''] before:absolute before:inset-0
+  before:bg-[radial-gradient(circle_at_70%_80%,#bea56822_0%,transparent_60%)]
+  before:pointer-events-none before:rounded-inherit transition-colors duration-300"
+              >
+                <div className={`w-full md:w-1/2 ${sidePadTitle} mb-4 md:mb-0`}>
+                  <h3 className="text-xl md:text-5xl font-bold text-[#1A1A1A] dark:text-[var(--brand-primary)] leading-tight mb-4 md:mb-6">
                     {problems[1]?.title}
                   </h3>
-                  <p className="text-base md:text-xl text-gray-800 dark:text-[var(--foreground)]/80 mb-6 max-w-lg leading-relaxed mx-auto md:mx-0 transition-colors duration-300">
+                  <p className="text-sm md:text-lg text-gray-800 dark:text-[var(--foreground)]/80 max-w-md leading-relaxed mx-auto md:mx-0">
                     {problems[1]?.description}
                   </p>
                 </div>
-                <div className="relative w-40 h-40 md:w-[520px] md:h-[520px] bg-[#ff9376] dark:bg-black/20 dark:ring-1 dark:ring-[var(--brand-accent)]/30 rounded-full shadow-lg flex items-center justify-center transition-colors duration-300">
+
+                <div className="relative  w-48 h-48   md:w-[420px] md:h-[420px] bg-[#ff9376] dark:bg-black/20 dark:ring-1 dark:ring-[var(--brand-accent)]/30 rounded-full shadow-lg flex items-center justify-center shrink-0">
                   <Image
                     src="/inside.png"
                     alt={
                       isAr
-                        ? "ØµÙØ±Ø© ØªÙØ¶ÙØ­ÙØ© ÙÙÙÙØ²Ø§ÙÙØ©"
-                        : "Budget illustration"
+                        ? "صورة توضيحية للتنفيذ الداخلي"
+                        : "Execution illustration"
                     }
-                    fill={true}
+                    fill
                     className="object-contain"
                   />
                 </div>
               </div>
 
-              {/* --- 4. Ø¥Ø¶Ø§ÙØ© ÙØªØºÙØ±Ø§Øª dark: ÙÙÙØ§Ø±Øª Ø§ÙØ«Ø§ÙØ« --- */}
-              <div className="card absolute w-full bg-[#F8F8F8] dark:bg-[var(--card)] h-[90vh] flex flex-col md:flex-row items-center justify-center rounded-[48px] p-6 md:px-20 transition-colors duration-300">
-                <div className={`w-full md:w-1/2 ${sidePadTitle} mb-8 md:mb-0`}>
-                  <h3 className="text-3xl md:text-6xl font-bold text-[#222] dark:text-[var(--brand-primary)] leading-tight mb-6 transition-colors duration-300">
+              {/* Card 3 */}
+              <div
+                className="card absolute w-full min-h-[78vh] md:h-[90vh] flex flex-col md:flex-row items-center justify-center gap-4 p-4 md:gap-8 md:p-12 rounded-[28px] md:rounded-[48px] 
+  /* 🔥 الخلفية الذهبية */
+  bg-[radial-gradient(circle_at_40%_30%,#443c1e_0%,#141a11_40%,#0d0f0d_80%,#000000_100%)]
+
+  /* 🔥 وهج ذهبي إضافي (subtle glow) */
+  before:content-[''] before:absolute before:inset-0
+  before:bg-[radial-gradient(circle_at_70%_80%,#bea56822_0%,transparent_60%)]
+  before:pointer-events-none before:rounded-inherit transition-colors duration-300"
+              >
+                <div className={`w-full md:w-1/2 ${sidePadTitle} mb-4 md:mb-0`}>
+                  <h3 className="text-xl md:text-5xl font-bold text-[#222] dark:text-[var(--brand-primary)] leading-tight mb-4 md:mb-6">
                     {problems[2]?.title}
                   </h3>
-                  <p className="text-base md:text-xl text-gray-800 dark:text-[var(--foreground)]/80 mb-6 max-w-lg leading-relaxed mx-auto md:mx-0 transition-colors duration-300">
+                  <p className="text-sm md:text-lg text-gray-800 dark:text-[var(--foreground)]/80 max-w-md leading-relaxed mx-auto md:mx-0">
                     {problems[2]?.description}
                   </p>
                 </div>
-                <div className="relative w-40 h-40 md:w-[520px] md:h-[520px] bg-[#FF6B6B] dark:bg-black/20 dark:ring-1 dark:ring-[var(--brand-accent)]/30 rounded-full shadow-lg flex items-center justify-center transition-colors duration-300">
+
+                <div className="relative w-48 h-48 md:w-[420px] md:h-[420px] bg-[#FF6B6B] dark:bg-black/20 dark:ring-1 dark:ring-[var(--brand-accent)]/30 rounded-full shadow-lg flex items-center justify-center shrink-0">
                   <Image
                     src="/good.png"
-                    alt={
-                      isAr
-                        ? "ØµÙØ±Ø© ØªÙØ¶ÙØ­ÙØ© ÙÙØ¬ÙØ¯Ø©"
-                        : "Quality illustration"
-                    }
-                    fill={true}
+                    alt={isAr ? "صورة توضيحية للجودة" : "Quality illustration"}
+                    fill
                     className="object-contain"
                   />
                 </div>
