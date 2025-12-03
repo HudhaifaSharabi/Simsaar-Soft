@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
 type WhatWeDoAnimationProps = {
-  lines: string[];
+  lines: readonly string[];
   isArabic?: boolean;
   className?: string;
   delay?: number;
