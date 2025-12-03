@@ -354,6 +354,7 @@ import PhilosophySection from "@/components/PhilosophySection";
 import HowWeWorkSection from "@/components/HowWeWorkSection";
 import FinalCtaSection from "@/components/FinalCtaSection"; // 1. استيراد المكون الجديد
 import PartnersSection from "@/components/PartnersSection";
+import WhatWeDoSection from "@/components/WhatWeDoSection";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -435,6 +436,10 @@ const LandingPageClient = ({ locale }: LandingPageClientProps) => {
       {/* HERO */}
       <section ref={heroRef} className="hero-section" id="hero">
         <HeroSection />
+      </section>
+
+      <section id="what-we-do">
+        <WhatWeDoSection />
       </section>
 
       {/* <section id="services-preview">

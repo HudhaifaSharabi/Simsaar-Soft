@@ -28,22 +28,41 @@ import { useRouter } from "next/navigation";
 //   },
 // } as const;
 
+// export const COPY = {
+//   ar: {
+//     hook: "ارفع المستوى",
+//     h1a: "وأيّ خدمة تحتاجها… ",
+//     h1b: "ننفّذها بالشكل الذي تستحقه",
+//     sub: "تسويق، تقنية، أو تشغيل… نعمل عليها بالكامل بهوية جهتك وبأسلوب يليق بها",
+//     cta1: "ابدأ تقييم الشراكة",
+//     cta2: "شاهد كيف نعمل",
+//   },
+//   en: {
+//     hook: "Raise the level",
+//     h1a: "Whatever you need, ",
+//     h1b: "Done right",
+//     sub: "Marketing, tech, or operations — delivered under your brand",
+//     cta1: "Start partnership assessment",
+//     cta2: "See how we work",
+//   },
+// } as const;
+
 export const COPY = {
   ar: {
-    hook: "ارفع المستوى",
-    h1a: "وأيّ خدمة تحتاجها… ",
-    h1b: "ننفّذها بالشكل الذي تستحقه",
-    sub: "تسويق، تقنية، أو تشغيل… نعمل عليها بالكامل بهوية جهتك وبأسلوب يليق بها",
-    cta1: "ابدأ تقييم الشراكة",
-    cta2: "شاهد كيف نعمل",
+    hook: "ارفع المستوى — ونفّذ باسمك",
+    h1a: "ننفّذ ما يراه العالم من عملك",
+    h1b: "باسمك",
+    sub: "شريك تنفيذ يعمل كفريق داخلي—بتنفيذ ثابت، واتساق كامل، وخيار White-Label يظهر كأنه صادر من داخل الجهة.",
+    cta1: "ابدأ تقييم التنفيذ",
+    cta2: "اطلب عرضًا الآن",
   },
   en: {
-    hook: "Raise the level",
-    h1a: "Whatever you need, ",
-    h1b: "Done right",
-    sub: "Marketing, tech, or operations — delivered under your brand",
-    cta1: "Start partnership assessment",
-    cta2: "See how we work",
+    hook: "Raise the level — execute under your brand",
+    h1a: "We execute what the world sees",
+    h1b: "under your brand",
+    sub: "An execution partner that operates as your internal team—delivering consistent, White-Label execution fully aligned with your identity.",
+    cta1: "Start your execution assessment",
+    cta2: "See our execution model",
   },
 } as const;
 

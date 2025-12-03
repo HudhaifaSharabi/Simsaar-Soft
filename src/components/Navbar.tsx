@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import clsx from "clsx";
 import { usePathname } from "next/navigation";
 
@@ -11,22 +11,30 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 const NAV_COPY = {
   en: {
-    blog: "Blog",
-    services: "Services",
-    faq: "FAQ",
-    reviews: "Reviews",
+    hero: "Home",
+    whatWeDo: "Work",
+    philosophy: "Philosophy",
+    howWeWork: "Method",
+    partners: "Partners",
+    finalCta: "Assess",
+    whiteLabel: "White-Label",
     evaluate: "Start Evaluation",
     openMenu: "Open menu",
   },
   ar: {
-    blog: "المدونة",
-    services: "الخدمات",
-    faq: "الأسئلة الشائعة",
-    reviews: "المراجعات",
+    hero: "الرئيسية",
+    whatWeDo: "عملنا",
+    philosophy: "الفلسفة",
+    howWeWork: "اسلوبنا",
+    partners: "الشركاء",
+    finalCta: "تقييم",
+    whiteLabel: "وايت ليبل",
     evaluate: "بدء التقييم",
     openMenu: "فتح القائمة",
   },
 } as const;
+
+type NavLink = { hash: string; label: string };
 
 export default function Navbar() {
   const { language } = useLanguage();
@@ -35,6 +43,21 @@ export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeHash, setActiveHash] = useState<string>("#hero");
+
+  const isWhiteLabelPage = pathname?.includes("/white-label");
+
+  const navLinks: NavLink[] = useMemo(() => {
+    if (isWhiteLabelPage) return [];
+    return [
+      { hash: "#hero", label: copy.hero },
+      { hash: "#what-we-do", label: copy.whatWeDo },
+      { hash: "#philosophy", label: copy.philosophy },
+      { hash: "#how-we-work", label: copy.howWeWork },
+      { hash: "#partners", label: copy.partners },
+      { hash: "#final-cta", label: copy.finalCta },
+    ];
+  }, [copy, isWhiteLabelPage]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -49,14 +72,36 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const baseLink = (path: string) => `/${locale}${path}`;
-  const navLinks = [
-    { href: baseLink("/services"), label: copy.services },
-    { href: baseLink("/blog"), label: copy.blog },
-    { href: baseLink("/faq"), label: copy.faq },
-    { href: baseLink("/reviews"), label: copy.reviews },
-  ];
+  useEffect(() => {
+    const ids = navLinks.map((l) => l.hash.replace("#", ""));
+
+    const onScroll = () => {
+      const midpoint = window.innerHeight * 0.35;
+      let current = activeHash;
+
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= midpoint && rect.bottom >= midpoint) {
+          current = `#${id}`;
+          break;
+        }
+      }
+      setActiveHash(current);
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [navLinks, activeHash]);
+
+  const baseLink = (hash: string) => `/${locale}${hash}`;
   const ctaLink = { href: baseLink("/evaluate"), label: copy.evaluate };
+  const whiteLabelLink = {
+    href: baseLink("/white-label"),
+    label: copy.whiteLabel,
+  };
 
   return (
     <nav className="site-nav fixed inset-x-0 top-0 z-[200] border-b border-white/10 bg-white/5 backdrop-blur-lg">
@@ -65,7 +110,8 @@ export default function Navbar() {
         className="fixed top-0 inset-x-0 z-[201] h-[2px] bg-[var(--brand-primary)] origin-left"
         style={{
           transform: `translateZ(0) scaleX(${scrollProgress / 100})`,
-          boxShadow: "0 0 10px var(--brand-primary), 0 0 5px var(--brand-primary)",
+          boxShadow:
+            "0 0 10px var(--brand-primary), 0 0 5px var(--brand-primary)",
           transition: "transform 0.1s linear",
         }}
       />
@@ -84,20 +130,24 @@ export default function Navbar() {
         </div>
 
         <div className="hidden flex-1 items-center justify-center gap-2 md:flex">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={clsx(
-                "inline-flex items-center rounded-full px-4 py-2 text-sm font-medium border transition-colors",
-                pathname === link.href
-                  ? "text-[var(--brand-primary)] border-[var(--brand-primary)]/60 bg-white/5"
-                  : "text-white/80 border-white/15 hover:text-white hover:border-white/40"
-              )}
-            >
-              {link.label}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const href = baseLink(link.hash);
+            const isActive = activeHash === link.hash;
+            return (
+              <Link
+                key={href}
+                href={href}
+                className={clsx(
+                  "inline-flex items-center rounded-full px-4 py-2 text-sm font-medium border transition-colors",
+                  isActive
+                    ? "text-[var(--brand-primary)] border-[var(--brand-primary)]/60 bg-white/5"
+                    : "text-white/80 border-white/15 hover:text-white hover:border-white/40"
+                )}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </div>
 
         <div className="flex flex-1 items-center justify-end gap-2 md:gap-3">
@@ -107,6 +157,12 @@ export default function Navbar() {
               className="text-[var(--foreground)] dark:text-white border border-[var(--border)] dark:border-white/15 bg-[var(--muted)]/50 dark:bg-white/10"
             />
           </Suspense>
+          <Link
+            href={whiteLabelLink.href}
+            className="hidden md:inline-flex items-center rounded-full px-4 py-2 text-sm font-medium border border-[var(--border)] text-[var(--foreground)] dark:text-white hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] transition-colors"
+          >
+            {whiteLabelLink.label}
+          </Link>
           <Link
             href={ctaLink.href}
             className="hidden md:inline-flex items-center rounded-full px-4 py-2 text-sm font-bold bg-[var(--brand-primary)] text-[var(--brand-dark)] hover:bg-[var(--brand-accent)] transition-colors shadow-[0_6px_20px_rgba(16,185,129,0.35)]"
@@ -140,21 +196,32 @@ export default function Navbar() {
         )}
       >
         <div className="grid gap-2 px-4 pb-4 pt-2">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className={clsx(
-                "inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm border transition-colors",
-                pathname === link.href
-                  ? "bg-white/5 text-[var(--brand-primary)] border-[var(--brand-primary)]/60"
-                  : "text-[var(--foreground)]/85 border-[var(--border)] hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)]"
-              )}
-            >
-              {link.label}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const href = baseLink(link.hash);
+            const isActive = activeHash === link.hash;
+            return (
+              <Link
+                key={href}
+                href={href}
+                onClick={() => setOpen(false)}
+                className={clsx(
+                  "inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm border transition-colors",
+                  isActive
+                    ? "bg-white/5 text-[var(--brand-primary)] border-[var(--brand-primary)]/60"
+                    : "text-[var(--foreground)]/85 border-[var(--border)] hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)]"
+                )}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+          <Link
+            href={whiteLabelLink.href}
+            onClick={() => setOpen(false)}
+            className="inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm border border-[var(--border)] text-[var(--foreground)]/85 hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] transition-colors"
+          >
+            {whiteLabelLink.label}
+          </Link>
           <Link
             href={ctaLink.href}
             onClick={() => setOpen(false)}

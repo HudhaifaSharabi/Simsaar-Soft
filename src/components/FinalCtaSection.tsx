@@ -8,14 +8,14 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 const COPY = {
   en: {
-    heading: "Your work deserves to rise",
-    body: "Whether you need a single service or a full partnership—we elevate the part you trust us with, delivering clarity, consistency, and execution that matches the value of your brand",
-    cta: "Start the evaluation",
+    heading: "A workflow built for consistent execution",
+    body: "Clear direction. Disciplined production. Delivery under your brand. Our workflow turns your guidance into polished output that looks internal, not outsourced",
+    cta: "Start Execution Assessment",
   },
   ar: {
-    heading: "مستوى عملك… يستحق أن يرتفع",
-    body: "سواء كنت تحتاج خدمة واحدة أو شراكة كاملة—نرفع الجزء الذي تضعه بين أيدينا، ونجعله يعمل كما يجب: بوضوح، واتساق، وتنفيذ يليق بقيمة مشروعك",
-    cta: "ابدأ التقييم",
+    heading: "أسلوب عمل يضمن تنفيذًا ثابتًا",
+    body: "اتجاه واضح، إنتاج منضبط، وتسليم باسم الجهة. نظام يحوّل توجيهك إلى مخرجات متقنة تبدو كأنها من داخل شركتك.",
+    cta: "ابدأ تقييم التنفيذ",
   },
 } as const;
 

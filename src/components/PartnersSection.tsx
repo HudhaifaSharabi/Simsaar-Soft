@@ -1457,38 +1457,38 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const LOCAL_COPY = {
   ar: [
     {
-      title: "نحن لا نعمل مع الجميع.",
-      text: "نختار فقط من يؤمن أن النجاح ليس إعلانًا بل نظامًا متكاملاً.",
+      title: "نحن لا نعمل مع الجميع",
+      text: "نختار فقط من يؤمن أن النجاح ليس إعلانًا بل نظامًا متكاملاً",
     },
     {
-      title: "العمق أهم من العدد.",
-      text: "القاعدة بسيطة. تركيزنا المحدود يضمن جودتنا ويصنع الفرق.",
+      title: "العمق أهم من العدد",
+      text: "القاعدة بسيطة. تركيزنا المحدود يضمن جودتنا ويصنع الفرق",
     },
     {
-      title: "شريك خلف الكواليس.", // <- هذه هي النقطة التي طلبتها
-      text: "ندعم شركاءنا الإقليميين في مشاريعهم مع الحفاظ الكامل على هويتهم.",
+      title: "شريك خلف الكواليس", // <- هذه هي النقطة التي طلبتها
+      text: "ندعم شركاءنا الإقليميين في مشاريعهم مع الحفاظ الكامل على هويتهم",
     },
     {
-      title: "النجاح لا يحتاج للأضواء.", // <- النقطة الرابعة
-      text: "بل يحتاج للنتائج. وهذا هو مقياسنا الوحيد للنجاح.",
+      title: "النجاح لا يحتاج للأضواء", // <- النقطة الرابعة
+      text: "بل يحتاج للنتائج. وهذا هو مقياسنا الوحيد للنجاح",
     },
   ],
   en: [
     {
-      title: "We don't work with everyone.",
-      text: "We choose partners who believe success is a system, not just an ad.",
+      title: "We don't work with everyone",
+      text: "We choose partners who believe success is a system, not just an ad",
     },
     {
-      title: "Depth over Number.",
-      text: "The rule is simple. Our limited focus ensures quality and makes the difference.",
+      title: "Depth over Number",
+      text: "The rule is simple. Our limited focus ensures quality and makes the difference",
     },
     {
-      title: "The Partner Behind the Partner.",
-      text: "We support our regional partners behind the scenes, maintaining their brand identity.",
+      title: "The Partner Behind the Partner",
+      text: "We support our regional partners behind the scenes, maintaining their brand identity",
     },
     {
-      title: "Success doesn't need spotlights.",
-      text: "It needs results. That is our only metric for success.",
+      title: "Success doesn't need spotlights",
+      text: "It needs results. That is our only metric for success",
     },
   ],
 };

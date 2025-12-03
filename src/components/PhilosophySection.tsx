@@ -283,17 +283,31 @@ type Props = {
 //         const cx = (mcvs.clientWidth - off.width) / 2;
 //         const cy = (mcvs.clientHeight - off.height) / 2;
 
+// export const LOCALIZED_COPY = {
+//   ar: {
+//     title: "المستوى لا يرتفع بالخدمات المفردة… بل بالطريقة التي تُقدَّم بها ",
+//     body: "سواء احتجت خدمة واحدة، أو شراكة كاملة، أو تنفيذًا باسمك—المستوى يرتفع عندما يكون العمل واضحًا ومتقنًا ومتّسقًا. نحن لا نفرض طريقة واحدة، بل نرفع الجزء الذي تضعه بين أيدينا: محتوى، حملات، تشغيل، مواقع، أو إدارة تسويقية. المهم أن يظهر عملك كما يليق… ويُنفَّذ كما يجب  ",
+//     ctaLabel: "شاهد كيف نرفع مستوى عملك—أيًّا كان احتياجك ",
+//   },
+//   en: {
+//     title:
+//       "Your level doesn’t rise by adding services—only by elevating how they’re done.",
+//     body: "Whether you need one service, a full partnership, or white-label execution—your level rises when the work becomes clear, consistent, and well-executed. We don’t force one model; we elevate the part you trust us with: content, campaigns, ops, websites, or marketing leadership. The goal is simple: your work should look right… and be done right.",
+//     ctaLabel: "See how we elevate your work—whatever the need ↓",
+//   },
+// } as const;
 export const LOCALIZED_COPY = {
   ar: {
-    title: "المستوى لا يرتفع بالخدمات المفردة… بل بالطريقة التي تُقدَّم بها ",
-    body: "سواء احتجت خدمة واحدة، أو شراكة كاملة، أو تنفيذًا باسمك—المستوى يرتفع عندما يكون العمل واضحًا ومتقنًا ومتّسقًا. نحن لا نفرض طريقة واحدة، بل نرفع الجزء الذي تضعه بين أيدينا: محتوى، حملات، تشغيل، مواقع، أو إدارة تسويقية. المهم أن يظهر عملك كما يليق… ويُنفَّذ كما يجب  ",
-    ctaLabel: "شاهد كيف نرفع مستوى عملك—أيًّا كان احتياجك ",
+    title:
+      "المستوى لا يرتفع بتعدد المزوّدين… بل بطريقة التنفيذ التي يراها العالم",
+    body: "سواء احتجت مهمة واحدة، أو تشغيلًا كاملاً، أو تنفيذًا White-Label باسمك—يرتفع المستوى عندما يظهر عملك متقنًا، ثابتًا، وبلغة تشبه هويتك. نحن لا نبيع خدمات منفردة؛ نحن نرفع الجزء الذي يراه العالم من عملك… وننفّذه باسمك. المهم أن يظهر عملك كما يليق، ويُنفَّذ كما يجب",
+    ctaLabel: "شاهد كيف نرفع ما يراه العالم من عملك ",
   },
   en: {
     title:
-      "Your level doesn’t rise by adding services—only by elevating how they’re done.",
-    body: "Whether you need one service, a full partnership, or white-label execution—your level rises when the work becomes clear, consistent, and well-executed. We don’t force one model; we elevate the part you trust us with: content, campaigns, ops, websites, or marketing leadership. The goal is simple: your work should look right… and be done right.",
-    ctaLabel: "See how we elevate your work—whatever the need ↓",
+      "Your level doesn’t rise by stacking providers—but by elevating the execution the world sees",
+    body: "Whether you need a single task, full operational support, or complete White-Label delivery—your level rises when your output becomes consistent, polished, and aligned with your identity. We don’t sell isolated services; we elevate the visible parts of your work—and execute them under your brand. Your work should look right… and be done right",
+    ctaLabel: "See how we elevate what the world sees ",
   },
 } as const;
 

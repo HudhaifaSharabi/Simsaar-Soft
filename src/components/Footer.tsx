@@ -148,7 +148,7 @@ const Footer = () => {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+          {/* <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
             <h4 className="text-lg font-semibold">{t.servicesHeading}</h4>
             <ul className="mt-4 space-y-2 text-white/70">
               {t.services.map((item) => (
@@ -157,10 +157,10 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
-          </div>
+          </div> */}
 
           <div className="grid gap-6">
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+            {/* <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
               <h4 className="text-lg font-semibold">{t.focusHeading}</h4>
               <ul className="mt-4 space-y-2 text-white/70">
                 {t.focus.map((item) => (
@@ -169,8 +169,8 @@ const Footer = () => {
                   </li>
                 ))}
               </ul>
-            </div>
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+            </div> */}
+            {/* <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
               <h4 className="text-lg font-semibold">{t.linksHeading}</h4>
               <ul className="mt-4 space-y-2 text-white/70">
                 {localizedQuickLinks.map((link) => (
@@ -184,7 +184,7 @@ const Footer = () => {
                   </li>
                 ))}
               </ul>
-            </div>
+            </div> */}
           </div>
         </div>
 

@@ -208,58 +208,105 @@ import Image from "next/image";
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.defaults({ markers: false });
 
+// const LOCAL_COPY = {
+//   ar: {
+//     title: "كيف نعمل",
+//     subtitle:
+//       "أسلوبٌ واحد يرفع مستوى ما نعمل عليه—سواء كان تسويقًا، محتوى، إنتاجًا، أو حضورًا رقميًا—ويقدَّم باسم الجهة بأسلوب متقن وواضح.",
+//     problems: [
+//       {
+//         title: "اتجاه واضح قبل التنفيذ",
+//         description:
+//           "نبدأ بضبط الاتجاه: ماذا نرفع؟ ولماذا؟ وما النتيجة المتوقعة؟ خطة مختصرة، مفهوم واحد، ورسالة ثابتة تسبق أي خطوة تنفيذية.",
+//       },
+//       {
+//         title: "تنفيذ يظهر كأنه من داخل الجهة",
+//         description:
+//           "ننتج الإعلانات، المقاطع، الصفحات، والمحتوى بأسلوب منسجم مع هوية الجهة… تنفيذ كامل يعمل باسم العميل دون أي ظهور لفريق سمسار.",
+//       },
+//       {
+//         title: "معالجة الفوضى… ورفع المستوى",
+//         description:
+//           "نرتّب الملفات، الهويات، الحملات، التسميات، والجداول. نُصلح قبل أن نُنفّذ، ونُتقن قبل أن نُسرّع. هذا ما يجعل المخرجات ترتفع بمستوى يفوق المتوقع.",
+//       },
+//       {
+//         title: "تطوير مستمر—not أداء لحظة",
+//         description:
+//           "نراقب النتيجة أسبوعيًا، نعدّل، نُحسّن، ونبني أسلوبًا مستقرًا يجعل العمل يرتفع باستمرار بدل أن يتذبذب مع كل حملة جديدة.",
+//       },
+//     ],
+//   },
+//   en: {
+//     title: "How we work",
+//     subtitle:
+//       "One methodology that elevates whatever you assign to us—marketing, content, production, or digital presence—delivered fully under your brand.",
+//     problems: [
+//       {
+//         title: "Direction before execution",
+//         description:
+//           "We begin by defining what must be elevated, why it matters, and what outcome is expected. One message, one plan, one clear direction.",
+//       },
+//       {
+//         title: "Execution that looks internal, not outsourced",
+//         description:
+//           "We produce ads, videos, pages, and content in a way that blends naturally with your brand—full delivery with zero visible footprint from our team.",
+//       },
+//       {
+//         title: "Fix the chaos… then elevate",
+//         description:
+//           "We organize assets, naming, files, campaigns, and workflows. We fix before we build—and polish before we scale—so the output rises far above market level.",
+//       },
+//       {
+//         title: "Continuous elevation—not one-time performance",
+//         description:
+//           "We track progress weekly, refine, improve, and stabilize the system so results rise consistently instead of spiking randomly.",
+//       },
+//     ],
+//   },
+// } as const;
+
 const LOCAL_COPY = {
   ar: {
     title: "كيف نعمل",
     subtitle:
-      "أسلوبٌ واحد يرفع مستوى ما نعمل عليه—سواء كان تسويقًا، محتوى، إنتاجًا، أو حضورًا رقميًا—ويقدَّم باسم الجهة بأسلوب متقن وواضح.",
+      "أسلوب عمل ثابت يُترجم توجيهك إلى تنفيذ متقن—ويُسلَّم بالكامل باسم الجهة",
     problems: [
       {
-        title: "اتجاه واضح قبل التنفيذ",
+        title: "١) ضبط الاتجاه",
         description:
-          "نبدأ بضبط الاتجاه: ماذا نرفع؟ ولماذا؟ وما النتيجة المتوقعة؟ خطة مختصرة، مفهوم واحد، ورسالة ثابتة تسبق أي خطوة تنفيذية.",
+          "نستلم ما تريد تنفيذه بوضوح: الهدف، الرسالة، والأسلوب المطلوب. اتجاه واحد يسبق أي تنفيذ",
       },
       {
-        title: "تنفيذ يظهر كأنه من داخل الجهة",
+        title: "٢) إنتاج منضبط",
         description:
-          "ننتج الإعلانات، المقاطع، الصفحات، والمحتوى بأسلوب منسجم مع هوية الجهة… تنفيذ كامل يعمل باسم العميل دون أي ظهور لفريق سمسار.",
+          "تنفيذ متقن ومتناسق، ينفَّذ بمعايير ثابتة ويُبنى ليعكس الصورة التي تريد الظهور بها",
       },
       {
-        title: "معالجة الفوضى… ورفع المستوى",
+        title: "٣) تسليم باسم الجهة",
         description:
-          "نرتّب الملفات، الهويات، الحملات، التسميات، والجداول. نُصلح قبل أن نُنفّذ، ونُتقن قبل أن نُسرّع. هذا ما يجعل المخرجات ترتفع بمستوى يفوق المتوقع.",
-      },
-      {
-        title: "تطوير مستمر—not أداء لحظة",
-        description:
-          "نراقب النتيجة أسبوعيًا، نعدّل، نُحسّن، ونبني أسلوبًا مستقرًا يجعل العمل يرتفع باستمرار بدل أن يتذبذب مع كل حملة جديدة.",
+          "مخرجات نهائية جاهزة للاستخدام—تحت اسمك وبأسلوب يشبه هويتك، دون أي ظهور لفريق سمسار",
       },
     ],
   },
   en: {
     title: "How we work",
     subtitle:
-      "One methodology that elevates whatever you assign to us—marketing, content, production, or digital presence—delivered fully under your brand.",
+      "A disciplined workflow that turns your direction into polished execution—delivered fully under your brand",
     problems: [
       {
-        title: "Direction before execution",
+        title: "1) Clear direction",
         description:
-          "We begin by defining what must be elevated, why it matters, and what outcome is expected. One message, one plan, one clear direction.",
+          "We start by aligning on what needs execution: the goal, the message, and the style. One direction before any action",
       },
       {
-        title: "Execution that looks internal, not outsourced",
+        title: "2) Disciplined production",
         description:
-          "We produce ads, videos, pages, and content in a way that blends naturally with your brand—full delivery with zero visible footprint from our team.",
+          "Consistent, precise execution built to reflect the image you want the world to see",
       },
       {
-        title: "Fix the chaos… then elevate",
+        title: "3) Delivery under your brand",
         description:
-          "We organize assets, naming, files, campaigns, and workflows. We fix before we build—and polish before we scale—so the output rises far above market level.",
-      },
-      {
-        title: "Continuous elevation—not one-time performance",
-        description:
-          "We track progress weekly, refine, improve, and stabilize the system so results rise consistently instead of spiking randomly.",
+          "Final, ready-to-use output—delivered fully under your name, with zero visible footprint from our team",
       },
     ],
   },
