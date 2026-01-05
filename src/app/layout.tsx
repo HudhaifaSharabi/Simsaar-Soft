@@ -3,7 +3,6 @@ import "./globals.css";
 import type { ReactNode } from "react";
 
 import { RouteLoadingController } from "@/components/loading/RouteLoadingController";
-import { FloatingWhatsAppButton } from "@/components/FloatingWhatsAppButton";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { normalizeLocale } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/seo/constants";
@@ -110,7 +109,6 @@ export default async function RootLayout({
         <RouteLoadingController />
         <Analytics />
         {children}
-        <FloatingWhatsAppButton />
       </body>
     </html>
   );

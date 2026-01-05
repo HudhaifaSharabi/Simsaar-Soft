@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 
+import { FloatingWhatsAppButton } from "@/components/FloatingWhatsAppButton";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const FOOTER_COPY = {
@@ -192,6 +193,7 @@ const Footer = () => {
           <p>© {new Date().getFullYear()} Simsaar </p>
           <p>{t.climate}</p>
         </div>
+        <FloatingWhatsAppButton />
       </div>
     </footer>
   );
