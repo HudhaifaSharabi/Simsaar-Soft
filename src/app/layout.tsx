@@ -9,7 +9,6 @@ import { normalizeLocale } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/seo/constants";
 import { getGlobalStructuredData } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/next";
-import { Analytics } from "@vercel/analytics/next";
 
 const globalSchemas = getGlobalStructuredData();
 
@@ -40,7 +39,12 @@ export default async function RootLayout({
   const dir = normalizedLocale === "ar" ? "rtl" : "ltr";
 
   return (
-    <html lang={normalizedLocale} dir={dir} suppressHydrationWarning>
+    <html
+      lang={normalizedLocale}
+      dir={dir}
+      className="dark"
+      suppressHydrationWarning
+    >
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link

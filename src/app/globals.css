@@ -15,10 +15,17 @@
   --brand-glow: #fff4e0; /* كريمي فاتح */
 
   /* نظام الألوان المشرق (الافتراضي) */
-  --background: #f0f2f5;
+  /* --background: #f0f2f5;
   --foreground: #253c3c;
+   */
+  /* نظام الألوان المظلم (أسود/ذهبي) */
+  --background: #080f0b; /* أسود داكن جداً (مثل الهيرو) */
+  --foreground: #f0f0f0; /* أبيض خفيف (للنصوص) */
 
-  --card: #ffffff;
+  /* --card: #ffffff;
+  --card-foreground: var(--foreground); */
+
+  --card: #292f2b; /* أسود أخف (للكروت) */
   --card-foreground: var(--foreground);
 
   --popover: #ffffff;
