@@ -1,3 +1,5 @@
+import Image from "next/image";
+import Link from "next/link";
 import { CheckCircle2, ArrowUpRight } from "lucide-react";
 
 const EVENT_CHANNEL_URL =
@@ -23,7 +25,19 @@ export function EventLanding() {
         <div className="absolute inset-0 opacity-25 [background:radial-gradient(1px_1px_at_20px_20px,rgba(255,255,255,0.25)_1px,transparent_0)] [background-size:36px_36px]" />
       </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-16 px-6 pb-16 pt-20 sm:px-10 lg:px-12">
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-16 px-6 pb-16 pt-16 sm:px-10 lg:px-12">
+        <header className="flex items-center justify-start">
+          <Link href="/" aria-label="Simsaar Soft">
+            <Image
+              src="/logo.png"
+              alt="Simsaar Soft logo"
+              width={140}
+              height={40}
+              className="h-9 w-auto"
+              priority
+            />
+          </Link>
+        </header>
         <section className="event-fade space-y-8">
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-4 py-2 text-xs font-semibold tracking-[0.25em] text-emerald-200">
             ندوة مجانية • بث مباشر
