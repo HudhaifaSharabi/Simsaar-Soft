@@ -368,3 +368,57 @@ body {
   opacity: 0.14;
   will-change: transform, filter;
 }
+
+@keyframes event-fade {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes event-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.event-fade {
+  animation: event-fade 800ms ease-out both;
+}
+
+.event-rise {
+  animation: event-rise 900ms ease-out both;
+}
+
+.event-stagger > * {
+  animation: event-rise 900ms ease-out both;
+}
+
+.event-stagger > *:nth-child(1) {
+  animation-delay: 120ms;
+}
+
+.event-stagger > *:nth-child(2) {
+  animation-delay: 240ms;
+}
+
+.event-stagger > *:nth-child(3) {
+  animation-delay: 360ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-fade,
+  .event-rise,
+  .event-stagger > * {
+    animation: none;
+  }
+}

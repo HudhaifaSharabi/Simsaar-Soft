@@ -1,8 +1,5 @@
-import { redirect } from "next/navigation";
+import { EventLanding } from "@/components/event/EventLanding";
 
-const EVENT_REDIRECT_URL =
-  "https://whatsapp.com/channel/0029Vb774bf9RZAXaDAQ1U1X";
-
-export default function EventRedirect() {
-  redirect(EVENT_REDIRECT_URL);
+export default function EventPage() {
+  return <EventLanding />;
 }
