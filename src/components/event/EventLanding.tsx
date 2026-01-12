@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CheckCircle2, ArrowUpRight } from "lucide-react";
 
 const EVENT_CHANNEL_URL =
-  "https://web.whatsapp.com/accept?channel_invite_code=0029Vb774bf9RZAXaDAQ1U1X&source_surface=";
+  "https://whatsapp.com/channel/0029Vb774bf9RZAXaDAQ1U1X";
 
 const BENEFITS = [
   "كيف تبيع خبرتك وتضاعف سعرك في السوق.",
