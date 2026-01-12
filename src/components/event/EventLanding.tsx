@@ -141,6 +141,19 @@ export function EventLanding() {
           </p>
         </footer>
       </div>
+
+      <div className="pointer-events-none fixed inset-x-4 bottom-4 z-40 sm:inset-x-auto sm:right-6 sm:left-auto sm:bottom-6">
+        <a
+          href={EVENT_CHANNEL_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="pointer-events-auto inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[linear-gradient(120deg,#24d366,#128c7e)] px-5 py-4 text-base font-semibold text-white shadow-[0_18px_45px_rgba(16,185,129,0.55)] ring-1 ring-white/20 transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(16,185,129,0.7)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-200 sm:w-auto"
+          aria-label="انضم لقناة الواتساب"
+        >
+          انضم لقناة الواتساب الآن
+          <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
+        </a>
+      </div>
     </main>
   );
 }
