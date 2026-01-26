@@ -1,157 +1,499 @@
-import Image from "next/image";
-import Link from "next/link";
-import { CheckCircle2, ArrowUpRight } from "lucide-react";
+﻿"use client";
 
-const EVENT_CHANNEL_URL =
-  "https://whatsapp.com/channel/0029Vb774bf9RZAXaDAQ1U1X";
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  BadgeCheck,
+  Gem,
+  Headset,
+  PackageCheck,
+  Palette,
+  Sparkles,
+} from "lucide-react";
+import { Cairo, El_Messiri } from "next/font/google";
 
-const BENEFITS = [
-  "كيف تبيع خبرتك وتضاعف سعرك في السوق.",
-  "خطوات عملية لتحويل المهارة إلى دخل شهري ثابت.",
-  'فرصة للعمل عن بعد وبناء "بيزنس" خاص بك من الصفر.',
+const cairo = Cairo({
+  subsets: ["arabic"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+const elMessiri = El_Messiri({
+  subsets: ["arabic"],
+  weight: ["600", "700"],
+  display: "swap",
+});
+
+const WHATSAPP_NUMBER = "967784200010";
+const WHATSAPP_MESSAGE =
+  "هلا والله، شفت إعلانكم وأبي أستفيد من عرض الـ 590 ريال قبل ما يخلص العداد. أنا جاهز أبدأ!";
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+
+const COUNTDOWN_DURATION_MS = (2 * 24 + 5) * 60 * 60 * 1000;
+const EVENT_START_MS = Date.UTC(2026, 0, 26, 17, 0, 0);
+const EVENT_END_MS = EVENT_START_MS + COUNTDOWN_DURATION_MS;
+
+type TimeLeft = {
+  hours: number;
+  minutes: number;
+  seconds: number;
+};
+
+const getTimeLeft = (now: number): TimeLeft => {
+  const diff =
+    now < EVENT_START_MS
+      ? COUNTDOWN_DURATION_MS
+      : Math.max(EVENT_END_MS - now, 0);
+  const hours = Math.floor(diff / 3600000);
+  const minutes = Math.floor((diff % 3600000) / 60000);
+  const seconds = Math.floor((diff % 60000) / 1000);
+  return { hours, minutes, seconds };
+};
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 32 },
+  visible: { opacity: 1, y: 0 },
+};
+
+const sectionTransition = {
+  duration: 0.85,
+  ease: [0.22, 1, 0.36, 1] as const,
+};
+
+const PAS_ITEMS = [
+  {
+    title: "المشكلة",
+    text: "تبي تبدأ تجارة إلكترونية بس خايف من الخسارة؟ أو ضايع بين البرمجة واختيار المنتجات؟",
+  },
+  {
+    title: "التصعيد",
+    text: "كل يوم يمر، فيه غيرك جالس يحقق مبيعات وأنت مكانك. التردد هو اللي يضيع عليك الذهب.",
+  },
+  {
+    title: "الحل",
+    text: "سمسار شالت المخاطرة عنك. خذها جاهزة: (متجر + منتج + خبير يشرف عليك).",
+  },
+];
+
+const FEATURES = [
+  {
+    icon: PackageCheck,
+    title: "تأسيس متكامل",
+    text: "نربط لك الدفع والشحن",
+  },
+  {
+    icon: Gem,
+    title: "المنتج الذهبي",
+    text: "بحث عميق لمنتج عالي الطلب",
+  },
+  {
+    icon: Headset,
+    title: "إشراف 30 يوم",
+    text: "خبير معك خطوة بخطوة",
+  },
+  {
+    icon: Palette,
+    title: "تصميم احترافي",
+    text: "متجر يفتح النفس ويحول الزوار لزبائن",
+  },
+];
+
+const FAQS = [
+  {
+    question: "هل السعر شامل كل شيء؟",
+    answer:
+      "ايه شامل التأسيس وربط الدفع والشحن والمنتج والإشراف خلال الشهر الأول.",
+  },
+  {
+    question: "ما أعرف في الإعلانات وش اسوي؟",
+    answer:
+      "ولا يهمك، نعطيك خطة واضحة ونمشي معك خطوة بخطوة لين تبدأ تشوف النتائج.",
+  },
+  {
+    question: "متى استلم متجري؟",
+    answer: "بحد أقصى خلال 72 ساعة مثل ما هو مذكور في الضمان.",
+  },
 ];
 
 export function EventLanding() {
+  const [timeLeft, setTimeLeft] = useState<TimeLeft>({
+    hours: 53,
+    minutes: 0,
+    seconds: 0,
+  });
+
+  useEffect(() => {
+    const tick = () => setTimeLeft(getTimeLeft(Date.now()));
+    tick();
+
+    const interval = setInterval(tick, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const timeParts = [
+    {
+      label: "ساعات",
+      value: String(timeLeft.hours).padStart(2, "0"),
+    },
+    {
+      label: "دقائق",
+      value: String(timeLeft.minutes).padStart(2, "0"),
+    },
+    {
+      label: "ثواني",
+      value: String(timeLeft.seconds).padStart(2, "0"),
+    },
+  ];
+
   return (
     <main
       lang="ar"
       dir="rtl"
-      className="relative min-h-screen overflow-hidden bg-[#050608] text-white"
+      className={`${cairo.className} relative min-h-screen overflow-hidden bg-[var(--background)] text-[var(--foreground)]`}
     >
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(1200px_640px_at_85%_-10%,rgba(16,185,129,0.28),transparent_60%),radial-gradient(900px_520px_at_5%_10%,rgba(212,184,123,0.22),transparent_58%),linear-gradient(180deg,rgba(5,7,10,0.6),rgba(5,7,10,0.98))]" />
-        <div className="absolute -top-32 -left-20 h-64 w-64 rounded-full bg-emerald-400/20 blur-3xl" />
-        <div className="absolute -bottom-24 right-6 h-72 w-72 rounded-full bg-amber-300/20 blur-3xl" />
-        <div className="absolute inset-0 opacity-25 [background:radial-gradient(1px_1px_at_20px_20px,rgba(255,255,255,0.25)_1px,transparent_0)] [background-size:36px_36px]" />
+        <div className="absolute inset-0 bg-[radial-gradient(920px_520px_at_90%_-15%,rgba(251,191,36,0.18),transparent_60%),radial-gradient(700px_420px_at_10%_5%,rgba(34,197,94,0.14),transparent_60%),linear-gradient(180deg,rgba(8,15,11,0.9),rgba(8,15,11,1))]" />
+        <div className="absolute -top-56 right-0 h-96 w-96 rounded-full bg-amber-400/20 blur-[150px]" />
+        <div className="absolute bottom-0 left-0 h-80 w-80 rounded-full bg-emerald-500/10 blur-[150px]" />
+        <div className="absolute inset-0 opacity-35 mix-blend-screen [background:radial-gradient(1px_1px_at_20px_20px,rgba(255,255,255,0.12)_1px,transparent_0)] [background-size:32px_32px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(255,255,255,0.04),transparent_45%)]" />
       </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-16 px-6 pb-16 pt-16 sm:px-10 lg:px-12">
-        <header className="flex items-center justify-start">
-          <Link href="/" aria-label="Simsaar Soft">
-            <Image
-              src="/logo.png"
-              alt="Simsaar Soft logo"
-              width={140}
-              height={40}
-              className="h-9 w-auto"
-              priority
-            />
-          </Link>
-        </header>
-        <section className="event-fade space-y-8">
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-4 py-2 text-xs font-semibold tracking-[0.25em] text-emerald-200">
-            ندوة مجانية • بث مباشر
-          </div>
-
-          <div className="space-y-6">
-            <h1 className="text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
-              من مهارة إلى{" "}
-              <span className="bg-gradient-to-l from-emerald-300 via-emerald-200 to-amber-200 bg-clip-text text-transparent">
-                Business
+      <div className="relative z-10 pt-14 sm:pt-16">
+        <div className="fixed inset-x-0 top-0 z-50">
+          <div className="bg-gradient-to-l from-[#f97316] via-[#c2410c] to-[#7c2d12] py-3 shadow-[0_12px_40px_rgba(0,0,0,0.55)]">
+            <p className="mx-auto max-w-6xl px-6 text-center text-base font-semibold text-white sm:text-lg">
+              <span className="inline-block animate-pulse">
+                ⚠️ عرض خاص للـ 10 مقاعد القادمة فقط: احصل على باقة التأسيس بـ
+                590 ريال بدلاً من 1,850 ريال.
               </span>
-              .. خارطة الطريق للدخل المستقل 2026
-            </h1>
-            <p className="max-w-3xl text-lg leading-relaxed text-white/80 sm:text-xl">
-              ندوة مجانية تكشف لك الأسرار التي يخفيها الخبراء لمضاعفة دخلك وبناء
-              مستقبلك المالي بعيداً عن الوظيفة التقليدية.
             </p>
           </div>
+        </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur">
-              <p className="text-sm text-white/70">
-                رابط القاعة (Google Meet) سيتم إرساله حصرياً للمنضمين في القناة.
-              </p>
-              <p className="mt-3 text-sm font-semibold text-emerald-300">
-                التسجيل مفتوح الآن للقناة فقط.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur">
-              <p className="text-sm text-white/70">موعد الندوة</p>
-              <p className="mt-2 text-xl font-semibold text-white">
-                الخميس 15 يناير
-              </p>
-              <p className="text-sm text-white/70">8:00 مساءً</p>
-            </div>
+        <motion.section
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.45 }}
+          transition={sectionTransition}
+          className="relative isolate flex min-h-screen items-center overflow-hidden"
+        >
+          <div className="absolute inset-0 -z-10">
+            <div className="absolute inset-0 bg-[url('/hero_event_mobile.png')] bg-cover bg-center sm:hidden" />
+            <div className="absolute inset-0 hidden bg-[url('/hero_event.png')] bg-cover bg-center sm:block" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#080f0b]/60 via-[#080f0b]/80 to-[#080f0b]" />
+            <div className="absolute inset-0 bg-[radial-gradient(600px_320px_at_70%_10%,rgba(251,191,36,0.25),transparent_65%)]" />
           </div>
-        </section>
 
-        <section className="grid items-start gap-8 lg:grid-cols-[1.2fr_1fr]">
-          <div className="event-rise rounded-3xl border border-white/10 bg-white/5 p-8 shadow-[0_24px_70px_rgba(0,0,0,0.35)] backdrop-blur">
-            <h2 className="text-2xl font-semibold">لماذا تحضر؟</h2>
-            <ul className="event-stagger mt-6 space-y-4">
-              {BENEFITS.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-3 rounded-2xl border border-white/10 bg-black/30 px-4 py-4 text-base text-white/85"
+          <div className="mx-auto w-full max-w-6xl px-6 py-24 sm:px-10 lg:px-12">
+            <div className="space-y-8">
+              <div className="space-y-6">
+                <h1
+                  className={`${elMessiri.className} text-[clamp(2.6rem,6vw,4.6rem)] font-black leading-[1.05] tracking-tight text-white drop-shadow-[0_10px_40px_rgba(0,0,0,0.55)]`}
+                  style={{ textWrap: "balance" }}
                 >
-                  <span className="mt-1 flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-300">
-                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                  السوق طاير.. والناس تطلع{" "}
+                  <span className="text-amber-300">ذهب</span>! ليش لسه تتفرج؟
+                </h1>
+                <p className="max-w-3xl text-xl leading-relaxed text-white/80 sm:text-2xl">
+                  نحن نؤسس متجرك، نختار منتجك المربح، ونشرف عليك شهر كامل. ابدأ
+                  مشروعك اليوم بسعر عطر (590 ريال فقط).
+                </p>
+                <div className="flex flex-wrap items-center gap-3 text-lg font-semibold">
+                  <span className="rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-red-400 line-through">
+                    1,850 ريال
                   </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+                  <span className="rounded-full border border-emerald-400/40 bg-emerald-400/10 px-5 py-2.5 text-emerald-300">
+                    590 ريال الآن
+                  </span>
+                </div>
+              </div>
 
-          <div className="event-rise rounded-3xl border border-emerald-400/30 bg-gradient-to-br from-emerald-500/15 via-black/40 to-amber-300/10 p-8 backdrop-blur">
-            <h2 className="text-2xl font-semibold">منطقة الإجراء</h2>
-            <p className="mt-4 text-base text-white/80">
-              رابط القاعة (Google Meet) سيتم إرساله حصرياً للمنضمين في القناة.
-            </p>
-
-            <a
-              href={EVENT_CHANNEL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group mt-6 inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-[linear-gradient(120deg,#24d366,#128c7e)] px-6 py-4 text-base font-semibold text-white shadow-[0_18px_45px_rgba(16,185,129,0.45)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(16,185,129,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-200"
-              aria-label="الانضمام لقناة الواتساب والحصول على الرابط"
-            >
-              اضغط هنا للانضمام لقناة الواتساب والحصول على الرابط
-              <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
-
-            <p className="mt-3 text-xs text-white/60">
-              (انضم الآن قبل اكتمال العدد)
-            </p>
-
-            <div className="mt-6 flex items-center gap-3 text-sm text-white/70">
-              <span className="h-2.5 w-2.5 rounded-full bg-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.9)]" />
-              <span>إشعار مهم: المقاعد محدودة والأولوية للمنضمين.</span>
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative inline-flex w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-green-600 px-7 py-4 text-base font-semibold text-white shadow-[0_20px_55px_rgba(34,197,94,0.45)] ring-1 ring-white/10 transition-transform duration-300 hover:-translate-y-1 hover:bg-green-500 hover:shadow-[0_26px_65px_rgba(34,197,94,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-300 sm:w-auto"
+                  aria-label="احجز مقعدك الآن عبر الواتساب"
+                >
+                  <span className="pointer-events-none absolute -inset-2 rounded-full bg-emerald-400/20 blur-2xl" />
+                  <span className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(120%_120%_at_20%_0%,rgba(255,255,255,0.4),transparent_55%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  <span className="relative z-10">
+                    احجز مقعدك الآن عبر الواتساب 🟢
+                  </span>
+                  <ArrowUpRight
+                    className="relative z-10 h-5 w-5"
+                    aria-hidden="true"
+                  />
+                </a>
+                <div className="flex items-center gap-3 rounded-2xl border border-white/12 bg-white/5 px-4 py-3 text-base text-white/85 shadow-[0_12px_30px_rgba(0,0,0,0.35)]">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-400/15 text-amber-200">
+                    <Sparkles className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span>انضم لـ +150 رائد أعمال بدأوا معنا هذا الشهر.</span>
+                </div>
+              </div>
             </div>
           </div>
-        </section>
+        </motion.section>
 
-        <footer className="flex flex-col gap-6 border-t border-white/10 pt-8 text-sm text-white/60">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-base text-white/80">
-              🗓️ الموعد: الخميس 15 يناير | 🕗 التوقيت: 8:00 مساءً
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-6 pb-32 pt-8 sm:px-10 lg:px-12">
+          <motion.section
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.35 }}
+            transition={sectionTransition}
+            className="space-y-6 text-center"
+          >
+            <p className="text-lg font-semibold tracking-[0.18em] text-red-200/90 sm:text-xl">
+              ما يمديك تتردد.. الخصم ينتهي خلال:
             </p>
-            <a
-              href={EVENT_CHANNEL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+            <div
+              className="flex items-center justify-center gap-3 sm:gap-5"
+              dir="ltr"
+              aria-live="polite"
             >
-              اشترك في قناة الواتساب
-            </a>
-          </div>
-          <p className="text-white/50">
-            تنظيم شركة سمسار سوفت لتقنية المعلومات © 2026
-          </p>
-        </footer>
+              {timeParts.map((part, index) => (
+                <div key={part.label} className="flex items-center gap-3">
+                  <div className="relative min-w-[110px] overflow-hidden rounded-2xl border border-red-500/40 bg-red-500/10 px-6 py-7 text-center backdrop-blur-xl shadow-[0_22px_45px_rgba(239,68,68,0.35)] sm:min-w-[150px]">
+                    <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(130deg,rgba(248,113,113,0.45),transparent_45%)] opacity-70" />
+                    <div className="relative text-5xl font-semibold tabular-nums tracking-[0.12em] text-red-100 sm:text-6xl font-mono">
+                      {part.value}
+                    </div>
+                    <div className="mt-3 text-sm font-semibold uppercase tracking-[0.2em] text-red-100/80 sm:text-base">
+                      {part.label}
+                    </div>
+                  </div>
+                  {index < timeParts.length - 1 && (
+                    <span className="text-4xl font-semibold text-red-200/70 sm:text-6xl">
+                      :
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+            <p className="text-base text-white/70 sm:text-lg">
+              بعد انتهاء العداد، يعود السعر لـ 1,850 ريال.
+            </p>
+          </motion.section>
+
+          <motion.section
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            transition={sectionTransition}
+            className="space-y-6"
+          >
+            <div className="space-y-5">
+              {PAS_ITEMS.map((item, index) => (
+                <motion.div
+                  key={item.text}
+                  variants={fadeUp}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur shadow-[0_20px_45px_rgba(0,0,0,0.4)] sm:p-8"
+                >
+                  <div className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-[radial-gradient(90%_90%_at_0%_0%,rgba(251,191,36,0.16),transparent_60%)]" />
+                  <span className="absolute inset-y-0 right-0 w-[3px] bg-gradient-to-b from-amber-300/70 via-amber-500/30 to-transparent" />
+                  <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+                    <div className="flex items-center gap-3 text-lg font-semibold text-amber-200">
+                      <span className="text-2xl font-black">0{index + 1}</span>
+                      <span className="h-px w-14 bg-amber-400/50" />
+                    </div>
+                    <p className="text-lg leading-relaxed text-white/90 sm:text-2xl">
+                      {item.text}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.section>
+
+          <motion.section
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            transition={sectionTransition}
+            className="space-y-6"
+          >
+            <div className="relative">
+              <div className="absolute inset-x-0 top-8 hidden h-px bg-gradient-to-r from-transparent via-amber-300/60 to-transparent lg:block" />
+              <div className="absolute right-6 top-2 bottom-2 w-px bg-gradient-to-b from-transparent via-amber-300/50 to-transparent lg:hidden" />
+              <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
+                {FEATURES.map((feature, index) => {
+                  const Icon = feature.icon;
+                  return (
+                    <motion.div
+                      key={feature.title}
+                      variants={fadeUp}
+                      initial="hidden"
+                      whileInView="visible"
+                      viewport={{ once: true, amount: 0.4 }}
+                      transition={{ duration: 0.6, delay: index * 0.1 }}
+                      className="flex-1 pr-12 lg:pr-0"
+                    >
+                      <div className="flex flex-col items-start gap-4 text-right lg:items-center lg:text-center">
+                        <div className="relative z-10 flex h-20 w-20 items-center justify-center rounded-full border border-amber-300/50 bg-amber-300/10 text-amber-200 shadow-[0_14px_40px_rgba(251,191,36,0.4)] sm:h-24 sm:w-24">
+                          <Icon
+                            className="h-8 w-8 sm:h-9 sm:w-9"
+                            aria-hidden="true"
+                          />
+                          <span className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(80%_80%_at_30%_20%,rgba(255,255,255,0.35),transparent_55%)]" />
+                        </div>
+                        <p className="text-lg leading-relaxed text-white/90 sm:text-xl">
+                          {feature.title} — {feature.text}
+                        </p>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </div>
+          </motion.section>
+
+          <motion.section
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            transition={sectionTransition}
+            className="space-y-6"
+          >
+            <div className="relative grid gap-8 lg:grid-cols-2">
+              <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
+                <div className="rounded-full border border-white/25 bg-white/15 px-7 py-3 text-xl font-semibold tracking-[0.25em] text-white/95 backdrop-blur shadow-[0_12px_30px_rgba(0,0,0,0.35)] sm:px-9 sm:py-4 sm:text-2xl">
+                  VS
+                </div>
+              </div>
+              <motion.div
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.6 }}
+                className="relative overflow-hidden rounded-3xl border border-red-500/30 bg-red-500/10 p-6 backdrop-blur shadow-[0_22px_55px_rgba(239,68,68,0.35)] sm:p-8"
+              >
+                <div className="absolute inset-0 opacity-60 bg-[radial-gradient(70%_70%_at_10%_10%,rgba(248,113,113,0.45),transparent_60%)]" />
+                <div className="relative">
+                  <p className="text-base font-semibold text-red-200">
+                    عطر أو طلعة عشاء
+                  </p>
+                  <p className="mt-3 text-5xl font-black text-white">
+                    590 ريال
+                  </p>
+                  <p className="mt-2 text-base text-white/80">
+                    متعة لساعات وتنتهي.
+                  </p>
+                </div>
+              </motion.div>
+              <motion.div
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                className="relative overflow-hidden rounded-3xl border border-white/30 bg-white/10 p-6 backdrop-blur shadow-[0_24px_60px_rgba(255,255,255,0.28)] sm:p-8"
+              >
+                <div className="absolute inset-0 opacity-70 bg-[radial-gradient(70%_70%_at_10%_10%,rgba(255,255,255,0.45),transparent_60%)]" />
+                <div className="relative">
+                  <p className="text-base font-semibold text-white">
+                    متجرك الخاص
+                  </p>
+                  <p className="mt-3 text-5xl font-black text-white">
+                    590 ريال
+                  </p>
+                  <p className="mt-2 text-base text-white/80">
+                    دخل مستدام ومشروع ينمو كل شهر.
+                  </p>
+                </div>
+              </motion.div>
+            </div>
+
+            <div className="rounded-full border border-white/10 bg-white/5 px-6 py-3 text-center text-base text-white/85 sm:text-lg">
+              القرار بيدك.. استهلاك لمرة واحدة أم استثمار للمستقبل؟
+            </div>
+          </motion.section>
+
+          <motion.section
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            transition={sectionTransition}
+            className="space-y-6"
+          >
+            <div className="rounded-3xl border border-amber-400/30 bg-gradient-to-r from-amber-300/15 via-white/5 to-transparent p-6 backdrop-blur">
+              <div className="flex items-start gap-4">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-amber-300/20 text-amber-200">
+                  <BadgeCheck className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <p className="text-lg font-semibold text-white">
+                  حقك محفوظ: ضمان استرداد الأموال إذا لم نسلمك المتجر خلال 72
+                  ساعة.
+                </p>
+              </div>
+              <div className="mt-6 flex flex-wrap items-center gap-3 text-base text-white/75">
+                <span className="rounded-full border border-white/15 bg-white/5 px-4 py-2 backdrop-blur">
+                  Mada
+                </span>
+                <span className="rounded-full border border-white/15 bg-white/5 px-4 py-2 backdrop-blur">
+                  Apple Pay
+                </span>
+                <span className="rounded-full border border-white/15 bg-white/5 px-4 py-2 backdrop-blur">
+                  Commercial Register
+                </span>
+              </div>
+            </div>
+          </motion.section>
+
+          <motion.section
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            transition={sectionTransition}
+            className="space-y-3"
+          >
+            {FAQS.map((item) => (
+              <details
+                key={item.question}
+                className="group rounded-2xl border border-white/10 bg-white/5 px-5 py-4 backdrop-blur transition hover:border-white/20 hover:bg-white/10"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between text-lg font-semibold text-white/95 focus-visible:outline-none">
+                  {item.question}
+                  <span className="text-xl font-semibold text-amber-200 transition-transform duration-300 group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 text-base leading-relaxed text-white/80 sm:text-lg">
+                  {item.answer}
+                </p>
+              </details>
+            ))}
+          </motion.section>
+        </div>
       </div>
 
-      <div className="pointer-events-none fixed inset-x-4 bottom-4 z-40 sm:inset-x-auto sm:right-6 sm:left-auto sm:bottom-6">
+      <div className="fixed inset-x-4 bottom-4 z-50 sm:inset-x-auto sm:bottom-6 sm:right-6">
         <a
-          href={EVENT_CHANNEL_URL}
+          href={WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="pointer-events-auto inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[linear-gradient(120deg,#24d366,#128c7e)] px-5 py-4 text-base font-semibold text-white shadow-[0_18px_45px_rgba(16,185,129,0.55)] ring-1 ring-white/20 transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(16,185,129,0.7)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-200 sm:w-auto"
-          aria-label="انضم لقناة الواتساب"
+          className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-green-600 px-5 py-4 text-base font-semibold text-white shadow-[0_20px_55px_rgba(34,197,94,0.45)] ring-1 ring-white/10 transition-transform duration-300 hover:-translate-y-1 hover:bg-green-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-300 sm:w-auto sm:px-6"
+          aria-label="تواصل معنا واحجز مقعدك"
         >
-          انضم لقناة الواتساب الآن
-          <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
+          <span className="pointer-events-none absolute -inset-2 rounded-full bg-emerald-400/20 blur-2xl" />
+          <span className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(120%_120%_at_20%_0%,rgba(255,255,255,0.35),transparent_55%)] opacity-70" />
+          <span className="relative z-10">تواصل معنا واحجز مقعدك</span>
+          <ArrowUpRight className="relative z-10 h-5 w-5" aria-hidden="true" />
         </a>
       </div>
     </main>
