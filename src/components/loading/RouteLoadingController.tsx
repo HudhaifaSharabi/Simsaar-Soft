@@ -6,6 +6,11 @@ import { usePathname } from "next/navigation";
 import { LoadingBus } from "@/components/loading/LoadingBus";
 
 const ROUTE_FADE_TIMEOUT = 900;
+const isEventRoute = (pathname: string) => {
+  const normalized =
+    pathname !== "/" && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+  return normalized === "/event" || normalized.endsWith("/event");
+};
 
 export function RouteLoadingController() {
   const pathname = usePathname();
@@ -22,6 +27,12 @@ export function RouteLoadingController() {
 
     if (timerRef.current) {
       clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+
+    if (isEventRoute(pathname)) {
+      LoadingBus.endRoute();
+      return;
     }
 
     LoadingBus.startRoute();

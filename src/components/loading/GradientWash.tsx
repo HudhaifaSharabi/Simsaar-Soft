@@ -1,10 +1,19 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { LoadingBus } from "./LoadingBus";
 
+const isEventRoute = (pathname: string) => {
+  const normalized =
+    pathname !== "/" && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+  return normalized === "/event" || normalized.endsWith("/event");
+};
+
 export default function GradientWash() {
+  const pathname = usePathname();
+  const hideOnEvent = isEventRoute(pathname);
   const overlayRef = useRef<HTMLDivElement>(null);
   const activeRef = useRef(0);
 
@@ -49,13 +58,16 @@ export default function GradientWash() {
   }, [hide]);
 
   useEffect(() => {
+    if (hideOnEvent) return;
     const offRouteStart = LoadingBus.on("route:start", handleStart);
     const offRouteEnd = LoadingBus.on("route:end", handleEnd);
     return () => {
       offRouteStart();
       offRouteEnd();
     };
-  }, [handleStart, handleEnd]);
+  }, [handleStart, handleEnd, hideOnEvent]);
+
+  if (hideOnEvent) return null;
 
   return (
     <div

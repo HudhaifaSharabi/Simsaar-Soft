@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import gsap from "gsap";
 
 const SESSION_FLAG = "simsaar-logo-loader";
@@ -10,7 +11,15 @@ const LOADER_MESSAGES = [
   "فريق الخبراء يراقب التفاصيل على مدار 24 ساعة.",
 ];
 
+const isEventRoute = (pathname: string) => {
+  const normalized =
+    pathname !== "/" && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+  return normalized === "/event" || normalized.endsWith("/event");
+};
+
 export default function LogoStrokeLoader() {
+  const pathname = usePathname();
+  const hideOnEvent = isEventRoute(pathname);
   const [visible, setVisible] = useState(false);
   const [pageReady, setPageReady] = useState(false);
   const [messageIndex, setMessageIndex] = useState(0);
@@ -19,6 +28,7 @@ export default function LogoStrokeLoader() {
 
   // Show loader once per session and keep it up until the page finishes loading.
   useEffect(() => {
+    if (hideOnEvent) return;
     if (typeof window === "undefined") return;
 
     let shouldShowLoader = true;
@@ -49,20 +59,20 @@ export default function LogoStrokeLoader() {
     return () => {
       window.removeEventListener("load", handleLoad);
     };
-  }, []);
+  }, [hideOnEvent]);
 
   useEffect(() => {
-    if (!visible) return;
+    if (hideOnEvent || !visible) return;
 
     const interval = window.setInterval(() => {
       setMessageIndex((prev) => (prev + 1) % LOADER_MESSAGES.length);
     }, 900);
 
     return () => window.clearInterval(interval);
-  }, [visible]);
+  }, [hideOnEvent, visible]);
 
   useEffect(() => {
-    if (!visible || !pathRef.current) return;
+    if (hideOnEvent || !visible || !pathRef.current) return;
 
     const pathLength = pathRef.current.getTotalLength();
     gsap.set(pathRef.current, {
@@ -86,10 +96,10 @@ export default function LogoStrokeLoader() {
     return () => {
       strokeLoop.kill();
     };
-  }, [visible]);
+  }, [hideOnEvent, visible]);
 
   useEffect(() => {
-    if (!visible || !pageReady || !containerRef.current) return;
+    if (hideOnEvent || !visible || !pageReady || !containerRef.current) return;
 
     const fadeOut = gsap.to(containerRef.current, {
       opacity: 0,
@@ -102,9 +112,9 @@ export default function LogoStrokeLoader() {
     return () => {
       fadeOut.kill();
     };
-  }, [visible, pageReady]);
+  }, [hideOnEvent, visible, pageReady]);
 
-  if (!visible) return null;
+  if (hideOnEvent || !visible) return null;
 
   return (
     <div

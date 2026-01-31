@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -25,14 +25,13 @@ const elMessiri = El_Messiri({
   display: "swap",
 });
 
-const WHATSAPP_NUMBER = "967784200010";
+const WHATSAPP_NUMBER = "00966533149340";
 const WHATSAPP_MESSAGE =
   "هلا والله، شفت إعلانكم وأبي أستفيد من عرض الـ 590 ريال قبل ما يخلص العداد. أنا جاهز أبدأ!";
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 
-const COUNTDOWN_DURATION_MS = (2 * 24 + 5) * 60 * 60 * 1000;
-const EVENT_START_MS = Date.UTC(2026, 0, 26, 17, 0, 0);
-const EVENT_END_MS = EVENT_START_MS + COUNTDOWN_DURATION_MS;
+const COUNTDOWN_DURATION_MS = 6 * 60 * 60 * 1000;
+const COUNTDOWN_STORAGE_KEY = "simsaar-event-countdown-end";
 
 type TimeLeft = {
   hours: number;
@@ -40,14 +39,11 @@ type TimeLeft = {
   seconds: number;
 };
 
-const getTimeLeft = (now: number): TimeLeft => {
-  const diff =
-    now < EVENT_START_MS
-      ? COUNTDOWN_DURATION_MS
-      : Math.max(EVENT_END_MS - now, 0);
-  const hours = Math.floor(diff / 3600000);
-  const minutes = Math.floor((diff % 3600000) / 60000);
-  const seconds = Math.floor((diff % 60000) / 1000);
+const getTimeLeft = (remainingMs: number): TimeLeft => {
+  const clamped = Math.max(remainingMs, 0);
+  const hours = Math.floor(clamped / 3600000);
+  const minutes = Math.floor((clamped % 3600000) / 60000);
+  const seconds = Math.floor((clamped % 60000) / 1000);
   return { hours, minutes, seconds };
 };
 
@@ -101,11 +97,6 @@ const FEATURES = [
 
 const FAQS = [
   {
-    question: "هل السعر شامل كل شيء؟",
-    answer:
-      "ايه شامل التأسيس وربط الدفع والشحن والمنتج والإشراف خلال الشهر الأول.",
-  },
-  {
     question: "ما أعرف في الإعلانات وش اسوي؟",
     answer:
       "ولا يهمك، نعطيك خطة واضحة ونمشي معك خطوة بخطوة لين تبدأ تشوف النتائج.",
@@ -117,17 +108,69 @@ const FAQS = [
 ];
 
 export function EventLanding() {
+  const endTimeRef = useRef<number | null>(null);
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({
-    hours: 53,
+    hours: 6,
     minutes: 0,
     seconds: 0,
   });
 
   useEffect(() => {
-    const tick = () => setTimeLeft(getTimeLeft(Date.now()));
+    if (endTimeRef.current === null) {
+      const now = Date.now();
+      let storedEnd: number | null = null;
+
+      try {
+        const raw = localStorage.getItem(COUNTDOWN_STORAGE_KEY);
+        if (raw) {
+          const parsed = Number(raw);
+          if (!Number.isNaN(parsed)) {
+            storedEnd = parsed;
+          }
+        }
+      } catch {
+        // localStorage unavailable, fall back to fresh timer
+      }
+
+      if (storedEnd && storedEnd > now) {
+        endTimeRef.current = storedEnd;
+      } else {
+        endTimeRef.current = now + COUNTDOWN_DURATION_MS;
+        try {
+          localStorage.setItem(
+            COUNTDOWN_STORAGE_KEY,
+            String(endTimeRef.current)
+          );
+        } catch {
+          // ignore storage errors
+        }
+      }
+    }
+
+    const tick = () => {
+      const endTime = endTimeRef.current ?? Date.now();
+      const remaining = endTime - Date.now();
+      setTimeLeft(getTimeLeft(remaining));
+      if (remaining <= 0) {
+        try {
+          localStorage.removeItem(COUNTDOWN_STORAGE_KEY);
+        } catch {
+          // ignore storage errors
+        }
+        return true;
+      }
+      return false;
+    };
+
     tick();
 
-    const interval = setInterval(tick, 1000);
+    const interval = setInterval(() => {
+      const done = tick();
+      if (done) {
+        clearInterval(interval);
+      }
+    }, 1000);
+
     return () => clearInterval(interval);
   }, []);
 
@@ -199,7 +242,7 @@ export function EventLanding() {
                 </h1>
                 <p className="max-w-3xl text-xl leading-relaxed text-white/80 sm:text-2xl">
                   نحن نؤسس متجرك، نختار منتجك المربح، ونشرف عليك شهر كامل. ابدأ
-                  مشروعك اليوم بسعر عطر (590 ريال فقط).
+                  مشروعك اليوم بسعر عطر (590 ريال فقط)
                 </p>
                 <div className="flex flex-wrap items-center gap-3 text-lg font-semibold">
                   <span className="rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-red-400 line-through">
@@ -233,7 +276,7 @@ export function EventLanding() {
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-400/15 text-amber-200">
                     <Sparkles className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <span>انضم لـ +150 رائد أعمال بدأوا معنا هذا الشهر.</span>
+                  <span>انضم لـ +150 رائد أعمال بدأوا معنا </span>
                 </div>
               </div>
             </div>

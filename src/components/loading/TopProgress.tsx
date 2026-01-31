@@ -1,12 +1,20 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { LoadingBus } from "./LoadingBus";
 
 const MAX_INTERMEDIATE = 85;
+const isEventRoute = (pathname: string) => {
+  const normalized =
+    pathname !== "/" && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+  return normalized === "/event" || normalized.endsWith("/event");
+};
 
 export default function TopProgress() {
+  const pathname = usePathname();
+  const hideOnEvent = isEventRoute(pathname);
   const barRef = useRef<HTMLSpanElement>(null);
   const pendingRef = useRef(0);
   const activeTimeline = useRef<gsap.core.Timeline | null>(null);
@@ -59,6 +67,7 @@ export default function TopProgress() {
   }, [finish]);
 
   useEffect(() => {
+    if (hideOnEvent) return;
     const offRouteStart = LoadingBus.on("route:start", handleStart);
     const offRouteEnd = LoadingBus.on("route:end", handleEnd);
     const offTaskStart = LoadingBus.on("task:start", handleStart);
@@ -70,7 +79,9 @@ export default function TopProgress() {
       offTaskEnd();
       activeTimeline.current?.kill();
     };
-  }, [handleStart, handleEnd]);
+  }, [handleStart, handleEnd, hideOnEvent]);
+
+  if (hideOnEvent) return null;
 
   return (
     <div
@@ -85,4 +96,3 @@ export default function TopProgress() {
     </div>
   );
 }
-
