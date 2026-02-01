@@ -202,7 +202,7 @@ export function EventLanding() {
         try {
           localStorage.setItem(
             COUNTDOWN_STORAGE_KEY,
-            String(endTimeRef.current)
+            String(endTimeRef.current),
           );
         } catch {
           // ignore storage errors
@@ -287,8 +287,8 @@ export function EventLanding() {
           className="relative isolate flex min-h-screen items-center overflow-hidden"
         >
           <div className="absolute inset-0 -z-10">
-            <div className="absolute inset-0 bg-[url('/hero_event_mobile.png')] bg-cover bg-center sm:hidden" />
-            <div className="absolute inset-0 hidden bg-[url('/hero_event.png')] bg-cover bg-center sm:block" />
+            <div className="absolute inset-0 bg-[url('/hero_event_mobile.webp')] bg-cover bg-center sm:hidden" />
+            <div className="absolute inset-0 hidden bg-[url('/hero_event.webp')] bg-cover bg-center sm:block" />
             <div className="absolute inset-0 bg-gradient-to-b from-[#080f0b]/60 via-[#080f0b]/80 to-[#080f0b]" />
             <div className="absolute inset-0 bg-[radial-gradient(600px_320px_at_70%_10%,rgba(251,191,36,0.25),transparent_65%)]" />
           </div>
@@ -359,23 +359,23 @@ export function EventLanding() {
               ما يمديك تتردد.. الخصم ينتهي خلال:
             </p>
             <div
-              className="flex items-center justify-center gap-3 sm:gap-5"
+              className="flex items-center justify-center gap-2 sm:gap-4"
               dir="ltr"
               aria-live="polite"
             >
               {timeParts.map((part, index) => (
                 <div key={part.label} className="flex items-center gap-3">
-                  <div className="relative min-w-[110px] overflow-hidden rounded-2xl border border-red-500/40 bg-red-500/10 px-6 py-7 text-center backdrop-blur-xl shadow-[0_22px_45px_rgba(239,68,68,0.35)] sm:min-w-[150px]">
+                  <div className="relative min-w-[88px] overflow-hidden rounded-2xl border border-red-500/40 bg-red-500/10 px-4 py-5 text-center backdrop-blur-xl shadow-[0_22px_45px_rgba(239,68,68,0.35)] sm:min-w-[120px] sm:px-5 sm:py-6">
                     <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(130deg,rgba(248,113,113,0.45),transparent_45%)] opacity-70" />
-                    <div className="relative text-5xl font-semibold tabular-nums tracking-[0.12em] text-red-100 sm:text-6xl font-mono">
+                    <div className="relative text-4xl font-semibold tabular-nums tracking-[0.12em] text-red-100 sm:text-5xl font-mono">
                       {part.value}
                     </div>
-                    <div className="mt-3 text-sm font-semibold uppercase tracking-[0.2em] text-red-100/80 sm:text-base">
+                    <div className="mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-red-100/80 sm:text-sm">
                       {part.label}
                     </div>
                   </div>
                   {index < timeParts.length - 1 && (
-                    <span className="text-4xl font-semibold text-red-200/70 sm:text-6xl">
+                    <span className="text-3xl font-semibold text-red-200/70 sm:text-5xl">
                       :
                     </span>
                   )}
