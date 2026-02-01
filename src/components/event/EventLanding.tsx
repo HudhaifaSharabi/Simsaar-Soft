@@ -582,6 +582,48 @@ export function EventLanding() {
               </details>
             ))}
           </motion.section>
+
+          <motion.section
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            transition={sectionTransition}
+            className="relative overflow-hidden rounded-3xl border border-emerald-400/30 bg-gradient-to-l from-emerald-500/15 via-white/5 to-transparent p-8 text-center shadow-[0_26px_60px_rgba(16,185,129,0.2)] sm:p-10"
+          >
+            <div className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-emerald-400/20 blur-[120px]" />
+            <div className="pointer-events-none absolute -bottom-24 -left-10 h-56 w-56 rounded-full bg-emerald-300/10 blur-[140px]" />
+            <div className="relative space-y-5">
+              <p className="text-sm font-semibold uppercase tracking-[0.3em] text-emerald-200/80">
+                جاهز تبدأ اليوم؟
+              </p>
+              <h2
+                className={`${elMessiri.className} text-3xl font-bold text-white sm:text-4xl`}
+              >
+                احجز مقعدك الآن عبر الواتساب
+              </h2>
+              <p className="mx-auto max-w-2xl text-base text-white/80 sm:text-lg">
+                تواصل معنا مباشرة وخذ عرض الـ 590 ريال قبل ما يخلص العداد.
+              </p>
+              <div className="flex justify-center">
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full bg-green-600 px-8 py-4 text-base font-semibold text-white shadow-[0_20px_55px_rgba(34,197,94,0.45)] ring-1 ring-white/10 transition-transform duration-300 hover:-translate-y-1 hover:bg-green-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-300"
+                  aria-label="احجز مقعدك الآن عبر الواتساب"
+                >
+                  <span className="pointer-events-none absolute -inset-2 rounded-full bg-emerald-400/20 blur-2xl" />
+                  <span className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(120%_120%_at_20%_0%,rgba(255,255,255,0.4),transparent_55%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  <span className="relative z-10">تواصل الآن عبر الواتساب</span>
+                  <ArrowUpRight
+                    className="relative z-10 h-5 w-5"
+                    aria-hidden="true"
+                  />
+                </a>
+              </div>
+            </div>
+          </motion.section>
         </div>
       </div>
 
