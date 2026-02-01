@@ -25,7 +25,7 @@ const elMessiri = El_Messiri({
   display: "swap",
 });
 
-const WHATSAPP_NUMBER = "00966533149340";
+const WHATSAPP_NUMBER = "+966533149340";
 const WHATSAPP_MESSAGE =
   "هلا والله، شفت إعلانكم وأبي أستفيد من عرض الـ 590 ريال قبل ما يخلص العداد. أنا جاهز أبدأ!";
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
