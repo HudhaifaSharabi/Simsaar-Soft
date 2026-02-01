@@ -125,20 +125,23 @@ export function EventLanding() {
       __snapPixelInitialized?: boolean;
     };
 
+    type SnaptrFn = ((...args: unknown[]) => void) & {
+      handleRequest?: (...args: unknown[]) => void;
+      queue: unknown[];
+    };
+
     (function (e: typeof window, t: Document, n: string) {
       if ((e as typeof win).snaptr) {
         return;
       }
-      const a = ((e as typeof win).snaptr = function (...args: unknown[]) {
+      const a: SnaptrFn = function (...args: unknown[]) {
         if (a.handleRequest) {
           a.handleRequest(...args);
         } else {
           a.queue.push(args);
         }
-      }) as {
-        handleRequest?: (...args: unknown[]) => void;
-        queue: unknown[];
       };
+      (e as typeof win).snaptr = a;
       a.queue = [];
       const s = "script";
       const r = t.createElement(s);
