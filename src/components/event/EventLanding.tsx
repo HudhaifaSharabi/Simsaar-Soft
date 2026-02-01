@@ -116,6 +116,66 @@ export function EventLanding() {
   });
 
   useEffect(() => {
+    if (typeof window === "undefined") {
+      return;
+    }
+
+    const win = window as typeof window & {
+      snaptr?: (...args: unknown[]) => void;
+      __snapPixelInitialized?: boolean;
+    };
+
+    (function (e: typeof window, t: Document, n: string) {
+      if ((e as typeof win).snaptr) {
+        return;
+      }
+      const a = ((e as typeof win).snaptr = function (...args: unknown[]) {
+        if (a.handleRequest) {
+          a.handleRequest(...args);
+        } else {
+          a.queue.push(args);
+        }
+      }) as {
+        handleRequest?: (...args: unknown[]) => void;
+        queue: unknown[];
+      };
+      a.queue = [];
+      const s = "script";
+      const r = t.createElement(s);
+      r.async = true;
+      r.src = n;
+      const u = t.getElementsByTagName(s)[0];
+      if (u?.parentNode) {
+        u.parentNode.insertBefore(r, u);
+      } else {
+        t.head.appendChild(r);
+      }
+    })(window, document, "https://sc-static.net/scevent.min.js");
+
+    if (!win.snaptr) {
+      return;
+    }
+
+    if (!win.__snapPixelInitialized) {
+      win.snaptr("init", "4fe385b8-18df-485d-b0bc-f15d29698e02", {
+        user_email: "__INSERT_USER_EMAIL__",
+      });
+      win.__snapPixelInitialized = true;
+    }
+
+    win.snaptr("track", "PAGE_VIEW");
+    win.snaptr("track", "PAGE_VIEW", {
+      item_ids: ["INSERT_ITEM_ID_1", "INSERT_ITEM_ID_2"],
+      item_category: "INSERT_ITEM_CATEGORY",
+      uuid_c1: "INSERT_UUID_C1",
+      user_email: "INSERT_USER_EMAIL",
+      user_phone_number: "INSERT_USER_PHONE_NUMBER",
+      user_hashed_email: "INSERT_USER_HASHED_EMAIL",
+      user_hashed_phone_number: "INSERT_USER_HASHED_PHONE_NUMBER",
+    });
+  }, []);
+
+  useEffect(() => {
     if (endTimeRef.current === null) {
       const now = Date.now();
       let storedEnd: number | null = null;
