@@ -25,11 +25,10 @@ const elMessiri = El_Messiri({
   display: "swap",
 });
 
-const WHATSAPP_NUMBER = "+966533149340";
+const WHATSAPP_NUMBER = "966533149340"; // Removed the '+' to be safe with API links sometimes, but mostly keep it clean numbers
 const WHATSAPP_MESSAGE =
-  "هلا والله، شفت إعلانكم وأبي أستفيد من عرض الـ 590 ريال قبل ما يخلص العداد. أنا جاهز أبدأ!";
-const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
-
+  "هلا والله، أبي أبدأ تجارتي وأستفيد من عرض المتجر والمونتاج بـ 590 ريال. ممكن التفاصيل؟";
+const WHATSAPP_URL = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 const COUNTDOWN_DURATION_MS = 6 * 60 * 60 * 1000;
 const COUNTDOWN_STORAGE_KEY = "simsaar-event-countdown-end";
 
@@ -160,22 +159,11 @@ export function EventLanding() {
     }
 
     if (!win.__snapPixelInitialized) {
-      win.snaptr("init", "4fe385b8-18df-485d-b0bc-f15d29698e02", {
-        user_email: "__INSERT_USER_EMAIL__",
-      });
+      win.snaptr("init", "4fe385b8-18df-485d-b0bc-f15d29698e02"); // Removed the fake email object
       win.__snapPixelInitialized = true;
     }
 
     win.snaptr("track", "PAGE_VIEW");
-    win.snaptr("track", "PAGE_VIEW", {
-      item_ids: ["INSERT_ITEM_ID_1", "INSERT_ITEM_ID_2"],
-      item_category: "INSERT_ITEM_CATEGORY",
-      uuid_c1: "INSERT_UUID_C1",
-      user_email: "INSERT_USER_EMAIL",
-      user_phone_number: "INSERT_USER_PHONE_NUMBER",
-      user_hashed_email: "INSERT_USER_HASHED_EMAIL",
-      user_hashed_phone_number: "INSERT_USER_HASHED_PHONE_NUMBER",
-    });
   }, []);
 
   useEffect(() => {
@@ -271,8 +259,8 @@ export function EventLanding() {
           <div className="bg-gradient-to-l from-[#f97316] via-[#c2410c] to-[#7c2d12] py-3 shadow-[0_12px_40px_rgba(0,0,0,0.55)]">
             <p className="mx-auto max-w-6xl px-6 text-center text-base font-semibold text-white sm:text-lg">
               <span className="inline-block animate-pulse">
-                ⚠️ عرض خاص للـ 10 مقاعد القادمة فقط: احصل على باقة التأسيس بـ
-                590 ريال بدلاً من 1,850 ريال.
+                ⚠️ عرض خاص لأول 10 طلبات فقط: احصل على متجرك جاهز بـ 590 ريال
+                بدلاً من 1,850 ريال.
               </span>
             </p>
           </div>
@@ -328,7 +316,7 @@ export function EventLanding() {
                   <span className="pointer-events-none absolute -inset-2 rounded-full bg-emerald-400/20 blur-2xl" />
                   <span className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(120%_120%_at_20%_0%,rgba(255,255,255,0.4),transparent_55%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                   <span className="relative z-10">
-                    احجز مقعدك الآن عبر الواتساب 🟢
+                    🚀 اطلب متجرك الآن عبر الواتساب{" "}
                   </span>
                   <ArrowUpRight
                     className="relative z-10 h-5 w-5"
@@ -603,10 +591,10 @@ export function EventLanding() {
               <h2
                 className={`${elMessiri.className} text-3xl font-bold text-white sm:text-4xl`}
               >
-                احجز مقعدك الآن عبر الواتساب
+                لا تضيع الفرصة.. ابدأ مشروعك اليوم{" "}
               </h2>
               <p className="mx-auto max-w-2xl text-base text-white/80 sm:text-lg">
-                تواصل معنا مباشرة وخذ عرض الـ 590 ريال قبل ما يخلص العداد.
+                فريقنا جاهز يستلم طلبك ويبدأ في تأسيس متجرك فوراً.{" "}
               </p>
               <div className="flex justify-center">
                 <a
@@ -618,7 +606,7 @@ export function EventLanding() {
                 >
                   <span className="pointer-events-none absolute -inset-2 rounded-full bg-emerald-400/20 blur-2xl" />
                   <span className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(120%_120%_at_20%_0%,rgba(255,255,255,0.4),transparent_55%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                  <span className="relative z-10">تواصل الآن عبر الواتساب</span>
+                  <span className="relative z-10">تواصل واحجز العرض</span>
                   <ArrowUpRight
                     className="relative z-10 h-5 w-5"
                     aria-hidden="true"
@@ -636,11 +624,11 @@ export function EventLanding() {
           target="_blank"
           rel="noopener noreferrer"
           className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-green-600 px-5 py-4 text-base font-semibold text-white shadow-[0_20px_55px_rgba(34,197,94,0.45)] ring-1 ring-white/10 transition-transform duration-300 hover:-translate-y-1 hover:bg-green-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-300 sm:w-auto sm:px-6"
-          aria-label="تواصل معنا واحجز مقعدك"
+          aria-label="تواصل معنا لطلب الخدمة"
         >
           <span className="pointer-events-none absolute -inset-2 rounded-full bg-emerald-400/20 blur-2xl" />
           <span className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(120%_120%_at_20%_0%,rgba(255,255,255,0.35),transparent_55%)] opacity-70" />
-          <span className="relative z-10">تواصل معنا واحجز مقعدك</span>
+          <span className="relative z-10">اطلب باقة الـ 590 ريال واتساب</span>
           <ArrowUpRight className="relative z-10 h-5 w-5" aria-hidden="true" />
         </a>
       </div>
