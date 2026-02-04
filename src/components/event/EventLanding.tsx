@@ -578,17 +578,6 @@ export function EventLanding() {
                   ساعة.
                 </p>
               </div>
-              <div className="mt-6 flex flex-wrap items-center gap-3 text-base text-white/75">
-                <span className="rounded-full border border-white/15 bg-white/5 px-4 py-2 backdrop-blur">
-                  Mada
-                </span>
-                <span className="rounded-full border border-white/15 bg-white/5 px-4 py-2 backdrop-blur">
-                  Apple Pay
-                </span>
-                <span className="rounded-full border border-white/15 bg-white/5 px-4 py-2 backdrop-blur">
-                  Commercial Register
-                </span>
-              </div>
             </div>
           </motion.section>
 
