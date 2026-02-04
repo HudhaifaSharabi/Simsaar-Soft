@@ -13,8 +13,6 @@ import {
   getSeoValue,
 } from "@/lib/seo";
 
-export const dynamicParams = false;
-
 export const generateStaticParams = () =>
   locales.map((locale) => ({ locale }));
 

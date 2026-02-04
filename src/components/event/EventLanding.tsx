@@ -12,10 +12,11 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Cairo, El_Messiri } from "next/font/google";
+import Image from "next/image";
 
 const cairo = Cairo({
   subsets: ["arabic"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "700"],
   display: "swap",
 });
 
@@ -27,8 +28,11 @@ const elMessiri = El_Messiri({
 
 const WHATSAPP_NUMBER = "966533149340"; // Removed the '+' to be safe with API links sometimes, but mostly keep it clean numbers
 const WHATSAPP_MESSAGE =
-  "هلا والله، أبي أبدأ تجارتي وأستفيد من عرض المتجر والمونتاج بـ 590 ريال. ممكن التفاصيل؟";
-const WHATSAPP_URL = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+  "هلا والله، أبي أبدأ تجارتي وأستفيد من عرض المتجر  بـ 590 ريال. ممكن التفاصيل؟";
+const WHATSAPP_URL = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(
+  WHATSAPP_MESSAGE,
+)}`;
+const INTERNAL_API_URL = "/api/track-click";
 const COUNTDOWN_DURATION_MS = 6 * 60 * 60 * 1000;
 const COUNTDOWN_STORAGE_KEY = "simsaar-event-countdown-end";
 
@@ -105,6 +109,23 @@ const FAQS = [
     answer: "بحد أقصى خلال 72 ساعة مثل ما هو مذكور في الضمان.",
   },
 ];
+
+const trackClick = async (location: string) => {
+  try {
+    await fetch(INTERNAL_API_URL, {
+      method: "POST",
+      keepalive: true,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        source: "snapchat_ad_590",
+        campaign: "feb_offer",
+        button_location: location,
+      }),
+    });
+  } catch (error) {
+    console.error("WhatsApp click tracking failed", error);
+  }
+};
 
 export function EventLanding() {
   const endTimeRef = useRef<number | null>(null);
@@ -275,8 +296,28 @@ export function EventLanding() {
           className="relative isolate flex min-h-screen items-center overflow-hidden"
         >
           <div className="absolute inset-0 -z-10">
-            <div className="absolute inset-0 bg-[url('/hero_event_mobile.webp')] bg-cover bg-center sm:hidden" />
-            <div className="absolute inset-0 hidden bg-[url('/hero_event.webp')] bg-cover bg-center sm:block" />
+            <div className="absolute inset-0 sm:hidden" aria-hidden="true">
+              <Image
+                src="/hero_event_mobile.webp"
+                alt=""
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover object-center"
+              />
+            </div>
+            <div
+              className="absolute inset-0 hidden sm:block"
+              aria-hidden="true"
+            >
+              <Image
+                src="/hero_event.webp"
+                alt=""
+                fill
+                sizes="100vw"
+                className="object-cover object-center"
+              />
+            </div>
             <div className="absolute inset-0 bg-gradient-to-b from-[#080f0b]/60 via-[#080f0b]/80 to-[#080f0b]" />
             <div className="absolute inset-0 bg-[radial-gradient(600px_320px_at_70%_10%,rgba(251,191,36,0.25),transparent_65%)]" />
           </div>
@@ -310,8 +351,11 @@ export function EventLanding() {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => {
+                    void trackClick("hero_section");
+                  }}
                   className="group relative inline-flex w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-green-600 px-7 py-4 text-base font-semibold text-white shadow-[0_20px_55px_rgba(34,197,94,0.45)] ring-1 ring-white/10 transition-transform duration-300 hover:-translate-y-1 hover:bg-green-500 hover:shadow-[0_26px_65px_rgba(34,197,94,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-300 sm:w-auto"
-                  aria-label="احجز مقعدك الآن عبر الواتساب"
+                  aria-label="اطلب متجرك الآن عبر الواتساب"
                 >
                   <span className="pointer-events-none absolute -inset-2 rounded-full bg-emerald-400/20 blur-2xl" />
                   <span className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(120%_120%_at_20%_0%,rgba(255,255,255,0.4),transparent_55%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
@@ -601,8 +645,11 @@ export function EventLanding() {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => {
+                    void trackClick("bottom_cta");
+                  }}
                   className="group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full bg-green-600 px-8 py-4 text-base font-semibold text-white shadow-[0_20px_55px_rgba(34,197,94,0.45)] ring-1 ring-white/10 transition-transform duration-300 hover:-translate-y-1 hover:bg-green-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-300"
-                  aria-label="احجز مقعدك الآن عبر الواتساب"
+                  aria-label="احجز العرض عبر الواتساب"
                 >
                   <span className="pointer-events-none absolute -inset-2 rounded-full bg-emerald-400/20 blur-2xl" />
                   <span className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(120%_120%_at_20%_0%,rgba(255,255,255,0.4),transparent_55%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
@@ -623,6 +670,9 @@ export function EventLanding() {
           href={WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => {
+            void trackClick("sticky_footer");
+          }}
           className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-green-600 px-5 py-4 text-base font-semibold text-white shadow-[0_20px_55px_rgba(34,197,94,0.45)] ring-1 ring-white/10 transition-transform duration-300 hover:-translate-y-1 hover:bg-green-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-300 sm:w-auto sm:px-6"
           aria-label="تواصل معنا لطلب الخدمة"
         >
