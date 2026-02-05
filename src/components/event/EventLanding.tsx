@@ -10,6 +10,7 @@ import {
   PackageCheck,
   Palette,
   Sparkles,
+  MessageCircle, // Added icon for chat
 } from "lucide-react";
 import { Cairo, El_Messiri } from "next/font/google";
 import Image from "next/image";
@@ -26,15 +27,16 @@ const elMessiri = El_Messiri({
   display: "swap",
 });
 
-const WHATSAPP_NUMBER = "966533149340"; // Removed the '+' to be safe with API links sometimes, but mostly keep it clean numbers
+const WHATSAPP_NUMBER = "966533149340";
 const WHATSAPP_MESSAGE =
-  "هلا والله، أبي أبدأ تجارتي وأستفيد من عرض المتجر  بـ 590 ريال. ممكن التفاصيل؟";
+  "هلا والله، أبي أبدأ تجارتي وأستفسر عن تفاصيل عرض الـ 590 ريال. هل العرض لسه متاح؟";
 const WHATSAPP_URL = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(
   WHATSAPP_MESSAGE,
 )}`;
 const INTERNAL_API_URL = "/api/track-click";
 const COUNTDOWN_DURATION_MS = 6 * 60 * 60 * 1000;
 const COUNTDOWN_STORAGE_KEY = "simsaar-event-countdown-end";
+const CLARITY_PROJECT_ID = "vcnvy0t3n8";
 
 type TimeLeft = {
   hours: number;
@@ -141,6 +143,55 @@ export function EventLanding() {
     }
 
     const win = window as typeof window & {
+      __clarityInitialized?: boolean;
+    };
+
+    if (win.__clarityInitialized) {
+      return;
+    }
+
+    (function (
+      c: typeof window & { [key: string]: unknown },
+      l: Document,
+      a: string,
+      r: "script",
+      i: string,
+      t?: HTMLScriptElement,
+      y?: Element | null,
+    ) {
+      c[a] =
+        c[a] ||
+        function (...args: unknown[]) {
+          const clarityFn = c[a] as { q?: unknown[] };
+          clarityFn.q = clarityFn.q || [];
+          clarityFn.q.push(args);
+        };
+      t = l.createElement(r);
+      t.async = true;
+      t.src = `https://www.clarity.ms/tag/${i}`;
+      y = l.getElementsByTagName(r)[0];
+      if (y?.parentNode) {
+        y.parentNode.insertBefore(t, y);
+      } else {
+        l.head.appendChild(t);
+      }
+    })(
+      window as typeof window & { [key: string]: unknown },
+      document,
+      "clarity",
+      "script",
+      CLARITY_PROJECT_ID,
+    );
+
+    win.__clarityInitialized = true;
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") {
+      return;
+    }
+
+    const win = window as typeof window & {
       snaptr?: (...args: unknown[]) => void;
       __snapPixelInitialized?: boolean;
     };
@@ -180,7 +231,7 @@ export function EventLanding() {
     }
 
     if (!win.__snapPixelInitialized) {
-      win.snaptr("init", "4fe385b8-18df-485d-b0bc-f15d29698e02"); // Removed the fake email object
+      win.snaptr("init", "4fe385b8-18df-485d-b0bc-f15d29698e02");
       win.__snapPixelInitialized = true;
     }
 
@@ -201,7 +252,7 @@ export function EventLanding() {
           }
         }
       } catch {
-        // localStorage unavailable, fall back to fresh timer
+        // localStorage unavailable
       }
 
       if (storedEnd && storedEnd > now) {
@@ -214,7 +265,7 @@ export function EventLanding() {
             String(endTimeRef.current),
           );
         } catch {
-          // ignore storage errors
+          // ignore
         }
       }
     }
@@ -227,7 +278,7 @@ export function EventLanding() {
         try {
           localStorage.removeItem(COUNTDOWN_STORAGE_KEY);
         } catch {
-          // ignore storage errors
+          // ignore
         }
         return true;
       }
@@ -325,17 +376,29 @@ export function EventLanding() {
           <div className="mx-auto w-full max-w-6xl px-6 py-24 sm:px-10 lg:px-12">
             <div className="space-y-8">
               <div className="space-y-6">
+                {/* ---------- COPYWRITING UPDATE START ---------- */}
                 <h1
-                  className={`${elMessiri.className} text-[clamp(2.6rem,6vw,4.6rem)] font-black leading-[1.05] tracking-tight text-white drop-shadow-[0_10px_40px_rgba(0,0,0,0.55)]`}
+                  className={`${elMessiri.className} text-[clamp(2.5rem,6vw,4.5rem)] font-black leading-[1.1] tracking-tight text-white drop-shadow-[0_10px_40px_rgba(0,0,0,0.55)]`}
                   style={{ textWrap: "balance" }}
                 >
-                  السوق طاير.. والناس تطلع{" "}
-                  <span className="text-amber-300">ذهب</span>! ليش لسه تتفرج؟
+                  باقة التاجر الذكي: <br />
+                  <span className="text-amber-300">
+                    متجر + منتج + دعم شهر
+                  </span>{" "}
                 </h1>
-                <p className="max-w-3xl text-xl leading-relaxed text-white/80 sm:text-2xl">
-                  نحن نؤسس متجرك، نختار منتجك المربح، ونشرف عليك شهر كامل. ابدأ
-                  مشروعك اليوم بسعر عطر (590 ريال فقط)
+                <p className="max-w-3xl text-xl leading-relaxed text-white/90 sm:text-2xl">
+                  لا تشيل هم التأسيس والبرمجة. نجهز لك المتجر، نختار لك المنتج
+                  المربح،{" "}
+                  <span className="font-bold text-amber-300">
+                    ونوقف معك شهر كامل (دعم واستشارات) لين تنجح.
+                  </span>{" "}
+                  <br />
+                  <span className="font-bold text-emerald-400">
+                    كل هذا بـ 590 ريال فقط (لفترة محدودة)
+                  </span>
                 </p>
+                {/* ---------- COPYWRITING UPDATE END ---------- */}
+
                 <div className="flex flex-wrap items-center gap-3 text-lg font-semibold">
                   <span className="rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-red-400 line-through">
                     1,850 ريال
@@ -347,6 +410,7 @@ export function EventLanding() {
               </div>
 
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+                {/* HERO BUTTON - SOFT CTA */}
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
@@ -354,24 +418,23 @@ export function EventLanding() {
                   onClick={() => {
                     void trackClick("hero_section");
                   }}
-                  className="group relative inline-flex w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-green-600 px-7 py-4 text-base font-semibold text-white shadow-[0_20px_55px_rgba(34,197,94,0.45)] ring-1 ring-white/10 transition-transform duration-300 hover:-translate-y-1 hover:bg-green-500 hover:shadow-[0_26px_65px_rgba(34,197,94,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-300 sm:w-auto"
-                  aria-label="اطلب متجرك الآن عبر الواتساب"
+                  className="group relative inline-flex w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-[#25D366] px-8 py-5 text-lg font-bold text-white shadow-[0_20px_55px_rgba(37,211,102,0.45)] ring-1 ring-white/10 transition-transform duration-300 hover:-translate-y-1 hover:bg-[#20bd5a] hover:shadow-[0_26px_65px_rgba(37,211,102,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-300 sm:w-auto"
+                  aria-label="استفسر عن العرض عبر الواتساب"
                 >
                   <span className="pointer-events-none absolute -inset-2 rounded-full bg-emerald-400/20 blur-2xl" />
-                  <span className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(120%_120%_at_20%_0%,rgba(255,255,255,0.4),transparent_55%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                  <span className="relative z-10">
-                    🚀 اطلب متجرك الآن عبر الواتساب{" "}
+                  <span className="relative z-10 flex items-center gap-2">
+                    <MessageCircle className="h-6 w-6 animate-pulse" />
+                    استفسر عن العرض واتساب
                   </span>
-                  <ArrowUpRight
-                    className="relative z-10 h-5 w-5"
-                    aria-hidden="true"
-                  />
                 </a>
-                <div className="flex items-center gap-3 rounded-2xl border border-white/12 bg-white/5 px-4 py-3 text-base text-white/85 shadow-[0_12px_30px_rgba(0,0,0,0.35)]">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-400/15 text-amber-200">
-                    <Sparkles className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <span>انضم لـ +150 رائد أعمال بدأوا معنا </span>
+
+                {/* TRUST BADGE */}
+                <div className="flex flex-col items-start justify-center gap-1 rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-sm text-white/80 shadow-lg backdrop-blur-sm">
+                  <div className="flex items-center gap-2">
+                    <Sparkles className="h-4 w-4 text-amber-300" />
+                    <span className="font-semibold text-white">ضمان ذهبي:</span>
+                  </div>
+                  <span>الدفع بعد الاتفاق </span>
                 </div>
               </div>
             </div>
@@ -399,7 +462,7 @@ export function EventLanding() {
                 <div key={part.label} className="flex items-center gap-3">
                   <div className="relative min-w-[88px] overflow-hidden rounded-2xl border border-red-500/40 bg-red-500/10 px-4 py-5 text-center backdrop-blur-xl shadow-[0_22px_45px_rgba(239,68,68,0.35)] sm:min-w-[120px] sm:px-5 sm:py-6">
                     <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(130deg,rgba(248,113,113,0.45),transparent_45%)] opacity-70" />
-                    <div className="relative text-4xl font-semibold tabular-nums tracking-[0.12em] text-red-100 sm:text-5xl font-mono">
+                    <div className="relative font-mono text-4xl font-semibold tabular-nums tracking-[0.12em] text-red-100 sm:text-5xl">
                       {part.value}
                     </div>
                     <div className="mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-red-100/80 sm:text-sm">
@@ -642,7 +705,7 @@ export function EventLanding() {
                 >
                   <span className="pointer-events-none absolute -inset-2 rounded-full bg-emerald-400/20 blur-2xl" />
                   <span className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(120%_120%_at_20%_0%,rgba(255,255,255,0.4),transparent_55%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                  <span className="relative z-10">تواصل واحجز العرض</span>
+                  <span className="relative z-10">استفسر عن العرض واتساب</span>
                   <ArrowUpRight
                     className="relative z-10 h-5 w-5"
                     aria-hidden="true"
@@ -667,8 +730,8 @@ export function EventLanding() {
         >
           <span className="pointer-events-none absolute -inset-2 rounded-full bg-emerald-400/20 blur-2xl" />
           <span className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(120%_120%_at_20%_0%,rgba(255,255,255,0.35),transparent_55%)] opacity-70" />
-          <span className="relative z-10">اطلب باقة الـ 590 ريال واتساب</span>
-          <ArrowUpRight className="relative z-10 h-5 w-5" aria-hidden="true" />
+          <span className="relative z-10">هل العرض يناسبني؟ محادثة واتساب</span>
+          <MessageCircle className="relative z-10 h-5 w-5" aria-hidden="true" />
         </a>
       </div>
     </main>
