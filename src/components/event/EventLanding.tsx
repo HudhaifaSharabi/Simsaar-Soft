@@ -10,7 +10,7 @@ import {
   PackageCheck,
   Palette,
   Sparkles,
-  MessageCircle, // Added icon for chat
+  MessageCircle, // أيقونة المحادثة
 } from "lucide-react";
 import { Cairo, El_Messiri } from "next/font/google";
 import Image from "next/image";
@@ -36,7 +36,6 @@ const WHATSAPP_URL = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&tex
 const INTERNAL_API_URL = "/api/track-click";
 const COUNTDOWN_DURATION_MS = 6 * 60 * 60 * 1000;
 const COUNTDOWN_STORAGE_KEY = "simsaar-event-countdown-end";
-const CLARITY_PROJECT_ID = "vcnvy0t3n8";
 
 type TimeLeft = {
   hours: number;
@@ -136,55 +135,6 @@ export function EventLanding() {
     minutes: 0,
     seconds: 0,
   });
-
-  useEffect(() => {
-    if (typeof window === "undefined") {
-      return;
-    }
-
-    const win = window as typeof window & {
-      __clarityInitialized?: boolean;
-    };
-
-    if (win.__clarityInitialized) {
-      return;
-    }
-
-    (function (
-      c: typeof window & { [key: string]: unknown },
-      l: Document,
-      a: string,
-      r: "script",
-      i: string,
-      t?: HTMLScriptElement,
-      y?: Element | null,
-    ) {
-      c[a] =
-        c[a] ||
-        function (...args: unknown[]) {
-          const clarityFn = c[a] as { q?: unknown[] };
-          clarityFn.q = clarityFn.q || [];
-          clarityFn.q.push(args);
-        };
-      t = l.createElement(r);
-      t.async = true;
-      t.src = `https://www.clarity.ms/tag/${i}`;
-      y = l.getElementsByTagName(r)[0];
-      if (y?.parentNode) {
-        y.parentNode.insertBefore(t, y);
-      } else {
-        l.head.appendChild(t);
-      }
-    })(
-      window as typeof window & { [key: string]: unknown },
-      document,
-      "clarity",
-      "script",
-      CLARITY_PROJECT_ID,
-    );
-
-    win.__clarityInitialized = true;
-  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") {
@@ -376,7 +326,6 @@ export function EventLanding() {
           <div className="mx-auto w-full max-w-6xl px-6 py-24 sm:px-10 lg:px-12">
             <div className="space-y-8">
               <div className="space-y-6">
-                {/* ---------- COPYWRITING UPDATE START ---------- */}
                 <h1
                   className={`${elMessiri.className} text-[clamp(2.5rem,6vw,4.5rem)] font-black leading-[1.1] tracking-tight text-white drop-shadow-[0_10px_40px_rgba(0,0,0,0.55)]`}
                   style={{ textWrap: "balance" }}
@@ -394,10 +343,9 @@ export function EventLanding() {
                   </span>{" "}
                   <br />
                   <span className="font-bold text-emerald-400">
-                    كل هذا بـ 590 ريال فقط (لفترة محدودة)
+                    كل هذا بـ 590 ريال فقط (لفترة محدودة).
                   </span>
                 </p>
-                {/* ---------- COPYWRITING UPDATE END ---------- */}
 
                 <div className="flex flex-wrap items-center gap-3 text-lg font-semibold">
                   <span className="rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-red-400 line-through">
@@ -410,7 +358,6 @@ export function EventLanding() {
               </div>
 
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                {/* HERO BUTTON - SOFT CTA */}
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
@@ -428,7 +375,6 @@ export function EventLanding() {
                   </span>
                 </a>
 
-                {/* TRUST BADGE */}
                 <div className="flex flex-col items-start justify-center gap-1 rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-sm text-white/80 shadow-lg backdrop-blur-sm">
                   <div className="flex items-center gap-2">
                     <Sparkles className="h-4 w-4 text-amber-300" />
@@ -462,7 +408,8 @@ export function EventLanding() {
                 <div key={part.label} className="flex items-center gap-3">
                   <div className="relative min-w-[88px] overflow-hidden rounded-2xl border border-red-500/40 bg-red-500/10 px-4 py-5 text-center backdrop-blur-xl shadow-[0_22px_45px_rgba(239,68,68,0.35)] sm:min-w-[120px] sm:px-5 sm:py-6">
                     <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(130deg,rgba(248,113,113,0.45),transparent_45%)] opacity-70" />
-                    <div className="relative font-mono text-4xl font-semibold tabular-nums tracking-[0.12em] text-red-100 sm:text-5xl">
+                    {/* ✅ FIX: Removed font-mono and forced sans-serif for numbers to ensure visibility */}
+                    <div className="relative font-sans text-4xl font-bold tabular-nums tracking-[0.05em] text-red-100 sm:text-5xl">
                       {part.value}
                     </div>
                     <div className="mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-red-100/80 sm:text-sm">
@@ -717,7 +664,8 @@ export function EventLanding() {
         </div>
       </div>
 
-      <div className="fixed inset-x-4 bottom-4 z-50 sm:inset-x-auto sm:bottom-6 sm:right-6">
+      {/* ✅ FIX: Moved sticky button to Left side (sm:left-6) and swapped Icon/Text order */}
+      <div className="fixed inset-x-4 bottom-4 z-50 sm:inset-x-auto sm:bottom-6 sm:left-6">
         <a
           href={WHATSAPP_URL}
           target="_blank"
@@ -730,8 +678,9 @@ export function EventLanding() {
         >
           <span className="pointer-events-none absolute -inset-2 rounded-full bg-emerald-400/20 blur-2xl" />
           <span className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(120%_120%_at_20%_0%,rgba(255,255,255,0.35),transparent_55%)] opacity-70" />
-          <span className="relative z-10">هل العرض يناسبني؟ محادثة واتساب</span>
+          {/* ✅ Icon is first (Right in RTL) */}
           <MessageCircle className="relative z-10 h-5 w-5" aria-hidden="true" />
+          <span className="relative z-10">هل العرض يناسبني؟ محادثة واتساب</span>
         </a>
       </div>
     </main>
