@@ -36,6 +36,7 @@ const WHATSAPP_URL = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&tex
 const INTERNAL_API_URL = "/api/track-click";
 const COUNTDOWN_DURATION_MS = 6 * 60 * 60 * 1000;
 const COUNTDOWN_STORAGE_KEY = "simsaar-event-countdown-end";
+const CLARITY_PROJECT_ID = "vcnvy0t3n8";
 
 type TimeLeft = {
   hours: number;
@@ -135,6 +136,55 @@ export function EventLanding() {
     minutes: 0,
     seconds: 0,
   });
+
+  useEffect(() => {
+    if (typeof window === "undefined") {
+      return;
+    }
+
+    const win = window as typeof window & {
+      __clarityInitialized?: boolean;
+    };
+
+    if (win.__clarityInitialized) {
+      return;
+    }
+
+    (function (
+      c: typeof window & { [key: string]: unknown },
+      l: Document,
+      a: string,
+      r: "script",
+      i: string,
+      t?: HTMLScriptElement,
+      y?: Element | null,
+    ) {
+      c[a] =
+        c[a] ||
+        function (...args: unknown[]) {
+          const clarityFn = c[a] as { q?: unknown[] };
+          clarityFn.q = clarityFn.q || [];
+          clarityFn.q.push(args);
+        };
+      t = l.createElement(r);
+      t.async = true;
+      t.src = `https://www.clarity.ms/tag/${i}`;
+      y = l.getElementsByTagName(r)[0];
+      if (y?.parentNode) {
+        y.parentNode.insertBefore(t, y);
+      } else {
+        l.head.appendChild(t);
+      }
+    })(
+      window as typeof window & { [key: string]: unknown },
+      document,
+      "clarity",
+      "script",
+      CLARITY_PROJECT_ID,
+    );
+
+    win.__clarityInitialized = true;
+  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") {
