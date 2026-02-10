@@ -113,19 +113,25 @@ const FAQS = [
 ];
 
 const trackClick = async (location: string) => {
+  // 1. إخبار سناب شات أن هذا "تحويل" ناجح
+  if (typeof window !== "undefined" && (window as any).snaptr) {
+    (window as any).snaptr('track', 'SIGN_UP'); // سنعتبر ضغطة الواتساب بمثابة "تجسيل"
+  }
+
+  // 2. إرسال البيانات لـ Frappe (كما هو سابقاً)
   try {
     await fetch(INTERNAL_API_URL, {
       method: "POST",
-      keepalive: true,
+      keepalive: true, // مهم جداً
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        source: "snapchat_ad_590",
-        campaign: "feb_offer",
+        source: "snapchat_ad_sales", // غيرنا الاسم لنعرف أنها الحملة الجديدة
+        campaign: "conversion_campaign",
         button_location: location,
       }),
     });
   } catch (error) {
-    console.error("WhatsApp click tracking failed", error);
+    console.error("Tracking failed", error);
   }
 };
 
