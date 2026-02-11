@@ -4,7 +4,6 @@ import Image from "next/image";
 
 import { EventTracking } from "@/components/event/EventTracking";
 import { HeroCta } from "@/components/event/HeroCta";
-import { WHATSAPP_URL, WHATSAPP_NUMBER, WHATSAPP_MESSAGE } from "@/lib/event-tracking";
 
 // Lazy load the details section
 const EventDetails = dynamic(() => import("./EventDetails"), {

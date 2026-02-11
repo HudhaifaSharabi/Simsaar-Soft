@@ -6,6 +6,8 @@ export const WHATSAPP_URL = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMB
 )}`;
 export const INTERNAL_API_URL = "/api/track-click";
 export const CLARITY_PROJECT_ID = "vcnvy0t3n8";
+export const COUNTDOWN_DURATION_MS = 6 * 60 * 60 * 1000;
+export const COUNTDOWN_STORAGE_KEY = "simsaar-event-countdown-end";
 
 export const trackClick = async (location: string) => {
   // 1. إخبار سناب شات أن هذا "تحويل" ناجح

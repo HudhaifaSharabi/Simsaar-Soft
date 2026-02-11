@@ -1,6 +1,11 @@
 "use client";
 
-import { trackClick } from "@/lib/event-tracking";
+import {
+  trackClick,
+  WHATSAPP_URL,
+  COUNTDOWN_STORAGE_KEY,
+  COUNTDOWN_DURATION_MS,
+} from "@/lib/event-tracking";
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
@@ -28,15 +33,7 @@ const elMessiri = El_Messiri({
   display: "swap",
 });
 
-const WHATSAPP_NUMBER = "966533149340";
-const WHATSAPP_MESSAGE =
-  "هلا والله، أبي أبدأ تجارتي وأستفسر عن تفاصيل عرض الـ 590 ريال. هل العرض لسه متاح؟";
-const WHATSAPP_URL = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(
-  WHATSAPP_MESSAGE,
-)}`;
 
-const COUNTDOWN_DURATION_MS = 6 * 60 * 60 * 1000;
-const COUNTDOWN_STORAGE_KEY = "simsaar-event-countdown-end";
 
 type TimeLeft = {
   hours: number;
