@@ -6,9 +6,13 @@ import { EventTracking } from "@/components/event/EventTracking";
 import { HeroCta } from "@/components/event/HeroCta";
 
 // Lazy load the details section
-const EventDetails = dynamic(() => import("./EventDetails"), {
-  ssr: false,
-});
+const EventDetails = dynamic(
+  () => import("./EventDetails").then((mod) => mod.EventDetails),
+  {
+    ssr: false,
+    loading: () => <div>Loading...</div>,
+  },
+);
 
 const cairo = Cairo({
   subsets: ["arabic"],

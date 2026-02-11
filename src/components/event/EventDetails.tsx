@@ -109,7 +109,7 @@ const FAQS = [
   },
 ];
 
-export default function EventDetails() {
+export function EventDetails() {
   const endTimeRef = useRef<number | null>(null);
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({
     hours: 6,
