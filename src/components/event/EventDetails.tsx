@@ -1,5 +1,7 @@
 "use client";
 
+import { trackClick } from "@/lib/event-tracking";
+
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -110,11 +112,7 @@ const FAQS = [
   },
 ];
 
-interface EventDetailsProps {
-    trackClick: (location: string) => void;
-}
-
-export default function EventDetails({ trackClick }: EventDetailsProps) {
+export default function EventDetails() {
   const endTimeRef = useRef<number | null>(null);
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({
     hours: 6,

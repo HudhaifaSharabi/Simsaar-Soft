@@ -1,10 +1,10 @@
-﻿"use client";
-
-import { useEffect, useState } from "react";
-import dynamic from "next/dynamic";
-import { MessageCircle, Sparkles } from "lucide-react";
+﻿import dynamic from "next/dynamic";
 import { Cairo, El_Messiri } from "next/font/google";
 import Image from "next/image";
+
+import { EventTracking } from "@/components/event/EventTracking";
+import { HeroCta } from "@/components/event/HeroCta";
+import { WHATSAPP_URL, WHATSAPP_NUMBER, WHATSAPP_MESSAGE } from "@/lib/event-tracking";
 
 // Lazy load the details section
 const EventDetails = dynamic(() => import("./EventDetails"), {
@@ -23,151 +23,15 @@ const elMessiri = El_Messiri({
   display: "swap",
 });
 
-const WHATSAPP_NUMBER = "966533149340";
-const WHATSAPP_MESSAGE =
-  "هلا والله، أبي أبدأ تجارتي وأستفسر عن تفاصيل عرض الـ 590 ريال. هل العرض لسه متاح؟";
-const WHATSAPP_URL = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(
-  WHATSAPP_MESSAGE,
-)}`;
-const INTERNAL_API_URL = "/api/track-click";
-const CLARITY_PROJECT_ID = "vcnvy0t3n8";
-
-const trackClick = async (location: string) => {
-  // 1. إخبار سناب شات أن هذا "تحويل" ناجح
-  if (typeof window !== "undefined" && (window as any).snaptr) {
-    (window as any).snaptr("track", "SIGN_UP"); // سنعتبر ضغطة الواتساب بمثابة "تجسيل"
-    (window as any).snaptr("track", "ADD_CART");
-    (window as any).snaptr("track", "PURCHASE");
-  }
-
-  // 2. إرسال البيانات لـ Frappe (كما هو سابقاً)
-  try {
-    await fetch(INTERNAL_API_URL, {
-      method: "POST",
-      keepalive: true, // مهم جداً
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        source: "snapchat_ad_sales", // غيرنا الاسم لنعرف أنها الحملة الجديدة
-        campaign: "conversion_campaign",
-        button_location: location,
-      }),
-    });
-  } catch (error) {
-    console.error("Tracking failed", error);
-  }
-};
 
 export function EventLanding() {
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-    if (typeof window === "undefined") {
-      return;
-    }
-
-    const win = window as typeof window & {
-      __clarityInitialized?: boolean;
-    };
-
-    if (win.__clarityInitialized) {
-      return;
-    }
-
-    (function (
-      c: typeof window & { [key: string]: unknown },
-      l: Document,
-      a: string,
-      r: "script",
-      i: string,
-      t?: HTMLScriptElement,
-      y?: Element | null,
-    ) {
-      c[a] =
-        c[a] ||
-        function (...args: unknown[]) {
-          const clarityFn = c[a] as { q?: unknown[] };
-          clarityFn.q = clarityFn.q || [];
-          clarityFn.q.push(args);
-        };
-      t = l.createElement(r);
-      t.async = true;
-      t.src = `https://www.clarity.ms/tag/${i}`;
-      y = l.getElementsByTagName(r)[0];
-      if (y?.parentNode) {
-        y.parentNode.insertBefore(t, y);
-      } else {
-        l.head.appendChild(t);
-      }
-    })(
-      window as typeof window & { [key: string]: unknown },
-      document,
-      "clarity",
-      "script",
-      CLARITY_PROJECT_ID,
-    );
-
-    win.__clarityInitialized = true;
-  }, []);
-
-  useEffect(() => {
-    if (typeof window === "undefined") {
-      return;
-    }
-
-    const win = window as typeof window & {
-      snaptr?: (...args: unknown[]) => void;
-      __snapPixelInitialized?: boolean;
-    };
-
-    type SnaptrFn = ((...args: unknown[]) => void) & {
-      handleRequest?: (...args: unknown[]) => void;
-      queue: unknown[];
-    };
-
-    (function (e: typeof window, t: Document, n: string) {
-      if ((e as typeof win).snaptr) {
-        return;
-      }
-      const a: SnaptrFn = function (...args: unknown[]) {
-        if (a.handleRequest) {
-          a.handleRequest(...args);
-        } else {
-          a.queue.push(args);
-        }
-      };
-      (e as typeof win).snaptr = a;
-      a.queue = [];
-      const s = "script";
-      const r = t.createElement(s);
-      r.async = true;
-      r.src = n;
-      const u = t.getElementsByTagName(s)[0];
-      if (u?.parentNode) {
-        u.parentNode.insertBefore(r, u);
-      } else {
-        t.head.appendChild(r);
-      }
-    })(window, document, "https://sc-static.net/scevent.min.js");
-
-    if (!win.snaptr) {
-      return;
-    }
-
-    if (!win.__snapPixelInitialized) {
-      win.snaptr("init", "4fe385b8-18df-485d-b0bc-f15d29698e02");
-      win.__snapPixelInitialized = true;
-    }
-
-    win.snaptr("track", "PAGE_VIEW");
-  }, []);
-
   return (
     <main
       lang="ar"
       dir="rtl"
       className={`${cairo.className} relative min-h-screen overflow-hidden bg-[var(--background)] text-[var(--foreground)]`}
     >
+      <EventTracking />
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-[radial-gradient(920px_520px_at_90%_-15%,rgba(251,191,36,0.18),transparent_60%),radial-gradient(700px_420px_at_10%_5%,rgba(34,197,94,0.14),transparent_60%),linear-gradient(180deg,rgba(8,15,11,0.9),rgba(8,15,11,1))]" />
         <div className="absolute -top-56 right-0 h-96 w-96 rounded-full bg-amber-400/20 blur-[150px]" />
@@ -250,37 +114,12 @@ export function EventLanding() {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => {
-                    void trackClick("hero_section");
-                  }}
-                  className="group relative inline-flex w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-[#25D366] px-8 py-5 text-lg font-bold text-white shadow-[0_20px_55px_rgba(37,211,102,0.45)] ring-1 ring-white/10 transition-transform duration-300 hover:-translate-y-1 hover:bg-[#20bd5a] hover:shadow-[0_26px_65px_rgba(37,211,102,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-300 sm:w-auto"
-                  aria-label="استفسر عن العرض عبر الواتساب"
-                >
-                  <span className="pointer-events-none absolute -inset-2 rounded-full bg-emerald-400/20 blur-2xl" />
-                  <span className="relative z-10 flex items-center gap-2">
-                    <MessageCircle className="h-6 w-6 animate-pulse" />
-                    استفسر عن العرض واتساب
-                  </span>
-                </a>
-
-                <div className="flex flex-col items-start justify-center gap-1 rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-sm text-white/80 shadow-lg backdrop-blur-sm">
-                  <div className="flex items-center gap-2">
-                    <Sparkles className="h-4 w-4 text-amber-300" />
-                    <span className="font-semibold text-white">ضمان ذهبي:</span>
-                  </div>
-                  <span>الدفع بعد الاتفاق </span>
-                </div>
-              </div>
+              <HeroCta />
             </div>
           </div>
         </section>
 
-        {isClient && <EventDetails trackClick={trackClick} />}
+        <EventDetails />
       </div>
     </main>
   );
