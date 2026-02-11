@@ -57,13 +57,7 @@ export default async function RootLayout({
           href="https://cdn.jsdelivr.net"
           crossOrigin="anonymous"
         />
-        <link
-          rel="preload"
-          as="video"
-          type="video/mp4"
-          href="/videos/forward.mp4"
-          fetchPriority="high"
-        />
+
         <script
           id="meta-pixel"
           type="text/javascript"
