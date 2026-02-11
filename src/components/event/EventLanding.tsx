@@ -346,12 +346,7 @@ export function EventLanding() {
           </div>
         </div>
 
-        <motion.section
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.45 }}
-          transition={sectionTransition}
+        <section
           className="relative isolate flex min-h-screen items-center overflow-hidden"
         >
           <div className="absolute inset-0 -z-10">
@@ -443,7 +438,7 @@ export function EventLanding() {
               </div>
             </div>
           </div>
-        </motion.section>
+        </section>
 
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-6 pb-32 pt-8 sm:px-10 lg:px-12">
           <motion.section
