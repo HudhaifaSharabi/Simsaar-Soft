@@ -8,6 +8,7 @@ import { normalizeLocale } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/seo/constants";
 import { getGlobalStructuredData } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next"
 
 const globalSchemas = getGlobalStructuredData();
 
@@ -135,6 +136,7 @@ export default async function RootLayout({
         </noscript>
         <RouteLoadingController />
         <Analytics />
+        <SpeedInsights />
         {children}
       </body>
     </html>
