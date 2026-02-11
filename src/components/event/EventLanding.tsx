@@ -1,18 +1,9 @@
-﻿import dynamic from "next/dynamic";
-import { Cairo, El_Messiri } from "next/font/google";
+﻿import { Cairo, El_Messiri } from "next/font/google";
 import Image from "next/image";
 
 import { EventTracking } from "@/components/event/EventTracking";
 import { HeroCta } from "@/components/event/HeroCta";
-
-// Lazy load the details section
-const EventDetails = dynamic(
-  () => import("./EventDetails").then((mod) => mod.EventDetails),
-  {
-    ssr: false,
-    loading: () => <div>Loading...</div>,
-  },
-);
+import { EventDetails } from "@/components/event/EventDetails";
 
 const cairo = Cairo({
   subsets: ["arabic"],
