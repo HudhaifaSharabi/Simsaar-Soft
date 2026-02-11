@@ -8,7 +8,7 @@ import { WHATSAPP_URL, WHATSAPP_NUMBER, WHATSAPP_MESSAGE } from "@/lib/event-tra
 
 // Lazy load the details section
 const EventDetails = dynamic(() => import("./EventDetails"), {
-  ssr: true,
+  ssr: false,
 });
 
 const cairo = Cairo({
@@ -57,10 +57,11 @@ export function EventLanding() {
             <div className="absolute inset-0 sm:hidden" aria-hidden="true">
               <Image
                 src="/hero_event_mobile.webp"
-                alt=""
+                alt="باقة التاجر الذكي - متجر ومنتج"
                 fill
                 priority
-                sizes="100vw"
+                quality={75}
+                sizes="(max-width: 640px) 100vw, 50vw"
                 className="object-cover object-center"
               />
             </div>
@@ -70,8 +71,10 @@ export function EventLanding() {
             >
               <Image
                 src="/hero_event.webp"
-                alt=""
+                alt="باقة التاجر الذكي - متجر ومنتج"
                 fill
+                priority
+                quality={85}
                 sizes="100vw"
                 className="object-cover object-center"
               />
