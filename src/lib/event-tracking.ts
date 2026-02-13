@@ -13,8 +13,6 @@ export const trackClick = async (location: string) => {
   // 1. إخبار سناب شات أن هذا "تحويل" ناجح
   if (typeof window !== "undefined" && (window as any).snaptr) {
     (window as any).snaptr("track", "SIGN_UP");
-    (window as any).snaptr("track", "ADD_CART");
-    (window as any).snaptr("track", "PURCHASE");
   }
 
   // 2. إرسال البيانات لـ Frappe
