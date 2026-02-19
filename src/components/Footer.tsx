@@ -193,7 +193,7 @@ const Footer = () => {
           <p>© {new Date().getFullYear()} Simsaar </p>
           <p>{t.climate}</p>
         </div>
-        <FloatingWhatsAppButton />
+        {/* <FloatingWhatsAppButton /> */}
       </div>
     </footer>
   );

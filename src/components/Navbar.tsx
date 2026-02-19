@@ -141,7 +141,7 @@ export default function Navbar() {
                   "inline-flex items-center rounded-full px-4 py-2 text-sm font-medium border transition-colors",
                   isActive
                     ? "text-[var(--brand-primary)] border-[var(--brand-primary)]/60 bg-white/5"
-                    : "text-white/80 border-white/15 hover:text-white hover:border-white/40"
+                    : "text-white/80 border-white/15 hover:text-white hover:border-white/40",
                 )}
               >
                 {link.label}
@@ -157,18 +157,24 @@ export default function Navbar() {
               className="text-[var(--foreground)] dark:text-white border border-[var(--border)] dark:border-white/15 bg-[var(--muted)]/50 dark:bg-white/10"
             />
           </Suspense>
-          <Link
+          {/* <Link
             href={whiteLabelLink.href}
             className="hidden md:inline-flex items-center rounded-full px-4 py-2 text-sm font-medium border border-[var(--border)] text-[var(--foreground)] dark:text-white hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] transition-colors"
           >
             {whiteLabelLink.label}
-          </Link>
+          </Link> */}
           <Link
+            href={whiteLabelLink.href}
+            className="hidden md:inline-flex items-center rounded-full px-4 py-2 text-sm font-bold bg-[var(--brand-primary)] text-[var(--brand-dark)] hover:bg-[var(--brand-accent)] transition-colors shadow-[0_6px_20px_rgba(16,185,129,0.35)]"
+          >
+            {whiteLabelLink.label}
+          </Link>
+          {/* <Link
             href={ctaLink.href}
             className="hidden md:inline-flex items-center rounded-full px-4 py-2 text-sm font-bold bg-[var(--brand-primary)] text-[var(--brand-dark)] hover:bg-[var(--brand-accent)] transition-colors shadow-[0_6px_20px_rgba(16,185,129,0.35)]"
           >
             {ctaLink.label}
-          </Link>
+          </Link> */}
           <button
             onClick={() => setOpen((v) => !v)}
             className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--muted)] focus:outline-none md:hidden"
@@ -192,7 +198,7 @@ export default function Navbar() {
         id="mobile-menu"
         className={clsx(
           "md:hidden overflow-hidden transition-[max-height,opacity] duration-300 border-t border-[var(--border)] bg-[var(--background)]/80 backdrop-blur-lg",
-          open ? "max-h-[24rem] opacity-100" : "max-h-0 opacity-0"
+          open ? "max-h-[24rem] opacity-100" : "max-h-0 opacity-0",
         )}
       >
         <div className="grid gap-2 px-4 pb-4 pt-2">
@@ -208,7 +214,7 @@ export default function Navbar() {
                   "inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm border transition-colors",
                   isActive
                     ? "bg-white/5 text-[var(--brand-primary)] border-[var(--brand-primary)]/60"
-                    : "text-[var(--foreground)]/85 border-[var(--border)] hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)]"
+                    : "text-[var(--foreground)]/85 border-[var(--border)] hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)]",
                 )}
               >
                 {link.label}
@@ -222,13 +228,13 @@ export default function Navbar() {
           >
             {whiteLabelLink.label}
           </Link>
-          <Link
+          {/* <Link
             href={ctaLink.href}
             onClick={() => setOpen(false)}
             className="inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-bold bg-[var(--brand-primary)] text-[var(--brand-dark)] border-[var(--brand-primary)]/60 shadow-[0_6px_20px_rgba(16,185,129,0.35)] hover:bg-[var(--brand-accent)] transition-colors"
           >
             {ctaLink.label}
-          </Link>
+          </Link> */}
         </div>
       </div>
     </nav>
