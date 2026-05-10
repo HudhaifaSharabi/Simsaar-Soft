@@ -13,7 +13,16 @@ const buildLanguages = (slug: string) => {
 
   locales.forEach((locale) => {
     const localizedPath = normalized === "/" ? `/${locale}` : `/${locale}${normalized}`;
-    languages[locale] = absoluteUrl(localizedPath);
+    
+    // 1. استدعاء الرابط من الدالة الخاصة بك
+    let rawUrl = absoluteUrl(localizedPath);
+    
+    // 2. التنظيف الشامل: 
+    // - trim() لحذف أي مسافات مخفية في البداية والنهاية
+    // - replace() تعبير نمطي (Regex) يزيل أي شرطات مائلة مزدوجة بالخطأ مع الحفاظ على https://
+    let cleanUrl = rawUrl.trim().replace(/([^:]\/)\/+/g, "$1");
+    
+    languages[locale] = cleanUrl;
   });
 
   languages["x-default"] = languages[defaultLocale];
