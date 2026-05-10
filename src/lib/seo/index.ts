@@ -74,11 +74,12 @@ export const generateMetadata = ({
   const canonical = buildCanonical(path);
   const imageList = images.length ? images : [getOgImage(title)];
   const activeLocale = (locale ?? defaultLocale) as Locale;
+  const defaultMeta = activeLocale === "ar" ? DEFAULT_AR_META : DEFAULT_EN_META;
 
   return {
     title,
     description,
-    keywords: keywords.length ? keywords : undefined,
+    keywords: keywords.length ? keywords : defaultMeta.keywords,
     alternates: {
       canonical,
       languages: buildLanguageAlternates(

@@ -4,81 +4,96 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import Reveal from "./Reveal";
 
 const COPY = {
-  en: [
-    {
-      title: "Intake & Alignment",
-      body: "Clear direction: goal, message, tone. No layers. No noise.",
-    },
-    {
-      title: "Disciplined Production",
-      body: "Consistent, polished execution that feels internal. Zero footprint. Zero “agency style.”",
-    },
-    {
-      title: "Delivery Under Your Name",
-      body: "Final ready-to-use output delivered fully under your brand.",
-    },
-  ],
-  ar: [
-    {
-      title: "١) استلام ومواءمة",
-      body: "توجيه واضح: الهدف، الرسالة، الأسلوب المطلوب. لا طبقات ولا ضجيج.",
-    },
-    {
-      title: "٢) إنتاج منضبط",
-      body: "تنفيذ ثابت، متقن، ومبني ليظهر كما لو صدر من داخل شركتك. بدون توقيع… بدون أي بصمة.",
-    },
-    {
-      title: "٣) تسليم باسم الجهة",
-      body: "عمل نهائي جاهز للاستخدام—يظهر للعالم تحت اسمك، وليس اسمنا.",
-    },
-  ],
+  en: {
+    hook: "The Plan",
+    title: "Three simple steps to infinite capacity",
+    steps: [
+      {
+        title: "Align & Connect",
+        body: "We sign an NDA and align entirely with your agency's guidelines, tone, and brand identity.",
+      },
+      {
+        title: "Delegate Work",
+        body: "Send us the briefs. Our expert team begins execution silently in the background.",
+      },
+      {
+        title: "Deliver & Grow",
+        body: "You receive polished, brand-aligned output ready to deliver to your clients under your name.",
+      },
+    ]
+  },
+  ar: {
+    hook: "خطة العمل",
+    title: "ثلاث خطوات بسيطة لمضاعفة إنتاجيتك",
+    steps: [
+      {
+        title: "المواءمة والاتفاق",
+        body: "نوقع اتفاقية سرية (NDA) ونتعرف على أدلة وكالتك، ونبرة صوتك، ومعاييرك الخاصة.",
+      },
+      {
+        title: "توجيه المهام",
+        body: "أرسل لنا متطلبات المشاريع. سيبدأ فريقنا المتخصص بتنفيذها فوراً خلف الكواليس.",
+      },
+      {
+        title: "الاستلام والنمو",
+        body: "استلم مخرجات فاخرة وجاهزة لتقديمها لعملائك باسمك وكأنها صُنعت داخلياً.",
+      },
+    ]
+  },
 } as const;
 
 const HowItWorks = () => {
   const { language } = useLanguage();
   const locale = language === "ar" ? "ar" : "en";
-  const steps = COPY[locale];
+  const copy = COPY[locale];
   const isArabic = locale === "ar";
 
   return (
     <section
       id="wl-how"
-      className="bg-[#171e19] text-white py-16 sm:py-20 lg:py-24"
+      className="bg-[#0a110e] text-white py-24 sm:py-32 relative overflow-hidden"
     >
-      <div className="container mx-auto px-6">
+      <div className="absolute inset-0 pointer-events-none opacity-30">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(212,184,123,0.1),transparent_70%)]" />
+      </div>
+
+      <div className="container mx-auto px-6 lg:px-12 relative z-10">
         <div
           dir={isArabic ? "rtl" : "ltr"}
-          className="flex flex-col gap-4 sm:gap-5 mb-8 sm:mb-12"
+          className="text-center max-w-3xl mx-auto mb-16"
         >
-          <p className="text-xs sm:text-sm uppercase tracking-[0.28em] text-white/60">
-            {isArabic ? "كيف يعمل" : "How it works"}
-          </p>
+          <span className="inline-block text-xs sm:text-sm uppercase tracking-[0.2em] text-[#d4b87b] font-medium border-b border-[#d4b87b]/30 pb-1 mb-6">
+            {copy.hook}
+          </span>
           <h2
-            className="text-2xl sm:text-3xl md:text-4xl font-semibold leading-tight text-white"
+            className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-[#f0f0f0] pb-2"
             style={{ textWrap: "balance" }}
           >
-            {isArabic
-              ? "ثلاث خطوات بسيطة… تنتهي بمخرجات تحمل اسمك"
-              : "Three disciplined steps—all under your name"}
+            {copy.title}
           </h2>
         </div>
 
-        <Reveal className="grid gap-4 sm:gap-6 md:grid-cols-3" stagger={0.12}>
-          {steps.map((step, idx) => (
+        <Reveal className="grid gap-6 md:grid-cols-3" stagger={0.15}>
+          {copy.steps.map((step, idx) => (
             <div
               key={step.title}
               data-reveal-item
-              className="group relative overflow-hidden rounded-[28px] border border-white/10 bg-white/5 p-6 sm:p-7 flex flex-col gap-3 shadow-[0_16px_42px_rgba(0,0,0,0.3)]"
+              className="group relative overflow-hidden rounded-[2rem] border border-[#253c3c]/40 bg-[#131c18] p-8 sm:p-10 flex flex-col gap-6 shadow-2xl hover:border-[#d4b87b]/40 transition-colors duration-500"
             >
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--brand-primary)]/15 text-[var(--brand-primary)] font-semibold text-sm">
+              <div className="absolute top-0 right-0 -mr-6 -mt-6 opacity-[0.03] text-[12rem] font-black pointer-events-none leading-none select-none text-[#d4b87b]">
+                {idx + 1}
+              </div>
+              <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#d4b87b]/10 text-[#d4b87b] font-bold text-xl border border-[#d4b87b]/20">
                 {String(idx + 1).padStart(2, "0")}
               </span>
-              <h3 className="text-lg sm:text-xl font-semibold leading-tight">
-                {step.title}
-              </h3>
-              <p className="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
-                {step.body}
-              </p>
+              <div className="space-y-4 relative z-10">
+                <h3 className="text-xl sm:text-2xl font-bold leading-tight text-white">
+                  {step.title}
+                </h3>
+                <p className="text-base sm:text-lg text-white/60 leading-relaxed">
+                  {step.body}
+                </p>
+              </div>
             </div>
           ))}
         </Reveal>

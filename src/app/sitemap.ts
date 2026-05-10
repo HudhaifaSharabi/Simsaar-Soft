@@ -5,7 +5,7 @@ import { serviceCategories } from "@/data/services";
 import { defaultLocale, locales } from "@/lib/i18n";
 import { absoluteUrl } from "@/lib/seo";
 
-const baseRoutes = ["/", "/evaluate", "/reviews", "/faq", "/services", "/blog"];
+const baseRoutes = ["/", "/white-label", "/evaluate", "/reviews", "/faq", "/services", "/blog"];
 
 const buildLanguages = (slug: string) => {
   const normalized = slug.startsWith("/") ? slug : `/${slug}`;

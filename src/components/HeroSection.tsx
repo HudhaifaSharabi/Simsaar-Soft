@@ -9,51 +9,12 @@ import PingPongVideo from "@/components/PingPongVideo/PingPongVideo";
 import Magnet from "@/Animations/Magnet/Magnet";
 import { useRouter } from "next/navigation";
 
-// const COPY = {
-//   ar: {
-//     hook: "مش وكالة. مش مبرمج. شريك نمو فعلي.",
-//     h1a: "حوِّل بياناتك وعملك اليومي",
-//     h1b: "إلى ماكينة إيراد تُقاس بالأرقام",
-//     sub: "منظومة: تقنية + تشغيل + تسويق — خطة 90 يوم، مراجعة أسبوعية.",
-//     cta1: "ابدأ التقييم المجاني",
-//     cta2: "شاهد كيف يعمل",
-//   },
-//   en: {
-//     hook: "Not an agency. Not a coder. A real growth partner.",
-//     h1a: "Turn your data and daily ops",
-//     h1b: "into a measurable revenue engine",
-//     sub: "One system: Tech + Ops + Marketing — 90-day plan, weekly reviews.",
-//     cta1: "Start free assessment",
-//     cta2: "See how it works",
-//   },
-// } as const;
-
-// export const COPY = {
-//   ar: {
-//     hook: "ارفع المستوى",
-//     h1a: "وأيّ خدمة تحتاجها… ",
-//     h1b: "ننفّذها بالشكل الذي تستحقه",
-//     sub: "تسويق، تقنية، أو تشغيل… نعمل عليها بالكامل بهوية جهتك وبأسلوب يليق بها",
-//     cta1: "ابدأ تقييم الشراكة",
-//     cta2: "شاهد كيف نعمل",
-//   },
-//   en: {
-//     hook: "Raise the level",
-//     h1a: "Whatever you need, ",
-//     h1b: "Done right",
-//     sub: "Marketing, tech, or operations — delivered under your brand",
-//     cta1: "Start partnership assessment",
-//     cta2: "See how we work",
-//   },
-// } as const;
-
 export const COPY = {
   ar: {
     hook: "ارفع المستوى — ونفّذ باسمك",
     h1a: "ننفّذ ما يراه العالم من عملك",
     h1b: "باسمك",
     sub: "شريك تنفيذ يعمل كفريق داخلي—بتنفيذ ثابت، واتساق كامل، وخيار White-Label يظهر كأنه صادر من داخل الجهة.",
-    cta1: "ابدأ تقييم التنفيذ",
     cta2: "اطلب عرضًا الآن",
   },
   en: {
@@ -65,25 +26,6 @@ export const COPY = {
     cta2: "See our execution model",
   },
 } as const;
-
-// const COPY = {
-//   ar: {
-//     hook: "نموّك… مسؤوليتنا.",
-//     h1a: "نعمل مع القلة التي تبحث عن وضوحٍ واستمرارية،",
-//     h1b: "لأن النمو الحقيقي لا يُقاس بالعدد بل بالتركيز.",
-//     sub: "كل شراكة تبدأ بالفهم، وتنتهي بنتائج ملموسة. التقنية وحدها لا تكفي… الوعي هو الفرق.",
-//     cta1: "ابدأ التقييم الآن",
-//     cta2: "تعرف على فلسفتنا",
-//   },
-//   en: {
-//     hook: "Your growth… our responsibility.",
-//     h1a: "We partner with the few who seek clarity and consistency,",
-//     h1b: "because real growth comes from focus, not numbers.",
-//     sub: "Every partnership starts with understanding — and ends with tangible results. Tech alone isn’t enough… awareness makes the difference.",
-//     cta1: "Start your assessment",
-//     cta2: "Learn our philosophy",
-//   },
-// } as const;
 
 export default function HeroSection() {
   const root = useRef<HTMLDivElement>(null);
@@ -227,82 +169,54 @@ export default function HeroSection() {
             <div className="flex justify-center items-center">
               <div className="relative group">
                 <span className="border-button absolute inset-0 rounded-full blur-sm block z-0"></span>
-                {/* <button
-                  className="
-                  relative z-10 bg-[#C1A16A] hover:bg-[#a88a58] text-white font-semibold
-                  text-lg sm:text-xl md:text-2xl lg:text-2xl xl:text-3xl
-                  px-6 py-3 sm:px-8 sm:py-4 md:px-10 md:py-5 lg:px-14 lg:py-8
-                  rounded-full shadow-lg transition-all duration-200
-                "
-                >
-                  ابدأ التنفيذ الآن
-                </button> */}
               </div>
             </div>
           </Magnet>
         </div>
       </div>
+      
       {/* طبقة تباين للمقروئية */}
       <div className="absolute inset-0 pointer-events-none md:bg-[radial-gradient(60%_60%_at_50%_50%,rgba(0,0,0,0.10),rgba(0,0,0,0.55))] bg-[radial-gradient(60%_60%_at_50%_50%,rgba(0,0,0,0.18),rgba(0,0,0,0.62))]" />
 
       {/* المحتوى */}
       <div className="relative z-10 container mx-auto px-5 sm:px-6 py-12 md:py-16">
-        <div className="mx-auto text-center text-white max-w-[46rem]">
+        <div className="mx-auto text-center text-white max-w-4xl">
           {/* Hook — ضربة قصيرة */}
-          <p
-            className="hero-hook text-white/90"
-            style={{ fontSize: "clamp(0.95rem, 1.2vw, 1.05rem)" }}
-          >
-            {t.hook}
-          </p>
+          <div className="hero-hook opacity-0 translate-y-4 mb-6">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#d4b87b]/30 bg-[#d4b87b]/10 px-4 py-1.5 text-xs sm:text-sm uppercase tracking-[0.2em] text-[#d4b87b] font-medium">
+              {t.hook}
+            </span>
+          </div>
 
           {/* العنوان — سطران فقط */}
           <h1
-            className="hero-title font-heading font-extrabold leading-[1.12] mt-1 mx-auto"
+            className="hero-title opacity-0 translate-y-4 text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight md:leading-tight lg:leading-tight pb-4 mx-auto text-[#f0f0f0]"
             style={{
-              fontSize: "clamp(2rem, 5.4vw, 3.6rem)",
               textWrap: "balance",
-              textShadow: "0 2px 18px rgba(0,0,0,.35)",
-              maxWidth: "46rem",
+              textShadow: "0 4px 24px rgba(0,0,0,0.4)",
             }}
           >
             <span className="block">{t.h1a}</span>
-            <span className="block text-transparent bg-gradient-to-r from-[#C1A16A] to-white/92 bg-clip-text leading-normal md:leading-normal">
+            <span className="block text-transparent bg-clip-text bg-gradient-to-br from-[#d4b87b] to-[#b89458] mt-2 pb-2">
               {t.h1b}
             </span>
           </h1>
 
           {/* Sub — وجيز جدًا */}
           <p
-            className="hero-sub mx-auto text-white/85 mt-3"
-            style={{ fontSize: "clamp(0.95rem, 1.6vw, 1.15rem)" }}
+            className="hero-sub mx-auto mt-4 opacity-0 translate-y-4 text-lg sm:text-xl text-[#f0f0f0]/80 leading-relaxed max-w-2xl"
+            style={{ textWrap: "balance" }}
           >
             {t.sub}
           </p>
 
-          {/* CTAs — أساسي واضح، والثاني أقل أولوية (Full-Width على الموبايل) */}
-          <div className="hero-ctas mt-5 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5">
-            <Magnet padding={120} disabled={false} magnetStrength={18}>
-              <div className="relative group w-full sm:w-auto">
-                <span className="absolute inset-0 rounded-full blur-sm bg-[#C1A16A]/45 opacity-70 group-hover:opacity-90 transition" />
-                <Button
-                  aria-label={t.cta1}
-                  size="lg"
-                  className="relative z-10 rounded-full px-8 py-5 sm:px-9 sm:py-6 bg-[#C1A16A] hover:bg-[#a88a58] text-white font-semibold shadow-2xl w-full sm:w-auto"
-                  data-action="open-reviews"
-                  onClick={() => router.push(`/${language}/evaluate?open=form`)}
-                >
-                  {t.cta1}
-                </Button>
-              </div>
-            </Magnet>
-
+          {/* CTAs — أساسي واضح */}
+          <div className="hero-ctas mt-5 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 opacity-0 translate-y-4">
             <Button
-              aria-label={t.cta2}
+              variant="outline"
               size="lg"
-              variant="ghost"
-              className="rounded-full px-8 py-5 sm:px-9 sm:py-6 text-white border border-white/30 bg-white/10 hover:bg-white/16 hover:border-white/60 backdrop-blur w-full "
-              onClick={() => go("how-we-work")}
+              className="rounded-full px-8 py-5 sm:px-9 sm:py-6 border-white/20 text-white/90 hover:bg-white/10 hover:border-white/30 w-full sm:w-auto transition-all"
+              onClick={() => go("what-we-do")}
             >
               {t.cta2}
             </Button>

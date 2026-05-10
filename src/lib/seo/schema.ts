@@ -9,11 +9,16 @@ type BreadcrumbItem = {
 
 export const organizationSchema = () => ({
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": ["Organization", "ProfessionalService"],
   "@id": `${SITE_URL}/#organization`,
   name: BRAND_NAME,
   url: SITE_URL,
   logo: `${SITE_URL}/logo.png`,
+  description: "وكالة تنفيذ رقمي وتسويقي متخصصة في تقديم خدمات White-Label للوكالات الرقمية في السعودية.",
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "SA",
+  },
   sameAs: Object.values(SOCIAL_PROFILES),
   contactPoint: [
     {
@@ -21,6 +26,22 @@ export const organizationSchema = () => ({
       contactType: "sales",
       email: "hello@simsaarsoft.com",
       availableLanguage: ["en", "ar"],
+    },
+  ],
+  makesOffer: [
+    {
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: "خدمات التنفيذ بالباطن (White-Label)",
+      },
+    },
+    {
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: "تطوير المواقع والأنظمة المخصصة",
+      },
     },
   ],
 });

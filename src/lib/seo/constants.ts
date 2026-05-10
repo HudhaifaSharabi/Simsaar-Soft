@@ -1,17 +1,19 @@
-﻿export const SITE_URL = "https://simsaarsoft.com";
+export const SITE_URL = "https://simsaarsoft.com";
 
 export const BRAND_NAME = "Simsaar Soft";
 
 export const DEFAULT_EN_META = {
-  title: "Simsaar Soft – Tech-Driven Growth Partner",
+  title: "Simsaar | White-Label Execution Partner for Digital Agencies",
   description:
-    "Simsaar Soft blends engineering discipline with go-to-market execution so ambitious MENA teams ship reliable products, automation, and growth loops.",
+    "We provide a dedicated team to execute digital projects, web development, and marketing campaigns under your brand name (White-Label). We execute what the world sees, under your name.",
+  keywords: ["White-Label", "digital execution", "tech partner", "B2B agency", "Saudi Arabia web development"],
 };
 
 export const DEFAULT_AR_META = {
-  title: "سمسار | شريك نمو مدفوع بالتقنية",
+  title: "سمسار | شريك التنفيذ وخدمات الوايت ليبل للوكالات الرقمية في السعودية",
   description:
-    "سمسار توحّد فرق التقنية والتشغيل والتسويق بحيث تبني فرق الشرق الأوسط منتجات موثوقة، وأتمتة عملية، وحلقات نمو قابلة للقياس.",
+    "نوفر لك فريقاً مخصصاً لتنفيذ المشاريع الرقمية، تطوير المواقع، وإدارة الحملات التسويقية بالباطن (White-Label). ننفذ ما يراه العالم من عملك، باسمك.",
+  keywords: ["وايت ليبل", "White-Label", "تنفيذ رقمي", "شريك تقني", "وكالة تسويق باطنية", "تطوير مواقع", "السعودية", "B2B"],
 };
 
 export const SOCIAL_PROFILES = {

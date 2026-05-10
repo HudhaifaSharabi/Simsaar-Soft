@@ -1,76 +1,148 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import Magnet from "@/Animations/Magnet/Magnet";
-import { ArrowDown } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import Magnet from "@/Animations/Magnet/Magnet";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const COPY = {
-  en: {
-    heading: "A workflow built for consistent execution",
-    body: "Clear direction. Disciplined production. Delivery under your brand. Our workflow turns your guidance into polished output that looks internal, not outsourced",
-    cta: "Start Execution Assessment",
-  },
   ar: {
-    heading: "أسلوب عمل يضمن تنفيذًا ثابتًا",
-    body: "اتجاه واضح، إنتاج منضبط، وتسليم باسم الجهة. نظام يحوّل توجيهك إلى مخرجات متقنة تبدو كأنها من داخل شركتك.",
-    cta: "ابدأ تقييم التنفيذ",
+    heading: "شاركنا توجيهاتك.. ودع التنفيذ علينا",
+    subtext: "أدخل بياناتك الأساسية، وسيتواصل معك فريقنا لمناقشة كيف يمكننا أن نكون ذراعك التنفيذية.",
+    fields: {
+      name: "الاسم",
+      company: "اسم الوكالة / الشركة",
+      contact: "رقم التواصل أو البريد الإلكتروني",
+      service: "الخدمة المهتم بها",
+    },
+    services: ["تسويق", "تصميم", "تطوير", "أخرى"],
+    button: "اطلب تواصلنا الآن",
+  },
+  en: {
+    heading: "Share your directions.. leave the execution to us",
+    subtext: "Enter your basic details, and our team will contact you to discuss how we can be your execution arm.",
+    fields: {
+      name: "Name",
+      company: "Agency / Company Name",
+      contact: "Contact Number or Email",
+      service: "Service of Interest",
+    },
+    services: ["Marketing", "Design", "Development", "Other"],
+    button: "Request contact now",
   },
 } as const;
 
 const FinalCtaSection = () => {
-  const router = useRouter();
   const { language } = useLanguage();
-  const locale = language === "ar" ? "ar" : "en";
-  const copy = COPY[locale];
-  const isArabic = locale === "ar";
+  const isAr = language === "ar";
+  const copy = COPY[isAr ? "ar" : "en"];
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      if (!sectionRef.current) return;
+      gsap.from(".form-element", {
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 75%",
+        },
+        y: 40,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: "power3.out",
+      });
+    },
+    { scope: sectionRef }
+  );
+
   return (
-    <section className="sticky top-0 z-0 min-h-[90vh] md:min-h-screen">
-      <div className="absolute inset-0 bg-[var(--muted)] dark:bg-[var(--background)] transition-colors duration-300" />
+    <section
+      id="final-cta"
+      ref={sectionRef}
+      className="lead-form-section relative min-h-screen flex items-center justify-center bg-[#080f0b] text-[#f0f0f0] px-6 py-20 overflow-hidden"
+      dir={isAr ? "rtl" : "ltr"}
+    >
+      {/* Background Glow */}
       <div
-        className="absolute inset-0 z-0 opacity-0 dark:opacity-60"
+        className="absolute inset-0 z-0 pointer-events-none opacity-40"
         style={{
-          background:
-            "radial-gradient(circle at 50% 50%, rgba(212,184,123,0.15) 0%, rgba(212,184,123,0) 50%)",
+          background: "radial-gradient(circle at center, rgba(212,184,123,0.08) 0%, rgba(8,15,11,1) 70%)",
         }}
       />
-      <div className="relative z-10 flex flex-col items-center justify-center min-h-[90vh] md:min-h-screen p-8 text-center">
-        <div className="max-w-3xl">
+
+      <div className="relative z-10 w-full max-w-2xl mx-auto">
+        <div className="text-center mb-16 form-element">
           <h2
-            className="text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-[var(--foreground)] to-[var(--foreground)]/70 dark:from-[var(--brand-primary)] dark:to-[var(--brand-glow)] leading-normal md:leading-normal"
+            className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-br from-[#f0f0f0] to-[#d4b87b] pb-4 leading-normal md:leading-normal"
             style={{ textWrap: "balance" }}
           >
             {copy.heading}
           </h2>
-          <p
-            className="mt-6 text-lg md:text-xl text-[var(--muted-foreground)] dark:text-[var(--foreground)]/70 max-w-xl mx-auto"
-            style={{ textWrap: "balance" }}
-            dir={isArabic ? "rtl" : "ltr"}
-          >
-            {copy.body}
+          <p className="text-lg md:text-xl text-[#f0f0f0]/60 max-w-xl mx-auto">
+            {copy.subtext}
           </p>
-          <div className="mt-12 flex justify-center">
-            <Magnet padding={120} disabled={false} magnetStrength={18}>
-              <div className="relative group w-full sm:w-auto">
-                <span className="absolute -inset-0.5 rounded-full blur-lg bg-[var(--brand-primary)]/40 opacity-70 group-hover:opacity-100 transition duration-300" />
-                <Button
-                  size="lg"
-                  className="relative z-10 rounded-full px-10 py-8 text-lg bg-[var(--brand-primary)] text-[var(--brand-dark)] font-bold hover:bg-[var(--brand-accent)] shadow-xl shadow-[var(--brand-primary)]/20 transition-all duration-300"
-                  data-action="open-reviews"
-                  onClick={() => router.push(`/${locale}/evaluate?open=form`)}
-                >
-                  {copy.cta}
-                  <ArrowDown
-                    className={`${
-                      isArabic ? "ml-2" : "mr-2"
-                    } h-5 w-5 inline-block animate-bounce`}
-                  />
-                </Button>
-              </div>
+        </div>
+
+        <form className="space-y-8" onSubmit={(e) => e.preventDefault()}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="flex flex-col form-element">
+              <label className="text-sm text-[#f0f0f0]/50 mb-2 font-medium">{copy.fields.name}</label>
+              <input
+                type="text"
+                className="w-full bg-transparent border-b border-[#253c3c] px-2 py-3 text-[#f0f0f0] outline-none focus:border-[#d4b87b] transition-colors duration-300 placeholder-[#f0f0f0]/20"
+                placeholder={copy.fields.name}
+              />
+            </div>
+
+            <div className="flex flex-col form-element">
+              <label className="text-sm text-[#f0f0f0]/50 mb-2 font-medium">{copy.fields.company}</label>
+              <input
+                type="text"
+                className="w-full bg-transparent border-b border-[#253c3c] px-2 py-3 text-[#f0f0f0] outline-none focus:border-[#d4b87b] transition-colors duration-300 placeholder-[#f0f0f0]/20"
+                placeholder={copy.fields.company}
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-col form-element">
+            <label className="text-sm text-[#f0f0f0]/50 mb-2 font-medium">{copy.fields.contact}</label>
+            <input
+              type="text"
+              className="w-full bg-transparent border-b border-[#253c3c] px-2 py-3 text-[#f0f0f0] outline-none focus:border-[#d4b87b] transition-colors duration-300 placeholder-[#f0f0f0]/20"
+              placeholder={copy.fields.contact}
+            />
+          </div>
+
+          <div className="flex flex-col form-element">
+            <label className="text-sm text-[#f0f0f0]/50 mb-2 font-medium">{copy.fields.service}</label>
+            <select
+              className="w-full bg-transparent border-b border-[#253c3c] px-2 py-3 text-[#f0f0f0] outline-none focus:border-[#d4b87b] transition-colors duration-300 appearance-none cursor-pointer"
+            >
+              <option value="" className="bg-[#080f0b] text-[#f0f0f0]/50">--</option>
+              {copy.services.map((service, idx) => (
+                <option key={idx} value={service} className="bg-[#080f0b] text-[#f0f0f0]">
+                  {service}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="pt-10 flex justify-center form-element">
+            <Magnet padding={100} disabled={false} magnetStrength={15}>
+              <button
+                type="submit"
+                className="relative z-10 w-full sm:w-auto rounded-full px-14 py-5 text-lg font-bold bg-[#b89458] text-[#080f0b] hover:bg-[#d4b87b] transition-all duration-300 shadow-[0_0_30px_rgba(184,148,88,0.2)] hover:shadow-[0_0_40px_rgba(212,184,123,0.4)]"
+              >
+                {copy.button}
+              </button>
             </Magnet>
           </div>
-        </div>
+        </form>
       </div>
     </section>
   );

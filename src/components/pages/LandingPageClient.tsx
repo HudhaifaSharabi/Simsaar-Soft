@@ -354,6 +354,7 @@ import PhilosophySection from "@/components/PhilosophySection";
 import HowWeWorkSection from "@/components/HowWeWorkSection";
 import FinalCtaSection from "@/components/FinalCtaSection"; // 1. استيراد المكون الجديد
 import PartnersSection from "@/components/PartnersSection";
+import ExecutionCapabilitiesSection from "@/components/ExecutionCapabilitiesSection";
 import WhatWeDoSection from "@/components/WhatWeDoSection";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -457,6 +458,9 @@ const LandingPageClient = ({ locale }: LandingPageClientProps) => {
       </div>
       <section id="partners">
         <PartnersSection />
+      </section>
+      <section id="execution-capabilities">
+        <ExecutionCapabilitiesSection />
       </section>
       <section id="final-cta">
         <FinalCtaSection />

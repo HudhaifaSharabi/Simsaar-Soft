@@ -401,13 +401,13 @@ const HowWeWorkSection = () => {
       <section
         ref={container}
         dir={isAr ? "rtl" : "ltr"}
-        // Ø§Ø³ØªØ®Ø¯Ø§Ù --muted ÙÙÙØ¶Ø¹ Ø§ÙÙØ§ØªØ­Ø Ù --background ÙÙÙØ¶Ø¹ Ø§ÙØºØ§ÙÙ
+        // Ø§Ø³ØªØ®Ø¯Ø§Ù… --muted Ù„Ù„ÙˆØ¶Ø¹ Ø§Ù„Ù Ø§ØªØ­ØŒ Ùˆ --background Ù„Ù„ÙˆØ¶Ø¹ Ø§Ù„ØºØ§Ù…Ù‚
         className="relative min-h-screen py-20 bg-[var(--muted)] dark:bg-[var(--background)] rounded-[48px] px-5 transition-colors duration-300"
       >
         <div className="mx-auto px-1">
           <div className="max-w-4xl mx-auto w-full text-center mb-16">
-            {/* Ø§Ø³ØªØ®Ø¯Ø§Ù Ø£ÙÙØ§Ù Ø§ÙÙØµ Ø§ÙÙØªÙÙÙØ© */}
-            <h2 className="font-heading text-4xl md:text-5xl font-bold mb-6 text-[var(--foreground)] dark:text-white">
+            {/* Ø§Ø³ØªØ®Ø¯Ø§Ù… Ø£Ù„ÙˆØ§Ù† Ø§Ù„Ù†Øµ Ø§Ù„Ù…ØªÙƒÙŠÙ Ø© */}
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 text-[var(--foreground)] dark:text-white">
               {t.title}
             </h2>
             <p className="text-xl text-[var(--muted-foreground)] dark:text-[var(--foreground)]/80 max-w-2xl mx-auto">

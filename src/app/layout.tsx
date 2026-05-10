@@ -1,6 +1,14 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import "./globals.css";
 import type { ReactNode } from "react";
+import { Alexandria } from "next/font/google";
+import { preload } from "react-dom";
+
+const alexandria = Alexandria({
+  subsets: ["arabic", "latin"],
+  variable: "--font-arabic",
+  display: "swap",
+});
 
 import { RouteLoadingController } from "@/components/loading/RouteLoadingController";
 import { StructuredData } from "@/components/seo/StructuredData";
@@ -38,11 +46,14 @@ export default async function RootLayout({
   const normalizedLocale = normalizeLocale(locale);
   const dir = normalizedLocale === "ar" ? "rtl" : "ltr";
 
+  // Preload the main hero video to improve LCP
+  preload('/videos/forward.mp4', { as: 'video', fetchPriority: 'high' });
+
   return (
     <html
       lang={normalizedLocale}
       dir={dir}
-      className="dark"
+      className={`dark ${alexandria.variable}`}
       suppressHydrationWarning
     >
       <head>

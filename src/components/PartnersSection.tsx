@@ -1457,7 +1457,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const LOCAL_COPY = {
   ar: [
     {
-      title: "نحن لا نعمل مع الجميع",
+      title: "شراكات نختارها بعناية",
       text: "نختار فقط من يؤمن أن النجاح ليس إعلانًا بل نظامًا متكاملاً",
     },
     {
@@ -1475,7 +1475,7 @@ const LOCAL_COPY = {
   ],
   en: [
     {
-      title: "We don't work with everyone",
+      title: "Partnerships We Choose Carefully",
       text: "We choose partners who believe success is a system, not just an ad",
     },
     {
@@ -1810,7 +1810,7 @@ const PartnersSection = () => {
                 style={{ willChange: "opacity, transform" }}
               >
                 <h2
-                  className="text-3xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-glow)] dark:from-[var(--brand-primary)] dark:to-[var(--brand-glow)] text-center leading-normal md:leading-normal"
+                  className="text-4xl sm:text-5xl lg:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-glow)] dark:from-[var(--brand-primary)] dark:to-[var(--brand-glow)] text-center pb-4 leading-normal md:leading-normal"
                   style={{ textWrap: "balance" }}
                 >
                   {step.title}

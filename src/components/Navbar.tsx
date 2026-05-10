@@ -15,7 +15,8 @@ const NAV_COPY = {
     whatWeDo: "Work",
     philosophy: "Philosophy",
     howWeWork: "Method",
-    partners: "Partners",
+    partners: "Partnerships",
+    services: "Services",
     finalCta: "Assess",
     whiteLabel: "White-Label",
     evaluate: "Start Evaluation",
@@ -26,7 +27,8 @@ const NAV_COPY = {
     whatWeDo: "عملنا",
     philosophy: "الفلسفة",
     howWeWork: "اسلوبنا",
-    partners: "الشركاء",
+    partners: "شراكاتنا",
+    services: "خدماتنا",
     finalCta: "تقييم",
     whiteLabel: "وايت ليبل",
     evaluate: "بدء التقييم",
@@ -51,10 +53,10 @@ export default function Navbar() {
     if (isWhiteLabelPage) return [];
     return [
       { hash: "#hero", label: copy.hero },
-      { hash: "#what-we-do", label: copy.whatWeDo },
       { hash: "#philosophy", label: copy.philosophy },
       { hash: "#how-we-work", label: copy.howWeWork },
       { hash: "#partners", label: copy.partners },
+      { hash: "#execution-capabilities", label: copy.services },
       { hash: "#final-cta", label: copy.finalCta },
     ];
   }, [copy, isWhiteLabelPage]);

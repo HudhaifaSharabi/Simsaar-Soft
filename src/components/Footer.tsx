@@ -14,7 +14,7 @@ const FOOTER_COPY = {
     subtitle: "A unified partner for strategy, execution, tech, and delivery.",
     description:
       "We align marketing, operations, production, and software into one system—executed under your brand or ours, with weekly clarity and accountable delivery.",
-    climate: "Bilingual by design. Regional roots, global standards.",
+    climate: "raise your work level, whatever your needs may be",
     servicesHeading: "Services",
     focusHeading: "Focus",
     linksHeading: "Quick Links",
@@ -55,7 +55,7 @@ const FOOTER_COPY = {
     subtitle: "شريك واحد للاستراتيجية، والتنفيذ، والتقنية، والتسليم.",
     description:
       "نربط التسويق والتشغيل والإنتاج والتقنية في نظام واحد — يُنفَّذ باسمك أو باسم سمسار، مع مراجعات أسبوعية ونتائج واضحة يمكن الاعتماد عليها.",
-    climate: "ثنائي اللغة بطبيعته… جذور محلية، معايير عالمية.",
+    climate: "ارفع مستوى عملك، مهما كان احتياجك",
     servicesHeading: "الخدمات",
     focusHeading: "مجالات التركيز",
     linksHeading: "روابط سريعة",
@@ -85,7 +85,7 @@ const FOOTER_COPY = {
     ],
     contact: [
       { icon: Mail, label: "info@simsaarsoft.com" },
-      { icon: Phone, label: "+967 784200010" },
+      { icon: Phone, label: "784200010 967+" },
       { icon: MapPin, label: "صنعاء، اليمن" },
     ],
   },

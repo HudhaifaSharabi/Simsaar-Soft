@@ -169,12 +169,14 @@ const WhatWeDoSection = () => {
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(212,184,123,0.12),transparent_45%),radial-gradient(circle_at_80%_10%,rgba(255,255,255,0.06),transparent_40%)] opacity-80 pointer-events-none" />
           <div className="grid grid-cols-1 lg:grid-cols-[0.9fr,1.1fr] gap-0">
             <div className="relative p-8 sm:p-10 lg:p-14 flex flex-col justify-center gap-6 sm:gap-7">
-              <div className="flex flex-col gap-3 text-[11px] tracking-[0.32em] uppercase text-white/65">
-                <span className={`${textAlignment}`}>{copy.title}</span>
+              <div className="flex flex-col gap-4">
+                <h2 className={`text-4xl sm:text-5xl lg:text-6xl font-bold text-white ${textAlignment}`}>
+                  {copy.title}
+                </h2>
                 <div
                   className={`flex items-center gap-3 ${
                     isArabic ? "justify-end" : "justify-start"
-                  }`}
+                  } text-[11px] tracking-[0.32em] uppercase text-white/65`}
                 >
                   <span className="inline-flex h-[1px] w-12 bg-white/20" />
                   <span className="text-[12px]">

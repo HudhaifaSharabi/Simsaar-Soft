@@ -4,21 +4,21 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import Image from "next/image";
+import Magnet from "@/Animations/Magnet/Magnet";
 
 const COPY = {
   en: {
-    title: "Full execution. Delivered under your brand.",
-    sub: "A silent White-Label system that elevates your output with zero visible footprint from our team.",
-    paragraph:
-      "We execute the work your audience sees—ads, content, production, pages, operations, digital presence—all delivered in a style that feels internal, not outsourced.",
-    tail: "No signature. No appearance. No trace. The work carries your name only.",
+    hook: "White-Label Execution",
+    title: "Scaling your agency shouldn't mean more stress.",
+    sub: "Are increasing client requests overwhelming your team? We are your silent execution arm, delivering premium work under your brand.",
+    cta: "Become a Partner Today",
   },
   ar: {
-    title: "تنفيذ كامل… يعمل باسم الجهة.",
-    sub: "نظام White-Label يرفع مخرجاتك دون أي ظهور لفريق سمسار.",
-    paragraph:
-      "ننفّذ الأعمال التي يراها جمهورك—إعلانات، إنتاج، صفحات، تشغيل، حملات، حضور رقمي—وكلها تُسلَّم بأسلوب يشبه هويتك، وتظهر كما لو صدرت من فريقك الداخلي.",
-    tail: "لا توقيع. لا ظهور. لا أثر. العمل يخرج باسمك فقط.",
+    hook: "تنفيذ White-Label",
+    title: "نمو وكالتك لا يجب أن يعني ضغطاً أكثر على فريقك.",
+    sub: "هل كثرة الطلبات تستنزف وقتك وتقلل الجودة؟ نحن ذراعك التنفيذي الخفي، نسلّم لك مخرجات فاخرة وتعمل باسمك بالكامل.",
+    cta: "ابدأ شراكتك التنفيذية اليوم",
   },
 } as const;
 
@@ -35,8 +35,13 @@ const Hero = () => {
       const items = ref.current.querySelectorAll<HTMLElement>("[data-hero-line]");
       gsap.fromTo(
         items,
-        { opacity: 0, y: 24 },
-        { opacity: 1, y: 0, duration: 0.9, ease: "power2.out", stagger: 0.15 }
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 1, ease: "power3.out", stagger: 0.2 }
+      );
+      gsap.fromTo(
+        ".hero-image",
+        { opacity: 0, scale: 0.95 },
+        { opacity: 1, scale: 1, duration: 1.2, ease: "power2.out", delay: 0.3 }
       );
     },
     { scope: ref }
@@ -45,53 +50,69 @@ const Hero = () => {
   return (
     <section
       id="wl-hero"
-      className="relative isolate min-h-screen overflow-hidden bg-[#171e19] text-white"
+      className="relative min-h-screen overflow-hidden bg-[#080f0b] text-[#f0f0f0] pt-24 pb-12 flex items-center"
+      dir={isArabic ? "rtl" : "ltr"}
     >
-      <div className="absolute inset-0 pointer-events-none opacity-70">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_-5%,rgba(111,160,138,0.35),transparent_55%),radial-gradient(circle_at_80%_0%,rgba(193,161,106,0.35),transparent_52%)]" />
+      <div className="absolute inset-0 pointer-events-none opacity-50 z-0">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_-5%,rgba(212,184,123,0.15),transparent_55%),radial-gradient(circle_at_80%_0%,rgba(37,60,60,0.35),transparent_52%)]" />
       </div>
-      <div className="relative z-10 grid min-h-screen place-items-center px-6 py-16 sm:py-24">
-        <div
-          ref={ref}
-          dir={isArabic ? "rtl" : "ltr"}
-          className="w-full max-w-5xl text-center md:text-left space-y-6 md:space-y-7"
-        >
-          <div className="flex justify-center md:justify-start">
-            <span
+
+      <div className="container mx-auto px-6 lg:px-12 relative z-10" ref={ref}>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+          {/* Text Column */}
+          <div className="w-full space-y-8 md:space-y-10 order-2 lg:order-1 text-center lg:text-start">
+            <div className="flex justify-center lg:justify-start">
+              <span
+                data-hero-line
+                className="hero-hook inline-flex items-center gap-2 rounded-full border border-[#d4b87b]/30 bg-[#d4b87b]/10 px-4 py-1.5 text-xs sm:text-sm uppercase tracking-[0.2em] text-[#d4b87b] font-medium"
+              >
+                {copy.hook}
+              </span>
+            </div>
+            
+            <h1
               data-hero-line
-              className="hero-hook inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1 text-xs sm:text-sm uppercase tracking-[0.36em] text-[var(--brand-primary)]"
+              className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight md:leading-tight lg:leading-tight text-transparent bg-clip-text bg-gradient-to-br from-[#f0f0f0] to-[#f0f0f0]/60 pb-4"
+              style={{ textWrap: "balance" }}
             >
-              White-Label Execution
-            </span>
+              {copy.title}
+            </h1>
+            
+            <p
+              data-hero-line
+              className="text-lg sm:text-xl text-[#f0f0f0]/80 leading-relaxed max-w-2xl mx-auto lg:mx-0"
+              style={{ textWrap: "balance" }}
+            >
+              {copy.sub}
+            </p>
+
+            <div data-hero-line className="pt-4 flex justify-center lg:justify-start">
+              <Magnet padding={80} disabled={false} magnetStrength={10}>
+                <button
+                  onClick={() => document.getElementById("wl-cta")?.scrollIntoView({ behavior: "smooth" })}
+                  className="relative group w-full sm:w-auto"
+                >
+                  <span className="absolute -inset-1 rounded-full blur-lg bg-[#d4b87b]/40 opacity-50 group-hover:opacity-100 transition duration-300" />
+                  <span className="relative z-10 block rounded-full px-10 py-5 text-lg font-bold bg-[#b89458] text-[#080f0b] hover:bg-[#d4b87b] shadow-xl transition-all duration-300 w-full text-center">
+                    {copy.cta}
+                  </span>
+                </button>
+              </Magnet>
+            </div>
           </div>
-          <h1
-            data-hero-line
-            className="hero-title text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-transparent bg-clip-text bg-gradient-to-br from-white to-white/70"
-            style={{ textWrap: "balance" }}
-          >
-            {copy.title}
-          </h1>
-          <p
-            data-hero-line
-            className="text-lg sm:text-xl text-white/80 leading-relaxed"
-            style={{ textWrap: "balance" }}
-          >
-            {copy.sub}
-          </p>
-          <p
-            data-hero-line
-            className="text-base sm:text-lg text-white/75 leading-relaxed"
-            style={{ textWrap: "balance" }}
-          >
-            {copy.paragraph}
-          </p>
-          <p
-            data-hero-line
-            className="text-sm sm:text-base text-white/70 leading-relaxed"
-            style={{ textWrap: "balance" }}
-          >
-            {copy.tail}
-          </p>
+
+          {/* Image Column */}
+          <div className="hero-image relative order-1 lg:order-2 w-full h-[400px] lg:h-[600px] rounded-3xl overflow-hidden shadow-2xl shadow-[#d4b87b]/5 border border-[#ffffff]/10 group">
+            <Image
+              src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&q=80&w=1200"
+              alt="Execution team"
+              fill
+              className="object-cover transform group-hover:scale-105 transition-transform duration-1000 ease-out"
+              priority
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#080f0b] via-transparent to-transparent opacity-80" />
+            <div className="absolute inset-0 bg-[#080f0b]/20 group-hover:bg-transparent transition-colors duration-500" />
+          </div>
         </div>
       </div>
     </section>
