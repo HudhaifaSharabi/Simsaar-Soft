@@ -69,7 +69,7 @@ const WhatWeDoAnimation = ({
                 {String(idx + 1).padStart(2, "0")}
               </span>
               <p
-                className={`text-[clamp(20px,4.6vw,34px)] font-semibold leading-[1.3] tracking-tight text-[var(--foreground)] dark:text-white font-['Georgia',serif] transition-transform duration-300 ease-out ${textClassName}`}
+                className={`text-[clamp(20px,4.6vw,34px)] font-bold leading-[1.3] tracking-tight text-[var(--foreground)] dark:text-white transition-transform duration-300 ease-out ${textClassName}`}
                 style={{ textWrap: "balance" }}
               >
                 {line}
@@ -80,7 +80,7 @@ const WhatWeDoAnimation = ({
           <p
             key={line}
             data-wwd-line
-            className={`text-[clamp(22px,5vw,38px)] font-semibold leading-[1.26] tracking-tight text-[var(--foreground)] dark:text-white text-center font-['Georgia',serif] ${desktopAlignment} transition-transform duration-300 ease-out will-change-transform hover:-translate-y-0.5`}
+            className={`text-[clamp(22px,5vw,38px)] font-bold leading-[1.26] tracking-tight text-[var(--foreground)] dark:text-white text-center ${desktopAlignment} transition-transform duration-300 ease-out will-change-transform hover:-translate-y-0.5`}
             style={{ textWrap: "balance" }}
           >
             {line}

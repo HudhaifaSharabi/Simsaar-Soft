@@ -300,13 +300,13 @@ export const LOCALIZED_COPY = {
   ar: {
     title:
       "المستوى لا يرتفع بتعدد المزوّدين… بل بطريقة التنفيذ التي يراها العالم",
-    body: "سواء احتجت مهمة واحدة، أو تشغيلًا كاملاً، أو تنفيذًا White-Label باسمك—يرتفع المستوى عندما يظهر عملك متقنًا، ثابتًا، وبلغة تشبه هويتك. نحن لا نبيع خدمات منفردة؛ نحن نرفع الجزء الذي يراه العالم من عملك… وننفّذه باسمك. المهم أن يظهر عملك كما يليق، ويُنفَّذ كما يجب",
+    body: "نقلل تكاليف التشغيل للوكالات بنسبة تصل إلى 40% من خلال توفير فريق تنفيذ جاهز. سواء احتجت مهمة واحدة، أو تشغيلًا كاملاً، أو تنفيذًا White-Label باسمك—يرتفع المستوى عندما يظهر عملك متقنًا وثابتًا. نحن لا نبيع خدمات منفردة؛ نحن نرفع الجزء الذي يراه العالم من عملك… وننفّذه باسمك بدقة متناهية.",
     ctaLabel: "شاهد كيف نرفع ما يراه العالم من عملك ",
   },
   en: {
     title:
       "Your level doesn’t rise by stacking providers—but by elevating the execution the world sees",
-    body: "Whether you need a single task, full operational support, or complete White-Label delivery—your level rises when your output becomes consistent, polished, and aligned with your identity. We don’t sell isolated services; we elevate the visible parts of your work—and execute them under your brand. Your work should look right… and be done right",
+    body: "We reduce agency operational costs by up to 40% by providing a ready-to-deploy execution team. Whether you need a single task, full operational support, or complete White-Label delivery—your level rises when your output becomes consistent. We don’t sell isolated services; we elevate the visible parts of your work and execute them under your brand with absolute precision.",
     ctaLabel: "See how we elevate what the world sees ",
   },
 } as const;

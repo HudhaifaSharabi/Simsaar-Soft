@@ -432,10 +432,13 @@ const HowWeWorkSection = () => {
   before:pointer-events-none before:rounded-inherit transition-colors duration-300"
               >
                 <div className={`w-full md:w-1/2 ${sidePadTitle} mb-4 md:mb-0`}>
-                  <h3 className="text-xl md:text-5xl font-bold text-[#1A1A1A] dark:text-[var(--brand-primary)] leading-tight mb-4 md:mb-6">
+                  <h3 
+                    className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-[#d4b87b] to-[#b89458] leading-tight mb-4 md:mb-6 pb-2"
+                    style={{ filter: "drop-shadow(0 4px 12px rgba(0,0,0,0.4))" }}
+                  >
                     {problems[0]?.title}
                   </h3>
-                  <p className="text-sm md:text-lg text-gray-800 dark:text-[var(--foreground)]/80 max-w-md leading-relaxed mx-auto md:mx-0">
+                  <p className="text-lg sm:text-xl md:text-2xl font-medium text-[#f0f0f0]/90 max-w-xl leading-relaxed mx-auto md:mx-0">
                     {problems[0]?.description}
                   </p>
                 </div>
@@ -462,10 +465,13 @@ const HowWeWorkSection = () => {
   before:pointer-events-none before:rounded-inherit transition-colors duration-300"
               >
                 <div className={`w-full md:w-1/2 ${sidePadTitle} mb-4 md:mb-0`}>
-                  <h3 className="text-xl md:text-5xl font-bold text-[#1A1A1A] dark:text-[var(--brand-primary)] leading-tight mb-4 md:mb-6">
+                  <h3 
+                    className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-[#d4b87b] to-[#b89458] leading-tight mb-4 md:mb-6 pb-2"
+                    style={{ filter: "drop-shadow(0 4px 12px rgba(0,0,0,0.4))" }}
+                  >
                     {problems[1]?.title}
                   </h3>
-                  <p className="text-sm md:text-lg text-gray-800 dark:text-[var(--foreground)]/80 max-w-md leading-relaxed mx-auto md:mx-0">
+                  <p className="text-lg sm:text-xl md:text-2xl font-medium text-[#f0f0f0]/90 max-w-xl leading-relaxed mx-auto md:mx-0">
                     {problems[1]?.description}
                   </p>
                 </div>
@@ -496,10 +502,13 @@ const HowWeWorkSection = () => {
   before:pointer-events-none before:rounded-inherit transition-colors duration-300"
               >
                 <div className={`w-full md:w-1/2 ${sidePadTitle} mb-4 md:mb-0`}>
-                  <h3 className="text-xl md:text-5xl font-bold text-[#222] dark:text-[var(--brand-primary)] leading-tight mb-4 md:mb-6">
+                  <h3 
+                    className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-[#d4b87b] to-[#b89458] leading-tight mb-4 md:mb-6 pb-2"
+                    style={{ filter: "drop-shadow(0 4px 12px rgba(0,0,0,0.4))" }}
+                  >
                     {problems[2]?.title}
                   </h3>
-                  <p className="text-sm md:text-lg text-gray-800 dark:text-[var(--foreground)]/80 max-w-md leading-relaxed mx-auto md:mx-0">
+                  <p className="text-lg sm:text-xl md:text-2xl font-medium text-[#f0f0f0]/90 max-w-xl leading-relaxed mx-auto md:mx-0">
                     {problems[2]?.description}
                   </p>
                 </div>

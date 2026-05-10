@@ -423,10 +423,10 @@ export default function ExecutionCapabilitiesSection() {
                 <span className="inline-block text-[#b89458] font-mono tracking-widest text-sm uppercase">
                   [ 0{idx + 1} // CAPABILITY ]
                 </span>
-                <h3 className="text-3xl md:text-5xl font-bold leading-tight text-white drop-shadow-md">
+                <h3 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight text-white drop-shadow-md tracking-tight">
                   {panel.title}
                 </h3>
-                <p className="text-[#f0f0f0]/60 text-lg md:text-xl leading-relaxed">
+                <p className="text-[#f0f0f0]/95 text-lg md:text-xl font-medium leading-loose">
                   {panel.desc}
                 </p>
               </div>

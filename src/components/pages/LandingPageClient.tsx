@@ -352,7 +352,8 @@ import Footer from "@/components/Footer";
 
 import PhilosophySection from "@/components/PhilosophySection";
 import HowWeWorkSection from "@/components/HowWeWorkSection";
-import FinalCtaSection from "@/components/FinalCtaSection"; // 1. استيراد المكون الجديد
+import HomeFaqSection from "@/components/HomeFaqSection";
+import FinalCtaSection from "@/components/FinalCtaSection";
 import PartnersSection from "@/components/PartnersSection";
 import ExecutionCapabilitiesSection from "@/components/ExecutionCapabilitiesSection";
 import WhatWeDoSection from "@/components/WhatWeDoSection";
@@ -462,6 +463,11 @@ const LandingPageClient = ({ locale }: LandingPageClientProps) => {
       <section id="execution-capabilities">
         <ExecutionCapabilitiesSection />
       </section>
+
+      <section id="home-faq">
+        <HomeFaqSection />
+      </section>
+
       <section id="final-cta">
         <FinalCtaSection />
       </section>
