@@ -350,13 +350,15 @@ import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import Footer from "@/components/Footer";
 
-import PhilosophySection from "@/components/PhilosophySection";
-import HowWeWorkSection from "@/components/HowWeWorkSection";
-import HomeFaqSection from "@/components/HomeFaqSection";
-import FinalCtaSection from "@/components/FinalCtaSection";
-import PartnersSection from "@/components/PartnersSection";
-import ExecutionCapabilitiesSection from "@/components/ExecutionCapabilitiesSection";
-import WhatWeDoSection from "@/components/WhatWeDoSection";
+import dynamic from "next/dynamic";
+
+const PhilosophySection = dynamic(() => import("@/components/PhilosophySection"));
+const HowWeWorkSection = dynamic(() => import("@/components/HowWeWorkSection"));
+const HomeFaqSection = dynamic(() => import("@/components/HomeFaqSection"));
+const FinalCtaSection = dynamic(() => import("@/components/FinalCtaSection"));
+const PartnersSection = dynamic(() => import("@/components/PartnersSection"));
+const ExecutionCapabilitiesSection = dynamic(() => import("@/components/ExecutionCapabilitiesSection"));
+const WhatWeDoSection = dynamic(() => import("@/components/WhatWeDoSection"));
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";

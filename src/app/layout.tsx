@@ -3,7 +3,7 @@ import "./globals.css";
 import type { ReactNode } from "react";
 import { Alexandria } from "next/font/google";
 import { preload } from "react-dom";
-
+import Script from "next/script";
 const alexandria = Alexandria({
   subsets: ["arabic", "latin"],
   variable: "--font-arabic",
@@ -46,8 +46,8 @@ export default async function RootLayout({
   const normalizedLocale = normalizeLocale(locale);
   const dir = normalizedLocale === "ar" ? "rtl" : "ltr";
 
-  // Preload the main hero video to improve LCP
-  preload('/videos/forward.mp4', { as: 'video', fetchPriority: 'high' });
+  // Removing video preload to prioritize text LCP
+  // preload('/videos/forward.mp4', { as: 'video', fetchPriority: 'high' });
 
   return (
     <html
@@ -58,9 +58,10 @@ export default async function RootLayout({
     >
       <head>
         {/* Google tag (gtag.js) */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-V4MMR63NTJ"></script>
-        <script
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-V4MMR63NTJ" strategy="afterInteractive" />
+        <Script
           id="google-analytics"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
@@ -83,9 +84,9 @@ export default async function RootLayout({
           crossOrigin="anonymous"
         />
 
-        <script
+        <Script
           id="meta-pixel"
-          type="text/javascript"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
               !function(f,b,e,v,n,t,s)
@@ -101,9 +102,9 @@ export default async function RootLayout({
             `,
           }}
         />
-        <script
+        <Script
           id="linkedin-insight-init"
-          type="text/javascript"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
               _linkedin_partner_id = "8414162";
@@ -112,9 +113,9 @@ export default async function RootLayout({
             `,
           }}
         />
-        <script
+        <Script
           id="linkedin-insight-loader"
-          type="text/javascript"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
               (function(l) {
