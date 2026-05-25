@@ -73,8 +73,8 @@ export default function HomeFaqSection() {
         {
           opacity: 1,
           y: 0,
-          duration: 0.8,
-          stagger: 0.15,
+          duration: 0.5,
+          stagger: 0.1,
           ease: "power3.out",
           scrollTrigger: {
             trigger: containerRef.current,
@@ -136,17 +136,17 @@ export default function HomeFaqSection() {
             return (
               <div
                 key={idx}
-                className="faq-item group border border-white/10 bg-white/5 rounded-2xl overflow-hidden backdrop-blur-sm transition-all duration-300 hover:border-[#d4b87b]/30"
+                className="faq-item group border border-white/10 bg-white/5 rounded-2xl overflow-hidden backdrop-blur-sm transition-all duration-200 hover:border-[#d4b87b]/30"
               >
                 <button
                   onClick={() => toggleFaq(idx)}
                   className="w-full text-start px-6 py-5 flex items-center justify-between gap-4 outline-none"
                 >
-                  <h3 className={`text-lg md:text-xl font-bold transition-colors duration-300 ${isOpen ? "text-[#d4b87b]" : "text-[#f0f0f0] group-hover:text-white"}`}>
+                  <h3 className={`text-lg md:text-xl font-bold transition-colors duration-200 ${isOpen ? "text-[#d4b87b]" : "text-[#f0f0f0] group-hover:text-white"}`}>
                     {item.q}
                   </h3>
                   <div
-                    className={`relative shrink-0 w-8 h-8 rounded-full border border-white/20 flex items-center justify-center transition-all duration-300 ${
+                    className={`relative shrink-0 w-8 h-8 rounded-full border border-white/20 flex items-center justify-center transition-all duration-200 ${
                       isOpen ? "bg-[#d4b87b]/20 border-[#d4b87b]/50 rotate-45" : "bg-transparent group-hover:bg-white/10"
                     }`}
                   >
@@ -155,7 +155,7 @@ export default function HomeFaqSection() {
                   </div>
                 </button>
                 <div
-                  className={`grid transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${
+                  className={`grid transition-all duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] ${
                     isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                   }`}
                 >

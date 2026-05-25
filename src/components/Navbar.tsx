@@ -8,6 +8,7 @@ import { usePathname } from "next/navigation";
 
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { useLanguage } from "@/contexts/LanguageContext";
+import AnnouncementBar from "@/components/AnnouncementBar";
 
 const NAV_COPY = {
   en: {
@@ -106,18 +107,20 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="site-nav fixed inset-x-0 top-0 z-[200] border-b border-white/10 bg-white/5 backdrop-blur-lg">
-      <div
-        aria-hidden
-        className="fixed top-0 inset-x-0 z-[201] h-[2px] bg-[var(--brand-primary)] origin-left"
-        style={{
-          transform: `translateZ(0) scaleX(${scrollProgress / 100})`,
-          boxShadow:
-            "0 0 10px var(--brand-primary), 0 0 5px var(--brand-primary)",
-          transition: "transform 0.1s linear",
-        }}
-      />
-      <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
+    <nav className="site-nav fixed inset-x-0 top-0 z-[200] bg-white/5 backdrop-blur-lg flex flex-col">
+      <AnnouncementBar />
+      <div className="w-full border-b border-white/10 relative">
+        <div
+          aria-hidden
+          className="absolute top-0 inset-x-0 z-[201] h-[2px] bg-[var(--brand-primary)] origin-left"
+          style={{
+            transform: `translateZ(0) scaleX(${scrollProgress / 100})`,
+            boxShadow:
+              "0 0 10px var(--brand-primary), 0 0 5px var(--brand-primary)",
+            transition: "transform 0.1s linear",
+          }}
+        />
+        <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex flex-1 items-center justify-start">
           <Link href={`/${locale}`} className="flex items-center gap-2">
             <Image
@@ -237,7 +240,9 @@ export default function Navbar() {
           >
             {ctaLink.label}
           </Link> */}
+          {/* Mobile CTA links commented out as per original */}
         </div>
+      </div>
       </div>
     </nav>
   );

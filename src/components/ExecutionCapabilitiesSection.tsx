@@ -420,9 +420,6 @@ export default function ExecutionCapabilitiesSection() {
             <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center">
               {/* Left/Right Text Content */}
               <div className="space-y-8 z-10">
-                <span className="inline-block text-[#b89458] font-mono tracking-widest text-sm uppercase">
-                  [ 0{idx + 1} // CAPABILITY ]
-                </span>
                 <h3 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight text-white drop-shadow-md tracking-tight">
                   {panel.title}
                 </h3>

@@ -8,6 +8,7 @@ import TopProgress from "@/components/loading/TopProgress";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { getDictionary } from "@/lib/get-dictionary";
 import { locales, normalizeLocale } from "@/lib/i18n";
+import { FloatingWhatsAppButton } from "@/components/FloatingWhatsAppButton";
 import {
   generateMetadata as buildMetadata,
   getSeoValue,
@@ -62,6 +63,7 @@ export default async function LocaleLayout({
         <LogoStrokeLoader />
         <LanguageProvider initialLanguage={normalizedLocale}>
           {children}
+          <FloatingWhatsAppButton />
         </LanguageProvider>
       </ThemeProvider>
     </>
